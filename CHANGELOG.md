@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.50 records guest-only console write denials on
+  kernel 0.1.35 and `clv-abi` 0.0.30. [Core at `03d8776`](https://github.com/clavenar/core/tree/03d877653e83933ace7bf1fbac86aa078a798b83)
+- Repository layout 0.40 describes the console write audit and QEMU checks.
 - Architecture draft 0.49 records protected file grant revocation on
   kernel 0.1.34 and `clv-abi` 0.0.29. [Core at `e800afb`](https://github.com/clavenar/core/tree/e800afbc0f9bc97bdef5a1e320de190a64af35f5)
 - Repository layout 0.39 describes the suspended-agent grant revocation check.
