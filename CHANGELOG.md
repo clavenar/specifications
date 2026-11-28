@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.49 records protected file grant revocation on
+  kernel 0.1.34 and `clv-abi` 0.0.29. [Core at `e800afb`](https://github.com/clavenar/core/tree/e800afbc0f9bc97bdef5a1e320de190a64af35f5)
+- Repository layout 0.39 describes the suspended-agent grant revocation check.
 - Architecture draft 0.48 records durable guest-only checkpoint cancellation on
   kernel 0.1.33 and `clv-abi` 0.0.29. [Core at `08ce780`](https://github.com/clavenar/core/tree/08ce7800822d043ac0c742dc9802e38be182fd31)
 - Repository layout 0.38 describes the writable reboot cancellation check.
