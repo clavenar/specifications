@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.51 records recovered local checkpoint cancellation on
+  kernel 0.1.36 and `clv-abi` 0.0.31. [Core at `0e701ec`](https://github.com/clavenar/core/tree/0e701ec12fad28d1266415915d793ff17f854f5d)
+- Repository layout 0.41 describes the recovered cancellation path and QEMU checks.
 - Architecture draft 0.50 records guest-only console write denials on
   kernel 0.1.35 and `clv-abi` 0.0.30. [Core at `03d8776`](https://github.com/clavenar/core/tree/03d877653e83933ace7bf1fbac86aa078a798b83)
 - Repository layout 0.40 describes the console write audit and QEMU checks.
