@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.41 records the protected file read regression on
+  kernel 0.1.26 and `clv-abi` 0.0.29. [Core at `bcce32b`](https://github.com/clavenar/core/tree/bcce32b7899397b221eeb8311c6b31892c0acfe9)
+- Repository layout 0.31 describes the directory-read checks.
 - Architecture draft 0.40 records the native HTTPS egress regression on
   kernel 0.1.25 and `clv-abi` 0.0.29. [Core at `849e326`](https://github.com/clavenar/core/tree/849e326daf9331eb111c419b4e32251ac2924e54)
 - Repository layout 0.30 locates the TLS egress checks.
