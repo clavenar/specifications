@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.52 records checkpoint cancellation across write and flush errors on
+  kernel 0.1.37 and `clv-abi` 0.0.31. [Core at `b8c672a`](https://github.com/clavenar/core/tree/b8c672af06e06f2d4e660c64f5815bd87d470b43)
+- Repository layout 0.42 describes the cancellation storage fault checks.
 - Architecture draft 0.51 records recovered local checkpoint cancellation on
   kernel 0.1.36 and `clv-abi` 0.0.31. [Core at `0e701ec`](https://github.com/clavenar/core/tree/0e701ec12fad28d1266415915d793ff17f854f5d)
 - Repository layout 0.41 describes the recovered cancellation path and QEMU checks.
