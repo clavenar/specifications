@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.57 records recovered host checkpoint status on
+  kernel 0.1.42 and `clv-abi` 0.0.33. [Core at `48ed953`](https://github.com/clavenar/core/tree/48ed953033cb5b8a3355ab38f0711134a76776dd)
+- Repository layout 0.47 describes the status path and single-receipt recovery check.
 - Architecture draft 0.56 records recovered host checkpoint cancellation on
   kernel 0.1.41 and `clv-abi` 0.0.32. [Core at `2cfbf5c`](https://github.com/clavenar/core/tree/2cfbf5c40a5dbcf5b06caf492a4b40871986ab6c)
 - Repository layout 0.46 describes the cancellation path and broker accounting check.
