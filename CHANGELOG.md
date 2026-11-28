@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.42 records the egress audit retention regression on
+  kernel 0.1.27 and `clv-abi` 0.0.29. [Core at `499006a`](https://github.com/clavenar/core/tree/499006a1d1352b53a948c4f8e7832d5704d4f1d6)
+- Repository layout 0.32 locates the egress audit retention checks.
 - Architecture draft 0.41 records the protected file read regression on
   kernel 0.1.26 and `clv-abi` 0.0.29. [Core at `bcce32b`](https://github.com/clavenar/core/tree/bcce32b7899397b221eeb8311c6b31892c0acfe9)
 - Repository layout 0.31 describes the directory-read checks.
