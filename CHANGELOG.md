@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.40 records the native HTTPS egress regression on
+  kernel 0.1.25 and `clv-abi` 0.0.29. [Core at `849e326`](https://github.com/clavenar/core/tree/849e326daf9331eb111c419b4e32251ac2924e54)
+- Repository layout 0.30 locates the TLS egress checks.
 - Architecture draft 0.39 records the direct host-tool denial regression on
   kernel 0.1.24 and `clv-abi` 0.0.29. [Core at `b7cb639`](https://github.com/clavenar/core/tree/b7cb639ba84cefde3fe07504a0b0e162492de234)
 - Repository layout 0.29 describes the direct host-tool checks.
