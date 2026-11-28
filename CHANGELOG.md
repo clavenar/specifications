@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.48 records durable guest-only checkpoint cancellation on
+  kernel 0.1.33 and `clv-abi` 0.0.29. [Core at `08ce780`](https://github.com/clavenar/core/tree/08ce7800822d043ac0c742dc9802e38be182fd31)
+- Repository layout 0.38 describes the writable reboot cancellation check.
 - Architecture draft 0.47 records the shell-only UART input regression on
   kernel 0.1.32 and `clv-abi` 0.0.29. [Core at `e9da528`](https://github.com/clavenar/core/tree/e9da5286f7fd9f6b98fd2bf5f4afd87796538fb2)
 - Repository layout 0.37 locates the UART input test shell and probe.
