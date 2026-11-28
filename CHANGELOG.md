@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.46 records the guest-only tool stream regression on
+  kernel 0.1.31 and `clv-abi` 0.0.29. [Core at `5350fae`](https://github.com/clavenar/core/tree/5350fae1116006dd4f88ab880ac2123d5a31cb33)
+- Repository layout 0.36 locates the test-only tool stream shell.
 - Architecture draft 0.45 records the retained protected handle regression on
   kernel 0.1.30 and `clv-abi` 0.0.29. [Core at `3af1014`](https://github.com/clavenar/core/tree/3af10140f370b8340e8b3c25276263fe9b9d1e69)
 - Repository layout 0.35 locates the test-only retained-handle shell.
