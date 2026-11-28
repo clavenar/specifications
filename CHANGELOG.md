@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.54 records local checkpoint status on
+  kernel 0.1.39 and `clv-abi` 0.0.32. [Core at `e6b26cc`](https://github.com/clavenar/core/tree/e6b26cc0ccc93cce3737a2868b1c0bc379d8b8d2)
+- Repository layout 0.44 describes the checkpoint status path and QEMU checks.
 - Architecture draft 0.53 records rejection of a damaged checkpoint cancellation record on
   kernel 0.1.38 and `clv-abi` 0.0.31. [Core at `1fc0609`](https://github.com/clavenar/core/tree/1fc06099a7133985d00059ef138e430c5ac0592c)
 - Repository layout 0.43 describes the damaged record check and intact journal control.
