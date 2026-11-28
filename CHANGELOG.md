@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.58 records the bounded `netd` restart on kernel 0.1.43 and
+  `clv-abi` 0.0.34. [Core at `bf7c8a2`](https://github.com/clavenar/core/tree/bf7c8a227f0acf9f40eb55864cd4499e63fccf76)
+- Repository layout 0.48 describes the restart path and QEMU fixture.
 - Architecture draft 0.57 records recovered host checkpoint status on
   kernel 0.1.42 and `clv-abi` 0.0.33. [Core at `48ed953`](https://github.com/clavenar/core/tree/48ed953033cb5b8a3355ab38f0711134a76776dd)
 - Repository layout 0.47 describes the status path and single-receipt recovery check.
