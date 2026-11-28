@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.43 records the protected completion report regression on
+  kernel 0.1.28 and `clv-abi` 0.0.29. [Core at `ee52400`](https://github.com/clavenar/core/tree/ee524002d3012fca180b36ea848af2496d9bbb17)
+- Repository layout 0.33 describes the serial-output and observer checks.
 - Architecture draft 0.42 records the egress audit retention regression on
   kernel 0.1.27 and `clv-abi` 0.0.29. [Core at `499006a`](https://github.com/clavenar/core/tree/499006a1d1352b53a948c4f8e7832d5704d4f1d6)
 - Repository layout 0.32 locates the egress audit retention checks.
