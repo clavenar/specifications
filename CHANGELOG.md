@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.44 records the protected fault report regression on
+  kernel 0.1.29 and `clv-abi` 0.0.29. [Core at `3521741`](https://github.com/clavenar/core/tree/35217411217027d72c2c54fef88698956fb80012)
+- Repository layout 0.34 locates the test-only breakpoint workload.
 - Architecture draft 0.43 records the protected completion report regression on
   kernel 0.1.28 and `clv-abi` 0.0.29. [Core at `ee52400`](https://github.com/clavenar/core/tree/ee524002d3012fca180b36ea848af2496d9bbb17)
 - Repository layout 0.33 describes the serial-output and observer checks.
