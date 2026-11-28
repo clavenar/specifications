@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.47 records the shell-only UART input regression on
+  kernel 0.1.32 and `clv-abi` 0.0.29. [Core at `e9da528`](https://github.com/clavenar/core/tree/e9da5286f7fd9f6b98fd2bf5f4afd87796538fb2)
+- Repository layout 0.37 locates the UART input test shell and probe.
 - Architecture draft 0.46 records the guest-only tool stream regression on
   kernel 0.1.31 and `clv-abi` 0.0.29. [Core at `5350fae`](https://github.com/clavenar/core/tree/5350fae1116006dd4f88ab880ac2123d5a31cb33)
 - Repository layout 0.36 locates the test-only tool stream shell.
