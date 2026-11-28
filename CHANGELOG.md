@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.53 records rejection of a damaged checkpoint cancellation record on
+  kernel 0.1.38 and `clv-abi` 0.0.31. [Core at `1fc0609`](https://github.com/clavenar/core/tree/1fc06099a7133985d00059ef138e430c5ac0592c)
+- Repository layout 0.43 describes the damaged record check and intact journal control.
 - Architecture draft 0.52 records checkpoint cancellation across write and flush errors on
   kernel 0.1.37 and `clv-abi` 0.0.31. [Core at `b8c672a`](https://github.com/clavenar/core/tree/b8c672af06e06f2d4e660c64f5815bd87d470b43)
 - Repository layout 0.42 describes the cancellation storage fault checks.
