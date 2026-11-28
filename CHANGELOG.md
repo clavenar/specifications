@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.45 records the retained protected handle regression on
+  kernel 0.1.30 and `clv-abi` 0.0.29. [Core at `3af1014`](https://github.com/clavenar/core/tree/3af10140f370b8340e8b3c25276263fe9b9d1e69)
+- Repository layout 0.35 locates the test-only retained-handle shell.
 - Architecture draft 0.44 records the protected fault report regression on
   kernel 0.1.29 and `clv-abi` 0.0.29. [Core at `3521741`](https://github.com/clavenar/core/tree/35217411217027d72c2c54fef88698956fb80012)
 - Repository layout 0.34 locates the test-only breakpoint workload.
