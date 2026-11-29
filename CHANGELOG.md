@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.94 records Sv39 activation before scheduler construction on kernel 0.1.79
+  and `clv-abi` 0.0.53. [Core at `165d2c1`](https://github.com/clavenar/core/tree/165d2c1f09267ca7f056d01621edcaaa3f38d183)
+- Repository layout 0.84 describes early activation of the initial task's root.
 - Architecture draft 0.93 records the RV64 supervisor stack guard on kernel 0.1.78
   and `clv-abi` 0.0.53. [Core at `702cc85`](https://github.com/clavenar/core/tree/702cc85a5a1c1dc4a7ad59dbb972fcfa1eecf8ed)
 - Repository layout 0.83 describes the guard placement and shared Sv39 mapping.
