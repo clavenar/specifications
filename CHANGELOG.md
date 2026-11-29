@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.99 records goal cancellation reasons and finish monitor collection on kernel 0.1.84
+  and `clv-abi` 0.0.56. [Core at `fdda67e`](https://github.com/clavenar/core/tree/fdda67e293b474eeb73130aa09e3b682b51d1af6)
+- Repository layout 0.89 maps the recorded cause through the goal status and observation ABI.
 - Architecture draft 0.98 records enforcement of the shared goal CPU budget on kernel 0.1.83
   and `clv-abi` 0.0.55. [Core at `3c7fc66`](https://github.com/clavenar/core/tree/3c7fc66c0bef357bb37fec7b3f68657c453625cc)
 - Repository layout 0.88 locates the CPU limit in the timer, scheduler and syscall ABI.
