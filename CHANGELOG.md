@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.102 records the helper CPU exhaustion reason in parent wait results on kernel 0.1.87
+  and `clv-abi` 0.0.58. [Core at `9a6c12d`](https://github.com/clavenar/core/tree/9a6c12d03edbf995b6deede4ff24457a842bab37)
+- Repository layout 0.92 maps helper cancellation and the wait fixture.
 - Architecture draft 0.101 records CPU balances across local checkpoint recovery on kernel 0.1.86
   and `clv-abi` 0.0.57. [Core at `5764205`](https://github.com/clavenar/core/tree/5764205b71d103ac4bad16888e4c002e76f51d4d)
 - Repository layout 0.91 locates the local checkpoint CPU fields and restoration path.
