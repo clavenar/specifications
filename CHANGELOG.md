@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.101 records CPU balances across local checkpoint recovery on kernel 0.1.86
+  and `clv-abi` 0.0.57. [Core at `5764205`](https://github.com/clavenar/core/tree/5764205b71d103ac4bad16888e4c002e76f51d4d)
+- Repository layout 0.91 locates the local checkpoint CPU fields and restoration path.
 - Architecture draft 0.100 records shared CPU allowances for delegated helpers on kernel 0.1.85
   and `clv-abi` 0.0.57. [Core at `10762c2`](https://github.com/clavenar/core/tree/10762c26dbfaa1e256e5cbf5f12601f8cd1bea6b)
 - Repository layout 0.90 maps helper CPU charging, timer selection and delegation admission.
