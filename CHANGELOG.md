@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.89 records saved audit inspection on kernel 0.1.74
+  and `clv-abi` 0.0.51. [Core at `4636841`](https://github.com/clavenar/core/tree/463684168eaa3cc3c88a55be4caf1d9ddf9b13a7)
+- Repository layout 0.79 describes the saved reflex action history and audit selection.
 - Architecture draft 0.88 records replay of closed-goal denial audits on kernel 0.1.73
   and `clv-abi` 0.0.50. [Core at `a45c361`](https://github.com/clavenar/core/tree/a45c361636d4b1a43bdf2510dce5138c656ccf67)
 - Repository layout 0.78 describes the saved audit and shell replay selection.
