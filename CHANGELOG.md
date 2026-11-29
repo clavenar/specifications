@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.86 records exact reply-budget replay on kernel 0.1.71
+  and `clv-abi` 0.0.48. [Core at `fa44005`](https://github.com/clavenar/core/tree/fa440050002eee705452609b4516ce9af4c76eff)
+- Repository layout 0.76 describes the reply-denial total and mixed rollover check.
 - Architecture draft 0.85 records exact operation-filtered egress replay on kernel 0.1.70
   and `clv-abi` 0.0.47. [Core at `fee693e`](https://github.com/clavenar/core/tree/fee693e3759521f32ba95dc6cbd65c13150a708f)
 - Repository layout 0.75 describes egress totals and the audit snapshot.
