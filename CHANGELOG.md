@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.63 records recovery after a VirtIO-net reset request on
+  kernel 0.1.48 and `clv-abi` 0.0.34. [Core at `3ddc900`](https://github.com/clavenar/core/tree/3ddc90037c77f1f2b5387e15967ae18430278a8d)
+- Repository layout 0.53 describes detection and the repeated reset check.
 - Architecture draft 0.62 records VirtIO-net transmit timeout recovery on kernel
   0.1.47 and `clv-abi` 0.0.34. [Core at `1ec08cd`](https://github.com/clavenar/core/tree/1ec08cd043f29c4b02073271fea527f79e9f3504)
 - Repository layout 0.52 describes timer and frame-call detection and the accounting checks.
