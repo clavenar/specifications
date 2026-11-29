@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.66 records bounded recovery of an unclaimed HTTPS request
+  on kernel 0.1.51 and `clv-abi` 0.0.35. [Core at `b1259e4`](https://github.com/clavenar/core/tree/b1259e471d7b4d82defa19dc303a47347820d5ff)
+- Repository layout 0.56 describes the queued timeout and QEMU cancellation checks.
 - Architecture draft 0.65 records `netd` readiness and the bounded startup
   deadline on kernel 0.1.50 and `clv-abi` 0.0.35. [Core at `3f4260a`](https://github.com/clavenar/core/tree/3f4260a1adb1868dd1a05e840cb50d76e8da8f38)
 - Repository layout 0.55 describes the acknowledgement operation and the startup QEMU checks.
