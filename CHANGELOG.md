@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.76 records read-only watch status on kernel 0.1.61
+  and `clv-abi` 0.0.42. [Core at `7ec9cae`](https://github.com/clavenar/core/tree/7ec9caee4c9a9c20a9829ca56816081f71356c42)
+- Repository layout 0.66 describes the status query path and QEMU checks.
 - Architecture draft 0.75 records the file revocation dry run and retained
   preview on kernel 0.1.60 and `clv-abi` 0.0.41. [Core at `3a9a31c`](https://github.com/clavenar/core/tree/3a9a31c53a10f0ade8650f747a5fba5cd351fc66)
 - Repository layout 0.65 describes the preview path and QEMU verification.
