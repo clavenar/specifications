@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.100 records shared CPU allowances for delegated helpers on kernel 0.1.85
+  and `clv-abi` 0.0.57. [Core at `10762c2`](https://github.com/clavenar/core/tree/10762c26dbfaa1e256e5cbf5f12601f8cd1bea6b)
+- Repository layout 0.90 maps helper CPU charging, timer selection and delegation admission.
 - Architecture draft 0.99 records goal cancellation reasons and finish monitor collection on kernel 0.1.84
   and `clv-abi` 0.0.56. [Core at `fdda67e`](https://github.com/clavenar/core/tree/fdda67e293b474eeb73130aa09e3b682b51d1af6)
 - Repository layout 0.89 maps the recorded cause through the goal status and observation ABI.
