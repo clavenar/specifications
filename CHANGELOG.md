@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.84 records egress operation filters on kernel 0.1.69
+  and `clv-abi` 0.0.46. [Core at `ddf80f8`](https://github.com/clavenar/core/tree/ddf80f88b5b536213292385b40c8248e2ae7736d)
+- Repository layout 0.74 describes the shared watch and replay selector.
 - Architecture draft 0.83 records egress denial replay on kernel 0.1.68
   and `clv-abi` 0.0.45. [Core at `de4bfae`](https://github.com/clavenar/core/tree/de4bfae72883cf82e197c183ac01c5c0c730d0c0)
 - Repository layout 0.73 describes the shell replay path and exact count after rollover.
