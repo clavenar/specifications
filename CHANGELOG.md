@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.80 records reply-budget watches on kernel 0.1.65
+  and `clv-abi` 0.0.44. [Core at `120c872`](https://github.com/clavenar/core/tree/120c872487369637c3a69d44fb8ba1b31d704b66)
+- Repository layout 0.70 describes the reply and stdout denial paths.
 - Architecture draft 0.79 records read-scope replay on kernel 0.1.64
   and `clv-abi` 0.0.43. [Core at `9e66afa`](https://github.com/clavenar/core/tree/9e66afa623939689d77523bbb72fc7ae137ec336)
 - Repository layout 0.69 describes both replay audit views and the scope checks.
