@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.69 records the goal and helper read-budget trigger
+  and first-denial attribution on kernel 0.1.54 and `clv-abi` 0.0.36. [Core at `0d44ae1`](https://github.com/clavenar/core/tree/0d44ae1e315d576b62a8edbe494018926fbeaa66)
+- Repository layout 0.59 describes the shared watch and QEMU trigger checks.
 - Architecture draft 0.68 records automatic cancellation of a below-threshold
   read-denial watch at goal completion and collection of a sent alert after
   closure on kernel 0.1.53 and `clv-abi` 0.0.35. [Core at `b745df8`](https://github.com/clavenar/core/tree/b745df8f5b83238985d88db3638885e55363cfbe)
