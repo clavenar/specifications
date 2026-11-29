@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.77 records independent read-watch timeouts on kernel 0.1.62
+  and `clv-abi` 0.0.43. [Core at `8aa7c3b`](https://github.com/clavenar/core/tree/8aa7c3baae92db5a7dc496c6326d164be44b68a6)
+- Repository layout 0.67 describes watch deadline enforcement and QEMU checks.
 - Architecture draft 0.76 records read-only watch status on kernel 0.1.61
   and `clv-abi` 0.0.42. [Core at `7ec9cae`](https://github.com/clavenar/core/tree/7ec9caee4c9a9c20a9829ca56816081f71356c42)
 - Repository layout 0.66 describes the status query path and QEMU checks.
