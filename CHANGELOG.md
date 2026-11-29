@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.90 records saved rename and publication audits on kernel 0.1.75
+  and `clv-abi` 0.0.52. [Core at `3630f96`](https://github.com/clavenar/core/tree/3630f9666c345ca437eb7c363bcf5b28f4ffaf1b)
+- Repository layout 0.80 describes the saved transaction audit and close-time discard rows.
 - Architecture draft 0.89 records saved audit inspection on kernel 0.1.74
   and `clv-abi` 0.0.51. [Core at `4636841`](https://github.com/clavenar/core/tree/463684168eaa3cc3c88a55be4caf1d9ddf9b13a7)
 - Repository layout 0.79 describes the saved reflex action history and audit selection.
