@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.62 records VirtIO-net transmit timeout recovery on kernel
+  0.1.47 and `clv-abi` 0.0.34. [Core at `1ec08cd`](https://github.com/clavenar/core/tree/1ec08cd043f29c4b02073271fea527f79e9f3504)
+- Repository layout 0.52 describes timer and frame-call detection and the accounting checks.
 - Architecture draft 0.61 records timer-driven NIC reset and configuration during
   `netd` recovery on kernel 0.1.46 and `clv-abi` 0.0.34. [Core at `b6ce7d7`](https://github.com/clavenar/core/tree/b6ce7d7499e776ebb3350b541e92828a030ee74e)
 - Repository layout 0.51 describes the NIC startup phases and the QEMU reset checks.
