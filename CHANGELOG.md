@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.60 records timer-driven restart entropy on kernel 0.1.45 and
+  `clv-abi` 0.0.34. [Core at `60991b2`](https://github.com/clavenar/core/tree/60991b2cd59f1d33f4417b6056ccc2ae7d5a84fb)
+- Repository layout 0.50 describes entropy polling and the held-seed QEMU checks.
 - Architecture draft 0.59 records `netd` recovery after a nonzero exit on kernel 0.1.44 and
   `clv-abi` 0.0.34. [Core at `16836ac`](https://github.com/clavenar/core/tree/16836ac7a72f575ff0bc63c1d5063dab81c76fc1)
 - Repository layout 0.49 describes the shared restart path and clean-exit check.
