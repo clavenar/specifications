@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.91 records saved delegation decisions on kernel 0.1.76
+  and `clv-abi` 0.0.53. [Core at `4995dd3`](https://github.com/clavenar/core/tree/4995dd330c1c4793a52aae1230ee56e9c88cb3ca)
+- Repository layout 0.81 describes the default delegation view of the saved audit.
 - Architecture draft 0.90 records saved rename and publication audits on kernel 0.1.75
   and `clv-abi` 0.0.52. [Core at `3630f96`](https://github.com/clavenar/core/tree/3630f9666c345ca437eb7c363bcf5b28f4ffaf1b)
 - Repository layout 0.80 describes the saved transaction audit and close-time discard rows.
