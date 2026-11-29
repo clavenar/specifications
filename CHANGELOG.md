@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.61 records timer-driven NIC reset and configuration during
+  `netd` recovery on kernel 0.1.46 and `clv-abi` 0.0.34. [Core at `b6ce7d7`](https://github.com/clavenar/core/tree/b6ce7d7499e776ebb3350b541e92828a030ee74e)
+- Repository layout 0.51 describes the NIC startup phases and the QEMU reset checks.
 - Architecture draft 0.60 records timer-driven restart entropy on kernel 0.1.45 and
   `clv-abi` 0.0.34. [Core at `60991b2`](https://github.com/clavenar/core/tree/60991b2cd59f1d33f4417b6056ccc2ae7d5a84fb)
 - Repository layout 0.50 describes entropy polling and the held-seed QEMU checks.
