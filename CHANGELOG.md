@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.95 records user stack guards on kernel 0.1.80
+  and `clv-abi` 0.0.53. [Core at `c2f4c03`](https://github.com/clavenar/core/tree/c2f4c030c311976faff66596064df59b8ba820ab)
+- Repository layout 0.85 describes the guard in each task's Sv39 leaf table.
 - Architecture draft 0.94 records Sv39 activation before scheduler construction on kernel 0.1.79
   and `clv-abi` 0.0.53. [Core at `165d2c1`](https://github.com/clavenar/core/tree/165d2c1f09267ca7f056d01621edcaaa3f38d183)
 - Repository layout 0.84 describes early activation of the initial task's root.
