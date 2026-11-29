@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.82 records guest-only egress watches on kernel 0.1.67
+  and `clv-abi` 0.0.45. [Core at `9b2d8c1`](https://github.com/clavenar/core/tree/9b2d8c14c5804396ee69d1a78a2314d542e8ada1)
+- Repository layout 0.72 describes the shared egress audit and watch path.
 - Architecture draft 0.81 records reply-budget replay on kernel 0.1.66
   and `clv-abi` 0.0.44. [Core at `681f870`](https://github.com/clavenar/core/tree/681f8709cc6eb1a267a85588e51f1942ae90615a)
 - Repository layout 0.71 describes the shell replay path and rollover fixture.
