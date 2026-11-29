@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.72 records reflex alert collection after a monitor
+  fault on kernel 0.1.57 and `clv-abi` 0.0.38. [Core at `2fdeb3e`](https://github.com/clavenar/core/tree/2fdeb3e03da9e359a14cfa7ea4a603837da0ccce)
+- Repository layout 0.62 locates the monitor breakpoint fixture and QEMU checks.
 - Architecture draft 0.71 records the bounded reflex action audit for
   file revocation on kernel 0.1.56 and `clv-abi` 0.0.38. [Core at `163b371`](https://github.com/clavenar/core/tree/163b3713e59e2ecb2ed0042ecad2918d0539001e)
 - Repository layout 0.61 describes audit recording, inspection and the QEMU checks.
