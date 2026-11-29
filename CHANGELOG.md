@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.92 records unoptimized RV64 QEMU boot on kernel 0.1.77
+  and `clv-abi` 0.0.53. [Core at `03d27bc`](https://github.com/clavenar/core/tree/03d27bcc7c12b77270172c999f8623b00c43aca5)
+- Repository layout 0.82 describes the dev build and 128 KiB supervisor stack.
 - Architecture draft 0.91 records saved delegation decisions on kernel 0.1.76
   and `clv-abi` 0.0.53. [Core at `4995dd3`](https://github.com/clavenar/core/tree/4995dd330c1c4793a52aae1230ee56e9c88cb3ca)
 - Repository layout 0.81 describes the default delegation view of the saved audit.
