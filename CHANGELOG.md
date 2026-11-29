@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.65 records `netd` readiness and the bounded startup
+  deadline on kernel 0.1.50 and `clv-abi` 0.0.35. [Core at `3f4260a`](https://github.com/clavenar/core/tree/3f4260a1adb1868dd1a05e840cb50d76e8da8f38)
+- Repository layout 0.55 describes the acknowledgement operation and the startup QEMU checks.
 - Architecture draft 0.64 records kernel HTTPS deadlines and bounded `netd` cleanup
   on kernel 0.1.49 and `clv-abi` 0.0.34. [Core at `4279f1b`](https://github.com/clavenar/core/tree/4279f1b2ac068557a2d1f31a5687c64512803570)
 - Repository layout 0.54 describes cleanup that survives goal close or expiry and the QEMU hang checks.
