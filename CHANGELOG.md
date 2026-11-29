@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.81 records reply-budget replay on kernel 0.1.66
+  and `clv-abi` 0.0.44. [Core at `681f870`](https://github.com/clavenar/core/tree/681f8709cc6eb1a267a85588e51f1942ae90615a)
+- Repository layout 0.71 describes the shell replay path and rollover fixture.
 - Architecture draft 0.80 records reply-budget watches on kernel 0.1.65
   and `clv-abi` 0.0.44. [Core at `120c872`](https://github.com/clavenar/core/tree/120c872487369637c3a69d44fb8ba1b31d704b66)
 - Repository layout 0.70 describes the reply and stdout denial paths.
