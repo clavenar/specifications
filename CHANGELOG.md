@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.88 records replay of closed-goal denial audits on kernel 0.1.73
+  and `clv-abi` 0.0.50. [Core at `a45c361`](https://github.com/clavenar/core/tree/a45c361636d4b1a43bdf2510dce5138c656ccf67)
+- Repository layout 0.78 describes the saved audit and shell replay selection.
 - Architecture draft 0.87 records exact read-denial replay on kernel 0.1.72
   and `clv-abi` 0.0.49. [Core at `5b3d18b`](https://github.com/clavenar/core/tree/5b3d18b3bd2f925d2166808174a00c8aaa108101)
 - Repository layout 0.77 describes read-denial totals in the audit snapshot.
