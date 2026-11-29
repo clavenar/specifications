@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.83 records egress denial replay on kernel 0.1.68
+  and `clv-abi` 0.0.45. [Core at `de4bfae`](https://github.com/clavenar/core/tree/de4bfae72883cf82e197c183ac01c5c0c730d0c0)
+- Repository layout 0.73 describes the shell replay path and exact count after rollover.
 - Architecture draft 0.82 records guest-only egress watches on kernel 0.1.67
   and `clv-abi` 0.0.45. [Core at `9b2d8c1`](https://github.com/clavenar/core/tree/9b2d8c14c5804396ee69d1a78a2314d542e8ada1)
 - Repository layout 0.72 describes the shared egress audit and watch path.
