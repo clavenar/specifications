@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.73 records one opt-in read watch restart on kernel
+  0.1.58 and `clv-abi` 0.0.39. [Core at `56f6f50`](https://github.com/clavenar/core/tree/56f6f500ab1d5f540b9eed98a4a39a2504321ef4)
+- Repository layout 0.63 describes the restart path and QEMU retry checks.
 - Architecture draft 0.72 records reflex alert collection after a monitor
   fault on kernel 0.1.57 and `clv-abi` 0.0.38. [Core at `2fdeb3e`](https://github.com/clavenar/core/tree/2fdeb3e03da9e359a14cfa7ea4a603837da0ccce)
 - Repository layout 0.62 locates the monitor breakpoint fixture and QEMU checks.
