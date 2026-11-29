@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.71 records the bounded reflex action audit for
+  file revocation on kernel 0.1.56 and `clv-abi` 0.0.38. [Core at `163b371`](https://github.com/clavenar/core/tree/163b3713e59e2ecb2ed0042ecad2918d0539001e)
+- Repository layout 0.61 describes audit recording, inspection and the QEMU checks.
 - Architecture draft 0.70 records the one-shot file revocation action
   for budget watches on kernel 0.1.55 and `clv-abi` 0.0.37. [Core at `7d16b6b`](https://github.com/clavenar/core/tree/7d16b6bc9d56b9028703a68fdf6a756525868055)
 - Repository layout 0.60 describes the revocation path and QEMU checks.
