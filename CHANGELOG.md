@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.59 records `netd` recovery after a nonzero exit on kernel 0.1.44 and
+  `clv-abi` 0.0.34. [Core at `16836ac`](https://github.com/clavenar/core/tree/16836ac7a72f575ff0bc63c1d5063dab81c76fc1)
+- Repository layout 0.49 describes the shared restart path and clean-exit check.
 - Architecture draft 0.58 records the bounded `netd` restart on kernel 0.1.43 and
   `clv-abi` 0.0.34. [Core at `bf7c8a2`](https://github.com/clavenar/core/tree/bf7c8a227f0acf9f40eb55864cd4499e63fccf76)
 - Repository layout 0.48 describes the restart path and QEMU fixture.
