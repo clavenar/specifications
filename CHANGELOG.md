@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.96 records supervisor memory isolation checks on kernel 0.1.81
+  and `clv-abi` 0.0.53. [Core at `5387cf1`](https://github.com/clavenar/core/tree/5387cf18a07811767bdb0ff92f94c0b50ffa5283)
+- Repository layout 0.86 describes the supervisor memory test fixture.
 - Architecture draft 0.95 records user stack guards on kernel 0.1.80
   and `clv-abi` 0.0.53. [Core at `c2f4c03`](https://github.com/clavenar/core/tree/c2f4c030c311976faff66596064df59b8ba820ab)
 - Repository layout 0.85 describes the guard in each task's Sv39 leaf table.
