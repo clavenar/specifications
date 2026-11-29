@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.78 records read-budget replay on kernel 0.1.63
+  and `clv-abi` 0.0.43. [Core at `924a8ed`](https://github.com/clavenar/core/tree/924a8ed148d67107a303a6b84cc4d2c3d7fd6322)
+- Repository layout 0.68 describes the replay path and retained audit checks.
 - Architecture draft 0.77 records independent read-watch timeouts on kernel 0.1.62
   and `clv-abi` 0.0.43. [Core at `8aa7c3b`](https://github.com/clavenar/core/tree/8aa7c3baae92db5a7dc496c6326d164be44b68a6)
 - Repository layout 0.67 describes watch deadline enforcement and QEMU checks.
