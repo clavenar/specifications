@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.79 records read-scope replay on kernel 0.1.64
+  and `clv-abi` 0.0.43. [Core at `9e66afa`](https://github.com/clavenar/core/tree/9e66afa623939689d77523bbb72fc7ae137ec336)
+- Repository layout 0.69 describes both replay audit views and the scope checks.
 - Architecture draft 0.78 records read-budget replay on kernel 0.1.63
   and `clv-abi` 0.0.43. [Core at `924a8ed`](https://github.com/clavenar/core/tree/924a8ed148d67107a303a6b84cc4d2c3d7fd6322)
 - Repository layout 0.68 describes the replay path and retained audit checks.
