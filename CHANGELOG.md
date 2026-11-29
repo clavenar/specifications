@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.97 records goal CPU time on kernel 0.1.82
+  and `clv-abi` 0.0.54. [Core at `0a64250`](https://github.com/clavenar/core/tree/0a64250a8c36a3c991ad08fed6c83458ccceb310)
+- Repository layout 0.87 locates the CPU accounting path and QEMU fixture.
 - Architecture draft 0.96 records supervisor memory isolation checks on kernel 0.1.81
   and `clv-abi` 0.0.53. [Core at `5387cf1`](https://github.com/clavenar/core/tree/5387cf18a07811767bdb0ff92f94c0b50ffa5283)
 - Repository layout 0.86 describes the supervisor memory test fixture.
