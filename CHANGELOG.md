@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.93 records the RV64 supervisor stack guard on kernel 0.1.78
+  and `clv-abi` 0.0.53. [Core at `702cc85`](https://github.com/clavenar/core/tree/702cc85a5a1c1dc4a7ad59dbb972fcfa1eecf8ed)
+- Repository layout 0.83 describes the guard placement and shared Sv39 mapping.
 - Architecture draft 0.92 records unoptimized RV64 QEMU boot on kernel 0.1.77
   and `clv-abi` 0.0.53. [Core at `03d27bc`](https://github.com/clavenar/core/tree/03d27bcc7c12b77270172c999f8623b00c43aca5)
 - Repository layout 0.82 describes the dev build and 128 KiB supervisor stack.
