@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.85 records exact operation-filtered egress replay on kernel 0.1.70
+  and `clv-abi` 0.0.47. [Core at `fee693e`](https://github.com/clavenar/core/tree/fee693e3759521f32ba95dc6cbd65c13150a708f)
+- Repository layout 0.75 describes egress totals and the audit snapshot.
 - Architecture draft 0.84 records egress operation filters on kernel 0.1.69
   and `clv-abi` 0.0.46. [Core at `ddf80f8`](https://github.com/clavenar/core/tree/ddf80f88b5b536213292385b40c8248e2ae7736d)
 - Repository layout 0.74 describes the shared watch and replay selector.
