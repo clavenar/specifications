@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.74 records the fixed-size watch rule and its budget
+  selectors on kernel 0.1.59 and `clv-abi` 0.0.40. [Core at `6c03a6f`](https://github.com/clavenar/core/tree/6c03a6f0960f61038d4a808fac1d396172c6fc86)
+- Repository layout 0.64 describes rule evaluation and the QEMU selector cases.
 - Architecture draft 0.73 records one opt-in read watch restart on kernel
   0.1.58 and `clv-abi` 0.0.39. [Core at `56f6f50`](https://github.com/clavenar/core/tree/56f6f500ab1d5f540b9eed98a4a39a2504321ef4)
 - Repository layout 0.63 describes the restart path and QEMU retry checks.
