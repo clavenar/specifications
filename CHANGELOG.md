@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.87 records exact read-denial replay on kernel 0.1.72
+  and `clv-abi` 0.0.49. [Core at `5b3d18b`](https://github.com/clavenar/core/tree/5b3d18b3bd2f925d2166808174a00c8aaa108101)
+- Repository layout 0.77 describes read-denial totals in the audit snapshot.
 - Architecture draft 0.86 records exact reply-budget replay on kernel 0.1.71
   and `clv-abi` 0.0.48. [Core at `fa44005`](https://github.com/clavenar/core/tree/fa440050002eee705452609b4516ce9af4c76eff)
 - Repository layout 0.76 describes the reply-denial total and mixed rollover check.
