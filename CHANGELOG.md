@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.70 records the one-shot file revocation action
+  for budget watches on kernel 0.1.55 and `clv-abi` 0.0.37. [Core at `7d16b6b`](https://github.com/clavenar/core/tree/7d16b6bc9d56b9028703a68fdf6a756525868055)
+- Repository layout 0.60 describes the revocation path and QEMU checks.
 - Architecture draft 0.69 records the goal and helper read-budget trigger
   and first-denial attribution on kernel 0.1.54 and `clv-abi` 0.0.36. [Core at `0d44ae1`](https://github.com/clavenar/core/tree/0d44ae1e315d576b62a8edbe494018926fbeaa66)
 - Repository layout 0.59 describes the shared watch and QEMU trigger checks.
