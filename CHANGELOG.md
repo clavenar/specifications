@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.64 records kernel HTTPS deadlines and bounded `netd` cleanup
+  on kernel 0.1.49 and `clv-abi` 0.0.34. [Core at `4279f1b`](https://github.com/clavenar/core/tree/4279f1b2ac068557a2d1f31a5687c64512803570)
+- Repository layout 0.54 describes cleanup that survives goal close or expiry and the QEMU hang checks.
 - Architecture draft 0.63 records recovery after a VirtIO-net reset request on
   kernel 0.1.48 and `clv-abi` 0.0.34. [Core at `3ddc900`](https://github.com/clavenar/core/tree/3ddc90037c77f1f2b5387e15967ae18430278a8d)
 - Repository layout 0.53 describes detection and the repeated reset check.
