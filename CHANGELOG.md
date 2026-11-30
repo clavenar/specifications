@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.123 records interrupt-driven restart entropy on kernel 0.2.8
+  with `clv-abi` 0.0.65. [Core at `ebdbcdd`](https://github.com/clavenar/core/tree/ebdbcdd97dcde6f6ff8697cd91b5ed5dc627e0e9)
+- Repository layout 0.113 maps VirtIO RNG completion and deadline handling to the restart path.
 - Architecture draft 0.122 records blocking host checkpoint receipt lookup and retry after timeout on kernel 0.2.7
   with `clv-abi` 0.0.65. [Core at `f892888`](https://github.com/clavenar/core/tree/f8928880be9e278e5cf5bfcff8af50071d664197)
 - Repository layout 0.112 maps the shell-owned receipt lookup to the resume syscall and scheduler wakeup.
