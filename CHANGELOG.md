@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.113 records frame waits when netd is the last runnable task on kernel 0.1.98
+  and `clv-abi` 0.0.61. [Core at `812bc8a`](https://github.com/clavenar/core/tree/812bc8a94b553b71868969f0efe90f6c7be7ce3a)
+- Repository layout 0.103 maps the parked frame syscall, timer-driven wake and Ethernet check.
 - Architecture draft 0.112 records deadline-driven idle timer wakes on kernel 0.1.97
   and `clv-abi` 0.0.61. [Core at `335473b`](https://github.com/clavenar/core/tree/335473be62c20583ffc107af9d9af94865d879c6)
 - Repository layout 0.102 maps deadline selection, device polling and the QEMU wake-order check.
