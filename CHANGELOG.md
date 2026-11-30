@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.129 records QEMU recovery after abrupt stops before and after broker receipt commit on kernel 0.2.14
+  with `clv-abi` 0.0.65. [Core at `e25b6e9`](https://github.com/clavenar/core/tree/e25b6e95debb7f6dd9c967dcbb710e06df4ee512)
+- Repository layout 0.119 maps the broker crash and recovery cases to the QEMU suite.
 - Architecture draft 0.128 records interrupt-driven local checkpoint pause saves on kernel 0.2.13
   with `clv-abi` 0.0.65. [Core at `baa7f09`](https://github.com/clavenar/core/tree/baa7f09718981dd6707d12d79043746c52356305)
 - Repository layout 0.118 maps the paused agent, storage completion and deferred owner operations.
