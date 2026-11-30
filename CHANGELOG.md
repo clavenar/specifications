@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.115 groups the verification evidence and records kernel 0.2.0
+  and `clv-abi` 0.0.61. [Core at `4fd4fed`](https://github.com/clavenar/core/tree/4fd4fede3453dc2f9250454abba9b0d29b2ad32a)
+- Repository layout 0.105 includes the supervisor-memory and user-stack guard fixtures and the vulnerability reporting instructions.
 - Architecture draft 0.114 records timer-driven recovery when no task can run on kernel 0.1.99
   and `clv-abi` 0.0.61. [Core at `2ada58f`](https://github.com/clavenar/core/tree/2ada58fed277ba75f48d4624af441e5cee181f2d)
 - Repository layout 0.104 maps the shared idle loop, fresh startup frame and recovery fixture.
