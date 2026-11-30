@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.112 records deadline-driven idle timer wakes on kernel 0.1.97
+  and `clv-abi` 0.0.61. [Core at `335473b`](https://github.com/clavenar/core/tree/335473be62c20583ffc107af9d9af94865d879c6)
+- Repository layout 0.102 maps deadline selection, device polling and the QEMU wake-order check.
 - Architecture draft 0.111 records deadline-driven completion events for suspended children on kernel 0.1.96
   and `clv-abi` 0.0.61. [Core at `1c7f77f`](https://github.com/clavenar/core/tree/1c7f77f852ca691d3dcfe06db7d1b97866a03c23)
 - Repository layout 0.101 maps the shared deadline wait path and completion queue checks.
