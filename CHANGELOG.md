@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.111 records deadline-driven completion events for suspended children on kernel 0.1.96
+  and `clv-abi` 0.0.61. [Core at `1c7f77f`](https://github.com/clavenar/core/tree/1c7f77f852ca691d3dcfe06db7d1b97866a03c23)
+- Repository layout 0.101 maps the shared deadline wait path and completion queue checks.
 - Architecture draft 0.110 records timed waits for suspended children on kernel 0.1.95
   and `clv-abi` 0.0.61. [Core at `01be827`](https://github.com/clavenar/core/tree/01be827604aff506d09451c981a38ae3d17620d6)
 - Repository layout 0.100 maps the saved wait frame, timer wake and QEMU check.
