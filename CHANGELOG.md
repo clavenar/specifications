@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.126 records interrupt-driven host checkpoint launch writes on kernel 0.2.11
+  with `clv-abi` 0.0.65. [Core at `368dbd9`](https://github.com/clavenar/core/tree/368dbd9384883433584aaaba5a9029ae06b29ee9)
+- Repository layout 0.116 maps the saved host launch and dispatch after a confirmed flush.
 - Architecture draft 0.125 records interrupt-driven checkpoint resume writes on kernel 0.2.10
   with `clv-abi` 0.0.65. [Core at `90895ee`](https://github.com/clavenar/core/tree/90895ee9a3ad1f53a2684c8f78cf7128a0c3ad50)
 - Repository layout 0.115 maps the shared journal wait and checkpoint completion state.
