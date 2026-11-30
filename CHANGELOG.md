@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.109 records whole-goal cancellation reasons in child wait results on kernel 0.1.94
+  and `clv-abi` 0.0.61. [Core at `f296067`](https://github.com/clavenar/core/tree/f296067d164b49e854517dd21c5cf35299255ff1)
+- Repository layout 0.99 maps cancellation reason propagation and wait encoding.
 - Architecture draft 0.108 records timer-driven goal deadlines on kernel 0.1.93
   and `clv-abi` 0.0.60. [Core at `f56eedf`](https://github.com/clavenar/core/tree/f56eedf261ecb821ef19d39b6c57647fba7d1595)
 - Repository layout 0.98 maps deadline selection and timer updates on goal creation.
