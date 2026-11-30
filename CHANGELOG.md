@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.106 records checkpoint read-budget admission on kernel 0.1.91
+  and `clv-abi` 0.0.60. [Core at `24357ef`](https://github.com/clavenar/core/tree/24357efa06c2016ce212b5fcee4b8a1c5f136257)
+- Repository layout 0.96 maps the admission check and its QEMU fixture.
 - Architecture draft 0.105 records helper read limits across local checkpoint recovery on kernel 0.1.90
   and `clv-abi` 0.0.60. [Core at `123027a`](https://github.com/clavenar/core/tree/123027a8b1471287276b16a15232fe2b574cca46)
 - Repository layout 0.95 maps the saved helper limit and read balance restoration.
