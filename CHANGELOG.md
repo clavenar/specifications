@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.120 documents blocking native HTTPS and MCP results and the 100 ms QEMU idle check on kernel 0.2.5
+  with `clv-abi` 0.0.63. [Core at `abb5f3d`](https://github.com/clavenar/core/tree/abb5f3d28444e82f0e39ea6362d04967feea0741)
+- Repository layout 0.110 maps result collection, terminal wakeups and shell waits to the kernel and user-space sources.
 - Architecture draft 0.119 puts the native phase criteria first and gives host and guest instructions for reproducing kernel 0.2.4
   with `clv-abi` 0.0.62. [Core at `b53b21a`](https://github.com/clavenar/core/tree/b53b21a35e741a3ee9e2a82e82fc45dc93fe2231)
 - Repository layout 0.109 identifies both PLIC interrupt sources and summarizes the `netd` startup, exchange and cleanup deadlines.
