@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Architecture draft 0.130 records torn journal recovery, firmware timebase scaling, checkpoint cancellation errors and native HTTPS and MCP compatibility on kernel 0.2.20 with `clv-abi` 0.0.66. [Core at `963087f`](https://github.com/clavenar/core/tree/963087ffb8966269cf46a08fe3dc0871f5b02027)
+- Repository layout 0.120 maps journal validation, timebase parsing, TLS certificates and MCP session handling to the current source.
 - Architecture draft 0.129 records QEMU recovery after abrupt stops before and after broker receipt commit on kernel 0.2.14
   with `clv-abi` 0.0.65. [Core at `e25b6e9`](https://github.com/clavenar/core/tree/e25b6e95debb7f6dd9c967dcbb710e06df4ee512)
 - Repository layout 0.119 maps the broker crash and recovery cases to the QEMU suite.
