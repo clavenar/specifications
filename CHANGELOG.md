@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.118 records interrupt-driven VirtIO-net on kernel 0.2.3
+  with `clv-abi` 0.0.62. [Core at `45d55f6`](https://github.com/clavenar/core/tree/45d55f6b10bc1d73fd0ac7c24cb8fc7ad57c01a7)
+- Repository layout 0.108 maps NIC interrupts, the transmit watchdog and timer-driven recovery.
 - Architecture draft 0.117 records interrupt-driven UART input on kernel 0.2.2
   with `clv-abi` 0.0.62. [Core at `2531111`](https://github.com/clavenar/core/tree/25311110f55a809dde6fbc69d3ebbc4bde149448)
 - Repository layout 0.107 maps the PLIC driver, supervisor MMIO and interrupt wait path.
