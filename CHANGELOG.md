@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.103 records the final balances saved after goal close on kernel 0.1.88
+  and `clv-abi` 0.0.59. [Core at `441c6e0`](https://github.com/clavenar/core/tree/441c6e0c56f88273e3c8a3aa50dac88b977d7454)
+- Repository layout 0.93 maps the saved budget scope and QEMU fixture.
 - Architecture draft 0.102 records the helper CPU exhaustion reason in parent wait results on kernel 0.1.87
   and `clv-abi` 0.0.58. [Core at `9a6c12d`](https://github.com/clavenar/core/tree/9a6c12d03edbf995b6deede4ff24457a842bab37)
 - Repository layout 0.92 maps helper cancellation and the wait fixture.
