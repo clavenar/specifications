@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Architecture draft 0.131 records checkpoint transition and receipt validation, broker service identity, and paginated and streamed native MCP on kernel 0.2.30 with `clv-abi` 0.0.66. [Core at `61e3001`](https://github.com/clavenar/core/tree/61e3001879f965d1e720fc02a5905543aa1d4e74)
+- Repository layout 0.121 maps transport reset, receipt checks, and native MCP response handling to the current source.
 - Architecture draft 0.130 records torn journal recovery, firmware timebase scaling, checkpoint cancellation errors and native HTTPS and MCP compatibility on kernel 0.2.20 with `clv-abi` 0.0.66. [Core at `963087f`](https://github.com/clavenar/core/tree/963087ffb8966269cf46a08fe3dc0871f5b02027)
 - Repository layout 0.120 maps journal validation, timebase parsing, TLS certificates and MCP session handling to the current source.
 - Architecture draft 0.129 records QEMU recovery after abrupt stops before and after broker receipt commit on kernel 0.2.14
