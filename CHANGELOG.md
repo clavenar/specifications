@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.119 puts the native phase criteria first and gives host and guest instructions for reproducing kernel 0.2.4
+  with `clv-abi` 0.0.62. [Core at `b53b21a`](https://github.com/clavenar/core/tree/b53b21a35e741a3ee9e2a82e82fc45dc93fe2231)
+- Repository layout 0.109 identifies both PLIC interrupt sources and summarizes the `netd` startup, exchange and cleanup deadlines.
 - Architecture draft 0.118 records interrupt-driven VirtIO-net on kernel 0.2.3
   with `clv-abi` 0.0.62. [Core at `45d55f6`](https://github.com/clavenar/core/tree/45d55f6b10bc1d73fd0ac7c24cb8fc7ad57c01a7)
 - Repository layout 0.108 maps NIC interrupts, the transmit watchdog and timer-driven recovery.
