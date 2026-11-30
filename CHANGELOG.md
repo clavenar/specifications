@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.122 records blocking host checkpoint receipt lookup and retry after timeout on kernel 0.2.7
+  with `clv-abi` 0.0.65. [Core at `f892888`](https://github.com/clavenar/core/tree/f8928880be9e278e5cf5bfcff8af50071d664197)
+- Repository layout 0.112 maps the shell-owned receipt lookup to the resume syscall and scheduler wakeup.
 - Architecture draft 0.121 records interrupt-driven host plan and tool replies on kernel 0.2.6
   with `clv-abi` 0.0.64. [Core at `9e3d91d`](https://github.com/clavenar/core/tree/9e3d91df00e01528841703bd46dcffa32313c012)
 - Repository layout 0.111 maps the VirtIO-console interrupt, bridge frame assembly and scheduler wakeup.
