@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.127 records interrupt-driven checkpoint cancellation on kernel 0.2.12
+  with `clv-abi` 0.0.65. [Core at `76c976e`](https://github.com/clavenar/core/tree/76c976edbec32c760a3ee1af8781317206142dfe)
+- Repository layout 0.117 maps the cancellation record and post-flush cleanup for both call 37 modes.
 - Architecture draft 0.126 records interrupt-driven host checkpoint launch writes on kernel 0.2.11
   with `clv-abi` 0.0.65. [Core at `368dbd9`](https://github.com/clavenar/core/tree/368dbd9384883433584aaaba5a9029ae06b29ee9)
 - Repository layout 0.116 maps the saved host launch and dispatch after a confirmed flush.
