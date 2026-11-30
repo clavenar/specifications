@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.121 records interrupt-driven host plan and tool replies on kernel 0.2.6
+  with `clv-abi` 0.0.64. [Core at `9e3d91d`](https://github.com/clavenar/core/tree/9e3d91df00e01528841703bd46dcffa32313c012)
+- Repository layout 0.111 maps the VirtIO-console interrupt, bridge frame assembly and scheduler wakeup.
 - Architecture draft 0.120 documents blocking native HTTPS and MCP results and the 100 ms QEMU idle check on kernel 0.2.5
   with `clv-abi` 0.0.63. [Core at `abb5f3d`](https://github.com/clavenar/core/tree/abb5f3d28444e82f0e39ea6362d04967feea0741)
 - Repository layout 0.110 maps result collection, terminal wakeups and shell waits to the kernel and user-space sources.
