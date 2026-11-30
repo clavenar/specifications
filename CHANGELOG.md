@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.104 records open and saved RamFS read balances on kernel 0.1.89
+  and `clv-abi` 0.0.60. [Core at `662101b`](https://github.com/clavenar/core/tree/662101b332fbdd7be795f0351c6e4a827d6620fb)
+- Repository layout 0.94 maps the read counters, budget view and QEMU check.
 - Architecture draft 0.103 records the final balances saved after goal close on kernel 0.1.88
   and `clv-abi` 0.0.59. [Core at `441c6e0`](https://github.com/clavenar/core/tree/441c6e0c56f88273e3c8a3aa50dac88b977d7454)
 - Repository layout 0.93 maps the saved budget scope and QEMU fixture.
