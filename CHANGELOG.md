@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.124 records interrupt-driven durable rename commits on kernel 0.2.9
+  with `clv-abi` 0.0.65. [Core at `ac1396d`](https://github.com/clavenar/core/tree/ac1396da121405dea5f81ef8895ca8c456484943)
+- Repository layout 0.114 maps the saved commit, block IRQ and storage deadline.
 - Architecture draft 0.123 records interrupt-driven restart entropy on kernel 0.2.8
   with `clv-abi` 0.0.65. [Core at `ebdbcdd`](https://github.com/clavenar/core/tree/ebdbcdd97dcde6f6ff8697cd91b5ed5dc627e0e9)
 - Repository layout 0.113 maps VirtIO RNG completion and deadline handling to the restart path.
