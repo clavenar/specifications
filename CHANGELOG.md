@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.105 records helper read limits across local checkpoint recovery on kernel 0.1.90
+  and `clv-abi` 0.0.60. [Core at `123027a`](https://github.com/clavenar/core/tree/123027a8b1471287276b16a15232fe2b574cca46)
+- Repository layout 0.95 maps the saved helper limit and read balance restoration.
 - Architecture draft 0.104 records open and saved RamFS read balances on kernel 0.1.89
   and `clv-abi` 0.0.60. [Core at `662101b`](https://github.com/clavenar/core/tree/662101b332fbdd7be795f0351c6e4a827d6620fb)
 - Repository layout 0.94 maps the read counters, budget view and QEMU check.
