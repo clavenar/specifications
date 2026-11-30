@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.110 records timed waits for suspended children on kernel 0.1.95
+  and `clv-abi` 0.0.61. [Core at `01be827`](https://github.com/clavenar/core/tree/01be827604aff506d09451c981a38ae3d17620d6)
+- Repository layout 0.100 maps the saved wait frame, timer wake and QEMU check.
 - Architecture draft 0.109 records whole-goal cancellation reasons in child wait results on kernel 0.1.94
   and `clv-abi` 0.0.61. [Core at `f296067`](https://github.com/clavenar/core/tree/f296067d164b49e854517dd21c5cf35299255ff1)
 - Repository layout 0.99 maps cancellation reason propagation and wait encoding.
