@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.125 records interrupt-driven checkpoint resume writes on kernel 0.2.10
+  with `clv-abi` 0.0.65. [Core at `90895ee`](https://github.com/clavenar/core/tree/90895ee9a3ad1f53a2684c8f78cf7128a0c3ad50)
+- Repository layout 0.115 maps the shared journal wait and checkpoint completion state.
 - Architecture draft 0.124 records interrupt-driven durable rename commits on kernel 0.2.9
   with `clv-abi` 0.0.65. [Core at `ac1396d`](https://github.com/clavenar/core/tree/ac1396da121405dea5f81ef8895ca8c456484943)
 - Repository layout 0.114 maps the saved commit, block IRQ and storage deadline.
