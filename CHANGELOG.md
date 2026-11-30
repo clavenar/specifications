@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.114 records timer-driven recovery when no task can run on kernel 0.1.99
+  and `clv-abi` 0.0.61. [Core at `2ada58f`](https://github.com/clavenar/core/tree/2ada58fed277ba75f48d4624af441e5cee181f2d)
+- Repository layout 0.104 maps the shared idle loop, fresh startup frame and recovery fixture.
 - Architecture draft 0.113 records frame waits when netd is the last runnable task on kernel 0.1.98
   and `clv-abi` 0.0.61. [Core at `812bc8a`](https://github.com/clavenar/core/tree/812bc8a94b553b71868969f0efe90f6c7be7ce3a)
 - Repository layout 0.103 maps the parked frame syscall, timer-driven wake and Ethernet check.
