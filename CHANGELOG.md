@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.117 records interrupt-driven UART input on kernel 0.2.2
+  with `clv-abi` 0.0.62. [Core at `2531111`](https://github.com/clavenar/core/tree/25311110f55a809dde6fbc69d3ebbc4bde149448)
+- Repository layout 0.107 maps the PLIC driver, supervisor MMIO and interrupt wait path.
 - Architecture draft 0.116 records blocking UART reads on kernel 0.2.1
   and `clv-abi` 0.0.62. [Core at `79608b9`](https://github.com/clavenar/core/tree/79608b9fcf04e3d4592126df65713745a096f2dd)
 - Repository layout 0.106 maps the console wait, UART polling and the QEMU fixtures.
