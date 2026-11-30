@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.107 records the minimum RV64 CPU timer lead and the QEMU regression on kernel 0.1.92
+  and `clv-abi` 0.0.60. [Core at `04d8048`](https://github.com/clavenar/core/tree/04d80481e97dd73abb16e1c3cc13afdb653352d7)
+- Repository layout 0.97 maps the CPU timer lead and service deadline selection.
 - Architecture draft 0.106 records checkpoint read-budget admission on kernel 0.1.91
   and `clv-abi` 0.0.60. [Core at `24357ef`](https://github.com/clavenar/core/tree/24357efa06c2016ce212b5fcee4b8a1c5f136257)
 - Repository layout 0.96 maps the admission check and its QEMU fixture.
