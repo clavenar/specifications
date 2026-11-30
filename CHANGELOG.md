@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.128 records interrupt-driven local checkpoint pause saves on kernel 0.2.13
+  with `clv-abi` 0.0.65. [Core at `baa7f09`](https://github.com/clavenar/core/tree/baa7f09718981dd6707d12d79043746c52356305)
+- Repository layout 0.118 maps the paused agent, storage completion and deferred owner operations.
 - Architecture draft 0.127 records interrupt-driven checkpoint cancellation on kernel 0.2.12
   with `clv-abi` 0.0.65. [Core at `76c976e`](https://github.com/clavenar/core/tree/76c976edbec32c760a3ee1af8781317206142dfe)
 - Repository layout 0.117 maps the cancellation record and post-flush cleanup for both call 37 modes.
