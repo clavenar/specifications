@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.108 records timer-driven goal deadlines on kernel 0.1.93
+  and `clv-abi` 0.0.60. [Core at `f56eedf`](https://github.com/clavenar/core/tree/f56eedf261ecb821ef19d39b6c57647fba7d1595)
+- Repository layout 0.98 maps deadline selection and timer updates on goal creation.
 - Architecture draft 0.107 records the minimum RV64 CPU timer lead and the QEMU regression on kernel 0.1.92
   and `clv-abi` 0.0.60. [Core at `04d8048`](https://github.com/clavenar/core/tree/04d80481e97dd73abb16e1c3cc13afdb653352d7)
 - Repository layout 0.97 maps the CPU timer lead and service deadline selection.
