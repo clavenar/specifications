@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.140 records independent ELF loading, private writable data and boot-bundle verification on kernel 0.3.10 with `clv-abi` 0.0.90. [Core at `7c53ae5`](https://github.com/clavenar/core/tree/7c53ae5a95b0ee1f85df5f98fdddde2513fec632)
+- Repository layout 0.130 documents the shared Cargo workspace, portable kernel crate and RV64 acceptance workflow.
+
 - Architecture draft 0.139 documents kernel 0.3.0 with `clv-abi` 0.0.89. It corrects the four-peer networking baseline, per-peer deadlines and traffic budgets, and clarifies how rename and checkpoint journals recover together. [Core at `9972fd9`](https://github.com/clavenar/core/tree/9972fd9ce7dc544c8a7f69aa48320667d5aa5e91)
 - Repository layout 0.129 groups native HTTPS responsibilities by source module and identifies the HTTPS audit view available after goal close.
 
