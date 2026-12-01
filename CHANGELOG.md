@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.152 records WASI commands, verified stdin, boot assets, protected reply collection and read-only RamFS recovery on kernel 0.3.199 with `clv-abi` 0.0.186. [Core at `9808603`](https://github.com/clavenar/core/tree/9808603601e28311b21cb9f7ab6871d1eb78aaaf)
+- Repository layout 0.142 locates the boot assets, stream and command implementation, and portable acceptance checks.
+
 - Architecture draft 0.151 records bounded Wasm and WASI stdout execution in the RV64 bundle on kernel 0.3.158 with `clv-abi` 0.0.169. [Core at `f373458`](https://github.com/clavenar/core/tree/f373458b66ede17fb64fcb1b751b069364dddcf9)
 - Repository layout 0.141 locates the Wasm interpreter, SDK adapter and both portable release fixtures.
 
