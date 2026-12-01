@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.136 records four HTTPS peers, grant visibility, redirect denial and improved journal diagnostics on kernel 0.2.80 with `clv-abi` 0.0.78. [Core at `2a9bda6`](https://github.com/clavenar/core/tree/2a9bda6cb5ee1ffb69b8778ed2ead14d88638211)
+- Repository layout 0.126 locates peer staging, write interrupts and journal status views.
+
 - Architecture draft 0.135 records degraded rename recovery, TLS leaf pins and two-intermediate chains, native HTTPS receive budgets and rate-limit results on kernel 0.2.70 with `clv-abi` 0.0.72. [Core at `c69ebfa`](https://github.com/clavenar/core/tree/c69ebfafb608cc89b6330d8cabdf742059d65736)
 - Repository layout 0.125 locates the receive allowance enforcement and certificate pin validation.
 
