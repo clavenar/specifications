@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.138 records peer deadlines and verified probe text, elapsed-time audits, credential buffer cleanup and combined networking and journal recovery on kernel 0.2.99 with `clv-abi` 0.0.89. [Core at `a627d2b`](https://github.com/clavenar/core/tree/a627d2b644dc9f4194f39f70a247870c513ffe4d)
+- Repository layout 0.128 locates probe body verification, content encoding validation, exchange timing and the combined QEMU fixture.
+
 - Architecture draft 0.137 records per-peer probe paths and MCP limits, typed MCP outcomes and HTTPS exchange audits on kernel 0.2.90 with `clv-abi` 0.0.85. [Core at `62c46e8`](https://github.com/clavenar/core/tree/62c46e8f9e7de2c25eb55d6c044a4793a4e3e48c)
 - Repository layout 0.127 locates peer request settings, exchange accounting and saved audit views.
 
