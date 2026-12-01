@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.141 records the native ABI query, confined grants and reviewed staging from independent Rust programs on kernel 0.3.17 with `clv-abi` 0.0.93. [Core at `2f35eb2`](https://github.com/clavenar/core/tree/2f35eb2ed9655aa38204b88bff81f1cc6eaef4f1)
+- Repository layout 0.131 locates the Cargo examples and describes syscall buffer validation against mapped permissions.
+
 - Architecture draft 0.140 records independent ELF loading, private writable data and boot-bundle verification on kernel 0.3.10 with `clv-abi` 0.0.90. [Core at `7c53ae5`](https://github.com/clavenar/core/tree/7c53ae5a95b0ee1f85df5f98fdddde2513fec632)
 - Repository layout 0.130 documents the shared Cargo workspace, portable kernel crate and RV64 acceptance workflow.
 
