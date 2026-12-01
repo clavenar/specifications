@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.155 records the verified AMD64/KVM boot bundle, VirtIO devices and brokered model/tool run at kernel 0.4.55.
+- Repository layout 0.145 locates the shared device recovery, native packaging and acceptance entry points.
+
 - Architecture draft 0.154 records AMD64 user isolation and shared goal scheduling at kernel 0.4.33. [Verified Core revision](https://github.com/clavenar/core/tree/7be18b289dcf43f415ed021858b93497068da065)
 - Repository layout 0.144 locates the AMD64 implementation and QEMU checks.
 

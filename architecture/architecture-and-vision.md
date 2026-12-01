@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.154 — 1 December 2026**
+**Architecture and vision — draft 0.155 — 1 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1791,15 +1791,19 @@ Separate architecture-specific boot, interrupt entry, paging, context switching,
 | Boot | OpenSBI/QEMU virt | Compatible bootloader/firmware or direct VMM boot contract |
 | Rust target | riscv64gc-unknown-none-elf | x86_64-unknown-none |
 
-Kernel 0.4.33 enters the QEMU PC through PVH. It uses COM1, the 8259 PIC and
-PIT, and a calibrated TSC. ELF tasks run in ring three with private page
-tables and guarded stacks. Both native targets now use the same scheduler,
-syscall dispatcher, RamFS and goal budgets. The AMD64 suite exercises user
-fault recovery, two external ELF slots and a goal-scoped typed reply under
-TCG and KVM. VirtIO PCI and unattended VM lifecycle management remain
-release gates. [Core implementation](https://github.com/clavenar/core/tree/7be18b289dcf43f415ed021858b93497068da065) · [AMD64 checks](https://github.com/clavenar/core/blob/7be18b289dcf43f415ed021858b93497068da065/tests/test_amd64.py)
+The QEMU PC boots the native kernel through PVH. It uses COM1, the 8259 PIC,
+PIT, calibrated TSC and CMOS clock. Ring-three tasks have private page tables,
+guarded stacks and separate x87/SSE state. VirtIO PCI and RV64 MMIO share
+the queue and device drivers for entropy, block, console and networking.
+Both machines enforce the same goal, filesystem and syscall contracts.
 
-The early AMD64 port should target a deliberately small virtual machine profile before general PC hardware. Test user/kernel isolation, register preservation, interrupt safety and return-to-user validation on both architectures. Use the same conformance suite for native goal/capability behavior. VirtIO transport (MMIO versus PCI) and interrupt setup may vary, while queue and device logic can be reused.
+Kernel 0.4.55 packages the AMD64 kernel, pinned worker and WASI fixtures from
+independent builds. The KVM verifier recovered a checkpoint and a reviewed
+RamFS publication. Its no-NIC broker scenario used Ollama `qwen2.5:0.5b`
+and a local MCP endpoint to exercise both publication and discard. Guest DNS
+and certificate validation use a separate VirtIO-net profile. The Virtual
+V0.5 gate also requires host lease revocation, artifact review and
+reproducible teardown. [Native bundle verifier](https://github.com/clavenar/core/blob/ca782aeff5352403645f7f08fae2848b969804eb/tests/verify_native_bundle.py) · [AMD64 checks](https://github.com/clavenar/core/blob/ca782aeff5352403645f7f08fae2848b969804eb/tests/test_amd64.py)
 
 ### 33.2 Can we remove QEMU?
 

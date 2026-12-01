@@ -1,6 +1,6 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.144\
+**Document revision:** 0.145\
 **Date:** 1 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
@@ -21,12 +21,14 @@ Clavenar has three deployment modes. Native is the Rust kernel and userland shar
 
 Use a public engineering monorepo, `clavenar/core`, for the shared implementation. Keep the public specifications and website separate; split other repositories only when independent ownership, release cadence, distribution or access control warrants it.
 
-AMD64 boot, paging and interrupt code lives under `native/kernel/src/arch/amd64/`.
-The ELF parser, syscall dispatcher, scheduler and RamFS serve both targets.
-The PC boot checks run in `tests/test_amd64.py` and `.github/workflows/amd64.yml`.
-[Core at kernel 0.4.33](https://github.com/clavenar/core/tree/7be18b289dcf43f415ed021858b93497068da065)
+AMD64 boot, interrupt and page-table code lives under `native/kernel/src/arch/amd64/`.
+Shared storage recovery lives in `boot_storage.rs` and network service recovery
+in `network.rs`. `drivers/virtio/` selects the PCI or MMIO transport.
+`xtask/native_release.py` builds both target bundles. The AMD64 workflow runs
+`tests/test_amd64.py`, the shared policy transcripts and
+`tests/verify_native_bundle.py`. [Core at kernel 0.4.55](https://github.com/clavenar/core/tree/ca782aeff5352403645f7f08fae2848b969804eb)
 
-Native OS development is the primary engineering objective. The QEMU host broker handles model inference and brokered MCP calls. The guest supports MCP over local stdio and can discover and invoke the fixed `text.search` tool over native HTTPS on the simulated QEMU link or through a Linux route with TAP. The build profile can approve four peers. The goal owner selects one and can bound the bytes sent and received across all HTTPS grants on the goal. The proposed Hosted runtime would execute agents on Linux. The planned AMD64 Virtual target would execute the native kernel on Linux/KVM.
+Native OS development is the primary engineering objective. The QEMU host broker handles model inference and brokered MCP calls. The guest supports MCP over local stdio and can discover and invoke the fixed `text.search` tool over native HTTPS on the simulated QEMU link or through a Linux route with TAP. The build profile can approve four peers. The goal owner selects one and can bound the bytes sent and received across all HTTPS grants on the goal. The proposed Hosted runtime would execute agents on Linux. The AMD64 PC runs the native kernel on Linux/KVM. Goal Machine lifecycle management is a separate Virtual deliverable.
 
 ### 1.1 GitHub organization
 
