@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.149\
+**Document revision:** 0.150\
 **Date:** 1 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 records the RV64 baseline at kernel 0.4.0. The native platform overview covers both targets through kernel 0.4.174 and `clv-abi` 0.0.186. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 records the RV64 baseline at kernel 0.4.0. The native platform overview covers both targets through kernel 0.4.199 and `clv-abi` 0.0.187. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -29,6 +29,8 @@ in `network.rs`. `drivers/virtio/` selects the PCI or MMIO transport.
 `xtask/native_release.py` builds both target bundles. The AMD64 workflow runs
 `tests/test_amd64.py`, the shared policy transcripts and
 `tests/verify_native_bundle.py`. [Core at kernel 0.4.99](https://github.com/clavenar/core/tree/4260a2bdaec18fa28139b5f6152db621e3a9a50b)
+
+The native launcher's `machine_checkpoint.py` handles digest-bound checkpoint copies, single-use claims and revocation. `machine_lease.py` owns the VM's temporary storage and reconciles the final guest record. The two native bundles include an empty local checkpoint template. `tests/verify_native_pair.py` exercises both directions of the handoff. [Checkpoint implementation](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/platforms/qemu-riscv64-virt/machine_checkpoint.py) · [Paired release gate](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/tests/verify_native_pair.py)
 
 Native OS development is the primary engineering objective. The QEMU host broker handles model inference and brokered MCP calls. The guest supports MCP over local stdio and can discover and invoke the fixed `text.search` tool over native HTTPS on the simulated QEMU link or through a Linux route with TAP. The build profile can approve four peers. The goal owner selects one and can bound the bytes sent and received across all HTTPS grants on the goal. The proposed Hosted runtime would execute agents on Linux. The AMD64 PC runs the native kernel on Linux/KVM. Goal Machine lifecycle management is a separate Virtual deliverable.
 
