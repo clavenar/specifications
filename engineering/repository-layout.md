@@ -1,6 +1,6 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.145\
+**Document revision:** 0.146\
 **Date:** 1 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
@@ -17,7 +17,7 @@ Clavenar has three deployment modes. Native is the Rust kernel and userland shar
 
 - **Bare Metal** runs the native kernel directly on supported physical hardware, a later platform target.
 - **Hosted** is the proposed Linux runtime for the common goal, agent and policy contracts.
-- **Virtual** runs the native kernel as a VM guest. RV64 boots on QEMU virt and AMD64 boots on the QEMU PC with TCG or KVM. The host-side Goal Machine manager is planned.
+- **Virtual** runs the native kernel as a VM guest. RV64 boots on QEMU virt and AMD64 boots on the QEMU PC with TCG or KVM. The host bridge manages a disposable goal on either target, records its lease and authorizes artifact export. [Managed goal lifecycle](https://github.com/clavenar/core/blob/4d604d68146d9198f4aa264f11723724a1e84be2/platforms/qemu-riscv64-virt/machine_lease.py)
 
 Use a public engineering monorepo, `clavenar/core`, for the shared implementation. Keep the public specifications and website separate; split other repositories only when independent ownership, release cadence, distribution or access control warrants it.
 

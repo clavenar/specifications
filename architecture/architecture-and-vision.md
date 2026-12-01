@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.155 — 1 December 2026**
+**Architecture and vision — draft 0.156 — 1 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1801,9 +1801,11 @@ Kernel 0.4.55 packages the AMD64 kernel, pinned worker and WASI fixtures from
 independent builds. The KVM verifier recovered a checkpoint and a reviewed
 RamFS publication. Its no-NIC broker scenario used Ollama `qwen2.5:0.5b`
 and a local MCP endpoint to exercise both publication and discard. Guest DNS
-and certificate validation use a separate VirtIO-net profile. The Virtual
-V0.5 gate also requires host lease revocation, artifact review and
-reproducible teardown. [Native bundle verifier](https://github.com/clavenar/core/blob/ca782aeff5352403645f7f08fae2848b969804eb/tests/verify_native_bundle.py) · [AMD64 checks](https://github.com/clavenar/core/blob/ca782aeff5352403645f7f08fae2848b969804eb/tests/test_amd64.py)
+and certificate validation use a separate VirtIO-net profile. The managed bundle verifier now exercises a separate host wall-clock lease,
+restricted QEMU worker, measured boot, guest publication, digest-bound owner
+review and export. Revocation kills the broker and guest. An in-flight
+external call retains its reservation. Worker cgroup quotas and independent
+isolation review remain deployment work. [Managed native deployment](https://github.com/clavenar/core/blob/4d604d68146d9198f4aa264f11723724a1e84be2/docs/qemu-walkthroughs.md#run-a-disposable-goal-from-a-release) [Native bundle verifier](https://github.com/clavenar/core/blob/ca782aeff5352403645f7f08fae2848b969804eb/tests/verify_native_bundle.py) · [AMD64 checks](https://github.com/clavenar/core/blob/ca782aeff5352403645f7f08fae2848b969804eb/tests/test_amd64.py)
 
 ### 33.2 Can we remove QEMU?
 
