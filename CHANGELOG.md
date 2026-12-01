@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.145 records size-limited replacement grants, atomic staging of two exact file effects and publication attribution on kernel 0.3.46 with `clv-abi` 0.0.115. [Core at `13db707`](https://github.com/clavenar/core/tree/13db70786135d99bcbeb4fdf75f25555115189dd)
+- Repository layout 0.135 locates pair admission, staging and the replacement audit.
+
 - Architecture draft 0.144 records reviewed content replacement, atomic mixed file publication and storage fault recovery on kernel 0.3.40 with `clv-abi` 0.0.109. [Core at `bb69c75`](https://github.com/clavenar/core/tree/bb69c75176f17aed40718d2a4523a42bdea82deb)
 - Repository layout 0.134 locates the replacement grant and mixed transaction preparation.
 
