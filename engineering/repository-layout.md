@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.139\
+**Document revision:** 0.140\
 **Date:** 1 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the RV64 implementation through kernel 0.3.99 and `clv-abi` 0.0.149. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the RV64 implementation through kernel 0.3.116 and `clv-abi` 0.0.160. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -164,6 +164,7 @@ The direct serial write guard checks live goal membership in `scheduler/goal.rs`
 | `native/kernel/build/network_profile.rs` | Validates the profile and stages each peer’s DER trust anchor. The profile sets the GET path and expected body, exchange timeout, MCP path and version, search pattern, catalog limit and credential requirement. [Network profile](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/README.md#configure-a-native-network-profile) |
 | `native/kernel/src/scheduler/goal/https.rs` | Checks the grant and any required bearer token before admission. A successful claim hands the token to `netd`. Completion wakes the waiting agent and retains a successful GET body or MCP call result for collection. [HTTPS result ABI](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/native-syscall-abi.md#goal-authorized-https) |
 | `native/kernel/src/syscall/network.rs` | Charges transmitted frames when the queue accepts them and received frames after a successful copy to `netd`. [Frame accounting](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/native-syscall-abi.md#goal-authorized-https) |
+| `native/kernel/src/scheduler/goal/checkpoint/native.rs` | Encodes the peer policy, optional external ELF identity, confirmed network traffic and bounded native MCP result or status. The common checkpoint scheduler gates launch and result delivery on the journal flush. [Native MCP checkpoint ABI](https://github.com/clavenar/core/blob/e0ffd4788823dcfbf94a4375bdd4d554c333887a/docs/native-syscall-abi.md#native-mcp-checkpoint) |
 | `native/kernel/src/scheduler/goal/audit.rs` | Serves each exchange’s terminal outcome, byte counts and elapsed time through view 3 of call 50 for the open or most recently closed goal. [HTTPS audit ABI](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/native-syscall-abi.md#https-exchange-audit) |
 | `userspace/netd/tls_probe.rs` and `http_response.rs` | The TLS client checks the hostname, certificate chain and optional leaf fingerprints before sending HTTP. It accepts up to two intermediates and an optional trailing copy of the configured trust anchor. The HTTP decoder handles informational responses, body framing, content encoding and typed peer refusals. [HTTPS fixture](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#fetch-an-https-response-over-native-tcp) |
 | `userspace/netd/tls_probe/mcp.rs` and `sse.rs` | Handle handshake and per-request MCP, bounded catalog discovery, session renewal, pattern headers and a single UTF-8 search result. The stream decoder skips notifications and extracts one reply for validation. [MCP call](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#call-the-mcp-search-tool-over-native-https) · [Mixed-version fixture](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#exercise-mcp-2026-07-28) |

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.150 records native MCP checkpoint recovery and revocable, budgeted directory grants on kernel 0.3.116 with `clv-abi` 0.0.160. [Core at `e0ffd47`](https://github.com/clavenar/core/tree/e0ffd4788823dcfbf94a4375bdd4d554c333887a)
+- Repository layout 0.140 locates the native MCP checkpoint format and journal integration.
+
 - Architecture draft 0.148 records reviewed deletion, revision-bearing tree recovery and digest-pinned checkpoint recovery on kernel 0.3.80 with `clv-abi` 0.0.140. [Core at `191598b`](https://github.com/clavenar/core/tree/191598b7cb3504404bcae0b5608b140244253563)
 - Repository layout 0.138 locates the tree snapshot and checkpoint identity checks.
 
