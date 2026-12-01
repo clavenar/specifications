@@ -1,13 +1,13 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.156 — 1 December 2026**
+**Architecture and vision — draft 0.157 — 1 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
-**Native CPU targets.** RV64 on QEMU `virt` is the reference platform. AMD64 boots on the QEMU PC with TCG or KVM. Hardware-accelerated Goal Machine management is a deployment milestone.
+**Native CPU targets.** RV64 on QEMU `virt` is the reference platform. AMD64 boots on the QEMU PC with TCG or KVM. A Linux host with KVM can run a disposable AMD64 Goal Machine and review its declared output.
 
-**Implementation status, 1 December 2026.** Kernel 0.4.0 boots an RV64 bundle with a pinned external worker and four compiled Wasm modules. They exercise integer functions and WASI commands with explicit arguments, an empty environment and scoped stdin and stdout. The bundle verifier runs them during read-only RamFS recovery and checks protected reply collection after goal close. The standalone organizer combines a guest stdio search with an approved native MCP call over TLS, independent review and durable RamFS publication. Local search and brokered MCP checkpoints can resume their original external program identity. A native MCP checkpoint preserves the verified result or a bounded status for inspection after reboot. [Portable execution](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/docs/qemu-walkthroughs.md#evaluate-a-webassembly-function-in-an-external-elf) · [Packaged native MCP](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp) · [MVP scenario status](#241-demonstration-scenario)
+**Implementation status, 1 December 2026.** Kernel 0.4.99 boots reproducible RV64 and AMD64 bundles with a pinned external worker and four compiled Wasm modules. They exercise integer functions and WASI commands with explicit arguments, an empty environment and scoped stdin and stdout. The bundle verifier runs them during read-only RamFS recovery and checks protected reply collection after goal close. The standalone organizer combines a guest stdio search with an approved native MCP call over TLS, independent review and durable RamFS publication. Local search and brokered MCP checkpoints can resume their original external program identity. A native MCP checkpoint preserves the verified result or a bounded status for inspection after reboot. Both packaged targets enforce guest deadlines and discard pending guest publication when the host lease is revoked. [Native bundle acceptance](https://github.com/clavenar/core/blob/4260a2bdaec18fa28139b5f6152db621e3a9a50b/tests/verify_native_bundle.py) · [Portable execution](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/docs/qemu-walkthroughs.md#evaluate-a-webassembly-function-in-an-external-elf) · [Packaged native MCP](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp) · [MVP scenario status](#241-demonstration-scenario)
 
 > Intelligence is untrusted. Authority is explicit. Autonomy is bounded. State is reversible where possible. Execution is accountable.
 
@@ -1792,7 +1792,9 @@ Separate architecture-specific boot, interrupt entry, paging, context switching,
 | Rust target | riscv64gc-unknown-none-elf | x86_64-unknown-none |
 
 The QEMU PC boots the native kernel through PVH. It uses COM1, the 8259 PIC,
-PIT, calibrated TSC and CMOS clock. Ring-three tasks have private page tables,
+a calibrated TSC and CMOS clock. On kernel 0.4.99 the local APIC supplies one-shot
+scheduler interrupts, with a PIT fallback. Idle guests arm their earliest outstanding
+deadline and wake for device interrupts. Ring-three tasks have private page tables,
 guarded stacks and separate x87/SSE state. VirtIO PCI and RV64 MMIO share
 the queue and device drivers for entropy, block, console and networking.
 Both machines enforce the same goal, filesystem and syscall contracts.
@@ -1805,7 +1807,7 @@ and certificate validation use a separate VirtIO-net profile. The managed bundle
 restricted QEMU worker, measured boot, guest publication, digest-bound owner
 review and export. Revocation kills the broker and guest. An in-flight
 external call retains its reservation. Worker cgroup quotas and independent
-isolation review remain deployment work. [Managed native deployment](https://github.com/clavenar/core/blob/4d604d68146d9198f4aa264f11723724a1e84be2/docs/qemu-walkthroughs.md#run-a-disposable-goal-from-a-release) [Native bundle verifier](https://github.com/clavenar/core/blob/ca782aeff5352403645f7f08fae2848b969804eb/tests/verify_native_bundle.py) · [AMD64 checks](https://github.com/clavenar/core/blob/ca782aeff5352403645f7f08fae2848b969804eb/tests/test_amd64.py)
+isolation review remain deployment work. [Managed native deployment](https://github.com/clavenar/core/blob/4d604d68146d9198f4aa264f11723724a1e84be2/docs/qemu-walkthroughs.md#run-a-disposable-goal-from-a-release) · [Native bundle verifier](https://github.com/clavenar/core/blob/ca782aeff5352403645f7f08fae2848b969804eb/tests/verify_native_bundle.py) · [AMD64 checks](https://github.com/clavenar/core/blob/ca782aeff5352403645f7f08fae2848b969804eb/tests/test_amd64.py)
 
 ### 33.2 Can we remove QEMU?
 

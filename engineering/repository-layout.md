@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.146\
+**Document revision:** 0.147\
 **Date:** 1 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the RV64 implementation through kernel 0.4.0 and `clv-abi` 0.0.186. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 records the RV64 baseline at kernel 0.4.0. The native platform overview covers both targets through kernel 0.4.99 and `clv-abi` 0.0.186. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -22,11 +22,13 @@ Clavenar has three deployment modes. Native is the Rust kernel and userland shar
 Use a public engineering monorepo, `clavenar/core`, for the shared implementation. Keep the public specifications and website separate; split other repositories only when independent ownership, release cadence, distribution or access control warrants it.
 
 AMD64 boot, interrupt and page-table code lives under `native/kernel/src/arch/amd64/`.
-Shared storage recovery lives in `boot_storage.rs` and network service recovery
+Its local APIC and PIT timers use the same deadline selection as RV64 in
+`native/kernel/src/scheduler/deadline.rs`. Shared storage recovery lives
+in `boot_storage.rs` and network service recovery
 in `network.rs`. `drivers/virtio/` selects the PCI or MMIO transport.
 `xtask/native_release.py` builds both target bundles. The AMD64 workflow runs
 `tests/test_amd64.py`, the shared policy transcripts and
-`tests/verify_native_bundle.py`. [Core at kernel 0.4.55](https://github.com/clavenar/core/tree/ca782aeff5352403645f7f08fae2848b969804eb)
+`tests/verify_native_bundle.py`. [Core at kernel 0.4.99](https://github.com/clavenar/core/tree/4260a2bdaec18fa28139b5f6152db621e3a9a50b)
 
 Native OS development is the primary engineering objective. The QEMU host broker handles model inference and brokered MCP calls. The guest supports MCP over local stdio and can discover and invoke the fixed `text.search` tool over native HTTPS on the simulated QEMU link or through a Linux route with TAP. The build profile can approve four peers. The goal owner selects one and can bound the bytes sent and received across all HTTPS grants on the goal. The proposed Hosted runtime would execute agents on Linux. The AMD64 PC runs the native kernel on Linux/KVM. Goal Machine lifecycle management is a separate Virtual deliverable.
 
