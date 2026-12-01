@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.137 records per-peer probe paths and MCP limits, typed MCP outcomes and HTTPS exchange audits on kernel 0.2.90 with `clv-abi` 0.0.85. [Core at `62c46e8`](https://github.com/clavenar/core/tree/62c46e8f9e7de2c25eb55d6c044a4793a4e3e48c)
+- Repository layout 0.127 locates peer request settings, exchange accounting and saved audit views.
+
 - Architecture draft 0.136 records four HTTPS peers, grant visibility, redirect denial and improved journal diagnostics on kernel 0.2.80 with `clv-abi` 0.0.78. [Core at `2a9bda6`](https://github.com/clavenar/core/tree/2a9bda6cb5ee1ffb69b8778ed2ead14d88638211)
 - Repository layout 0.126 locates peer staging, write interrupts and journal status views.
 
