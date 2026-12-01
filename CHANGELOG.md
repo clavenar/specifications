@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.135 records degraded rename recovery, TLS leaf pins and two-intermediate chains, native HTTPS receive budgets and rate-limit results on kernel 0.2.70 with `clv-abi` 0.0.72. [Core at `c69ebfa`](https://github.com/clavenar/core/tree/c69ebfafb608cc89b6330d8cabdf742059d65736)
+- Repository layout 0.125 locates the receive allowance enforcement and certificate pin validation.
+
 - Architecture draft 0.134 records multi-goal durable snapshots, TLS record handling and one-use native MCP authorization on kernel 0.2.60 with `clv-abi` 0.0.69. [Core at `5ff8ff3`](https://github.com/clavenar/core/tree/5ff8ff30e3362b4df6228af459d1f0f959f3ab66)
 - Repository layout 0.124 maps snapshot recovery and the bearer token handoff to the implementation.
 
