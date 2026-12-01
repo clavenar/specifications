@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.144 records reviewed content replacement, atomic mixed file publication and storage fault recovery on kernel 0.3.40 with `clv-abi` 0.0.109. [Core at `bb69c75`](https://github.com/clavenar/core/tree/bb69c75176f17aed40718d2a4523a42bdea82deb)
+- Repository layout 0.134 locates the replacement grant and mixed transaction preparation.
+
 - Architecture draft 0.143 records the live model and both MCP searches in one reviewed organizer goal, offline replay and the source text postcondition on kernel 0.3.35 with `clv-abi` 0.0.105. [Core at `0ee9619`](https://github.com/clavenar/core/tree/0ee96196b3c302e7d1cae69d625d3256896b0695)
 - Repository layout 0.133 locates replay attribution, boot task table storage and RamFS postconditions.
 
