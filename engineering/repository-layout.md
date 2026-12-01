@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.140\
+**Document revision:** 0.141\
 **Date:** 1 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the RV64 implementation through kernel 0.3.116 and `clv-abi` 0.0.160. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the RV64 implementation through kernel 0.3.158 and `clv-abi` 0.0.169. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -106,6 +106,7 @@ core/
 │   │       └── syscall/                 # Dispatch and network-service calls
 │   └── linker/riscv64.ld
 ├── crates/clv-abi/src/                  # Shared syscall numbers, wire types and registries
+├── crates/clv-wasm/src/                 # User-space Wasm validation, evaluation and WASI stdout
 ├── platforms/qemu-riscv64-virt/
 │   ├── host_bridge.py                   # QEMU launcher and SQLite request journal
 │   ├── bridge_protocol.py               # Guest–host wire messages
@@ -138,6 +139,8 @@ core/
 `native/kernel/portable/src/cpio.rs` checks the boot archive before its selected ELF entries are used. `native/kernel/src/main.rs` measures each validated external ELF and `programs.rs` gives each one its own task and image slot. `scheduler/goal.rs` checks the ELF pins at goal creation. `scheduler.rs` checks the allowed worker image before admitting an agent, and `scheduler/definition.rs` binds the permitted organizer revision. `scheduler/goal/rename.rs` limits original-file reads and verdicts to the active reviewer. The `stage_rename` and `review_publication` SDK examples exercise those checks. `userspace/libclv/mcp/client.rs` contains the shared guest stdio MCP client. [Brokered release verification](https://github.com/clavenar/core/blob/42b458ceb412e447a080a90ef1a10a5713a17a4e/docs/qemu-walkthroughs.md#verify-brokered-publication-from-a-release-bundle)
 
 RamFS records each file's guest-only policy in `fs/ramfs.rs`. The open syscall in `syscall/mod.rs` restricts protected creation and rewriting to the boot shell. File grants consult the metadata in `fs/ramfs/handles.rs`, and `scheduler/goal/reads.rs` checks goal membership and the resolved file's policy before copying bytes. `syscall/mod.rs` reserves the read opt-in flag for the boot shell, and `userspace/shell/files.rs` sets it for `cat --show-protected`. Rename and preservation paths admit linked ordinary sources. The input loop in `userspace/shell/main.rs` uses the write argument parser in `userspace/shell/files.rs` to echo only the command and path during protected file entry. [Create a guest-only file](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#create-a-guest-only-ramfs-file)
+
+`crates/clv-wasm` validates and runs portable modules in a native worker. Its `memory.rs` bounds linear memory and `wasi.rs` captures the admitted stdout import. `crates/clv-abi/src/wasm.rs` encodes launch arguments and fuel options. `userspace/libclv/wasm.rs` reads file-backed modules under directory grants and sends typed goal replies. `xtask/rv64_release.py` reproduces both compiler-built fixtures, and `tests/verify_rv64_bundle.py` executes them in the pinned `wasm_const` ELF. [Portable worker walkthrough](https://github.com/clavenar/core/blob/f373458b66ede17fb64fcb1b751b069364dddcf9/docs/qemu-walkthroughs.md#evaluate-a-webassembly-function-in-an-external-elf)
 
 `fs/ramfs/rename.rs` prepares reviewed deletion along with other file changes. `fs/ramfs/durable.rs` encodes the surviving tree, batch digest and committed revision. `scheduler/goal/checkpoint.rs` restores the local worker and its charges, and `scheduler/goal/checkpoint/host.rs` reconciles the broker receipt. Both checkpoint paths check the saved external program identity before resuming. [Revision recovery](https://github.com/clavenar/core/blob/191598b7cb3504404bcae0b5608b140244253563/docs/qemu-walkthroughs.md#recover-the-committed-ramfs-revision) · [Checkpoint verification](https://github.com/clavenar/core/blob/191598b7cb3504404bcae0b5608b140244253563/tests/verify_rv64_bundle.py)
 
@@ -661,7 +664,7 @@ sdk/
 └── typescript/              # Initial TypeScript client
 ```
 
-The public Rust SDK lives in `crates/clv-sdk/`; `sdk/` contains other language bindings until independently maintained. Ordinary native ELF programs are first-class workloads. Tools can publish structured manifests for discovery by agents and selective exposure through MCP. Portable WebAssembly/WASI support is later work, not a dependency of the first native release. Do not equate supporting ELF with full Linux binary compatibility or full POSIX support.
+The native Rust SDK lives in `userspace/libclv/`. The target layout places the cross-backend Rust SDK in `crates/clv-sdk/` and other language bindings under `sdk/`. Ordinary native ELF programs are first-class workloads. Tools can publish structured manifests for discovery by agents and selective exposure through MCP. The bounded WebAssembly interpreter and WASI stdout binding run in native user-space workers. The current ELF ABI targets Clavenar on RV64.
 
 ## 9. Reference agents and packages
 

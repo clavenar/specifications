@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.151 records bounded Wasm and WASI stdout execution in the RV64 bundle on kernel 0.3.158 with `clv-abi` 0.0.169. [Core at `f373458`](https://github.com/clavenar/core/tree/f373458b66ede17fb64fcb1b751b069364dddcf9)
+- Repository layout 0.141 locates the Wasm interpreter, SDK adapter and both portable release fixtures.
+
 - Architecture draft 0.150 records native MCP checkpoint recovery and revocable, budgeted directory grants on kernel 0.3.116 with `clv-abi` 0.0.160. [Core at `e0ffd47`](https://github.com/clavenar/core/tree/e0ffd4788823dcfbf94a4375bdd4d554c333887a)
 - Repository layout 0.140 locates the native MCP checkpoint format and journal integration.
 
