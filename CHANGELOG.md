@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.134 records multi-goal durable snapshots, TLS record handling and one-use native MCP authorization on kernel 0.2.60 with `clv-abi` 0.0.69. [Core at `5ff8ff3`](https://github.com/clavenar/core/tree/5ff8ff30e3362b4df6228af459d1f0f959f3ab66)
+- Repository layout 0.124 maps snapshot recovery and the bearer token handoff to the implementation.
+
 - Architecture draft 0.133 records separate durable journals, host receipt validation and per-peer MCP paths and revisions on kernel 0.2.50 with `clv-abi` 0.0.67. [Core at `ef223e6`](https://github.com/clavenar/core/tree/ef223e63f0c6e356ae0bcaf96f78c48759f08e10)
 - Repository layout 0.123 maps journal discovery, broker attachments and per-request MCP to the implementation.
 
