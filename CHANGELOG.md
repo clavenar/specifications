@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.139 documents kernel 0.3.0 with `clv-abi` 0.0.89. It corrects the four-peer networking baseline, per-peer deadlines and traffic budgets, and clarifies how rename and checkpoint journals recover together. [Core at `9972fd9`](https://github.com/clavenar/core/tree/9972fd9ce7dc544c8a7f69aa48320667d5aa5e91)
+- Repository layout 0.129 groups native HTTPS responsibilities by source module and identifies the HTTPS audit view available after goal close.
+
 - Architecture draft 0.138 records peer deadlines and verified probe text, elapsed-time audits, credential buffer cleanup and combined networking and journal recovery on kernel 0.2.99 with `clv-abi` 0.0.89. [Core at `a627d2b`](https://github.com/clavenar/core/tree/a627d2b644dc9f4194f39f70a247870c513ffe4d)
 - Repository layout 0.128 locates probe body verification, content encoding validation, exchange timing and the combined QEMU fixture.
 
