@@ -4,8 +4,8 @@ This repository publishes the Clavenar architecture and engineering layout.
 
 ## Project documents
 
-- [Architecture and vision, draft 0.147](architecture/architecture-and-vision.md) defines the goals, security model and release criteria.
-- [Repository layout, revision 0.137](engineering/repository-layout.md) locates the current native implementation and maps the planned components.
+- [Architecture and vision, draft 0.148](architecture/architecture-and-vision.md) defines the goals, security model and release criteria.
+- [Repository layout, revision 0.138](engineering/repository-layout.md) locates the current native implementation and maps the planned components.
 - [Changelog](CHANGELOG.md) records document revisions.
 
 ## RV64 verification
@@ -13,6 +13,8 @@ This repository publishes the Clavenar architecture and engineering layout.
 The published baseline is Core `13db707`, kernel 0.3.46 and `clv-abi` 0.0.115. Section 21.1 walks through a complete file-search goal at `clsh>` and gives the Linux commands for the shell, Ethernet and HTTPS checks. Section 24.1 maps the file-organizer scenarios to their QEMU walkthroughs. [Reproduce the baseline](architecture/architecture-and-vision.md#211-reproduce-the-baseline) · [MVP scenario status](architecture/architecture-and-vision.md#241-demonstration-scenario)
 
 The kernel 0.3.70 bundle verifier runs an independently compiled organizer and reviewer with both ELF digests pinned. The same run uses Ollama, guest stdio MCP and a remote MCP endpoint. A third task reports whether the owner published or discarded the change. [Brokered release verification](https://github.com/clavenar/core/blob/42b458ceb412e447a080a90ef1a10a5713a17a4e/docs/qemu-walkthroughs.md#verify-brokered-publication-from-a-release-bundle)
+
+Kernel 0.3.80 supports reviewed deletion, restoration of the committed RamFS revision, and local and brokered checkpoint recovery under the saved external ELF identity. [RV64 persistence verification](architecture/architecture-and-vision.md#rv64-verification-by-phase)
 
 ### Boot and isolation
 

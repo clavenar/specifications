@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.137\
+**Document revision:** 0.138\
 **Date:** 1 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the RV64 implementation through kernel 0.3.70 and `clv-abi` 0.0.133. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the RV64 implementation through kernel 0.3.80 and `clv-abi` 0.0.140. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -138,6 +138,8 @@ core/
 `native/kernel/portable/src/cpio.rs` checks the boot archive before its selected ELF entries are used. `native/kernel/src/main.rs` measures each validated external ELF and `programs.rs` gives each one its own task and image slot. `scheduler/goal.rs` checks the ELF pins at goal creation. `scheduler.rs` checks the allowed worker image before admitting an agent, and `scheduler/definition.rs` binds the permitted organizer revision. `scheduler/goal/rename.rs` limits original-file reads and verdicts to the active reviewer. The `stage_rename` and `review_publication` SDK examples exercise those checks. `userspace/libclv/mcp/client.rs` contains the shared guest stdio MCP client. [Brokered release verification](https://github.com/clavenar/core/blob/42b458ceb412e447a080a90ef1a10a5713a17a4e/docs/qemu-walkthroughs.md#verify-brokered-publication-from-a-release-bundle)
 
 RamFS records each file's guest-only policy in `fs/ramfs.rs`. The open syscall in `syscall/mod.rs` restricts protected creation and rewriting to the boot shell. File grants consult the metadata in `fs/ramfs/handles.rs`, and `scheduler/goal/reads.rs` checks goal membership and the resolved file's policy before copying bytes. `syscall/mod.rs` reserves the read opt-in flag for the boot shell, and `userspace/shell/files.rs` sets it for `cat --show-protected`. Rename and preservation paths admit linked ordinary sources. The input loop in `userspace/shell/main.rs` uses the write argument parser in `userspace/shell/files.rs` to echo only the command and path during protected file entry. [Create a guest-only file](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#create-a-guest-only-ramfs-file)
+
+`fs/ramfs/rename.rs` prepares reviewed deletion along with other file changes. `fs/ramfs/durable.rs` encodes the surviving tree, batch digest and committed revision. `scheduler/goal/checkpoint.rs` restores the local worker and its charges, and `scheduler/goal/checkpoint/host.rs` reconciles the broker receipt. Both checkpoint paths check the saved external program identity before resuming. [Revision recovery](https://github.com/clavenar/core/blob/191598b7cb3504404bcae0b5608b140244253563/docs/qemu-walkthroughs.md#recover-the-committed-ramfs-revision) · [Checkpoint verification](https://github.com/clavenar/core/blob/191598b7cb3504404bcae0b5608b140244253563/tests/verify_rv64_bundle.py)
 
 `syscall/mod.rs` checks the boot-shell identity in `scheduler.rs` before reading the UART in either mode. A blocking read saves its trap frame in the scheduler and enables the UART receive interrupt. `drivers/plic.rs` routes UART interrupt 10 to the boot hart's supervisor context. `memory/sv39.rs` maps the required PLIC pages in each task's supervisor address space. `arch/riscv64/interrupt.rs` checks which local sources woke the parked hart. `arch/riscv64/trap.rs` handles UART interrupts in the idle loop and on user traps. It masks the receive interrupt, completes the claim and lets the shell retry the call.
 
