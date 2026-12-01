@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.138\
+**Document revision:** 0.139\
 **Date:** 1 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the RV64 implementation through kernel 0.3.80 and `clv-abi` 0.0.140. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the RV64 implementation through kernel 0.3.99 and `clv-abi` 0.0.149. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -262,6 +262,8 @@ On a successful close, `scheduler/goal.rs` saves the histories in `GoalAudit`, t
 `scheduler/goal.rs` saves the final reply, HTTPS transmit and receive, CPU and RamFS read balances in `ClosedGoalAudit` after close cleanup. `scheduler/goal/reads.rs` charges successful copies and supplies the whole-goal total to both the budget and read audit. `crates/clv-abi/src/budget.rs` defines the scope and read view for call 43. `userspace/shell/goal.rs` uses the saved handle for `goal budget --last-closed`. `tests/test_qemu_guest_only.py` checks the saved values and replacement rules. [Inspect the budget of a closed goal](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#inspect-the-budget-of-a-closed-goal) · [RamFS read balance ABI](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/native-syscall-abi.md#ramfs-read-balances)
 
 The QEMU platform contains the host broker, its backends and the host-side networking fixtures. The walkthroughs give runnable fixtures and expected output. The `tls` mode of `platforms/qemu-riscv64-virt/network_fixture.py` verifies guest-only denials for all four native HTTPS operations and then completes an ordinary GET on the same link. The `netd-restart` mode supplies separate entropy samples and exercises a user-mode fault and nonzero exit after an HTTPS GET. Separate boots withhold transmit completion or simulate `DEVICE_NEEDS_RESET` to exercise recovery from the timer and the frame syscall. A repeat reset request leaves networking offline. The startup cases hold the acknowledgement, check zero HTTPS frames and verify a fresh request after release. A separate boot misses both startup deadlines and keeps networking offline. The queued-request case verifies that expiry and cancellation preserve recovery, then checks zero transmitted bytes, timeout and a fresh request after restart. The claimed-request hang case closes the timed-out goal during the 250 ms cleanup period and completes a fresh request after restart. A second hang checks goal expiry and the spent restart allowance. The fixture checks transmit charges, a fresh authorized request, the shared restart limit and clean shutdown. The delayed reset and held-seed cases verify shell reads during recovery and cover a successful restart and a timeout for each wait. The Linux route walkthrough reuses the platform's `mcp_fixture.py` as the HTTPS service. [Linux route walkthrough](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#call-mcp-across-a-linux-route) [QEMU walkthroughs](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md) · [RV64 baseline](../architecture/architecture-and-vision.md#21-rv64-prototype-and-verification-baseline)
+
+The `mcp-packaged` mode boots a reproducibly built TLS bundle on the routed fixture. `qemu_artifacts.py` builds the two independent example ELFs and puts them in the boot archive. The fixture verifies the three publication roles and reboots the ELF to recover the committed file and digest from a read-only journal. [Packaged native acceptance](https://github.com/clavenar/core/blob/34f3dd8115e4fb16056834df253ffcc2b35dc6f6/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp)
 
 ### 2.2 Target Core tree
 
@@ -894,7 +896,7 @@ The `qemu-supervisor-memory-test` fixture initializes a writable supervisor RAM 
 
 ### 13.2 Planned tooling and releases
 
-The root Cargo workspace shares one lockfile across the kernel, network service and libraries. `xtask/rv64_release.py` builds the default release ELF and can package it with a checksum, Git revision, toolchain and ABI version. The RV64 workflow runs the host and guest checks and uploads tested bundles on main. The `just` recipes and additional workflows below describe future work. [RV64 build and bundle](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/README.md#build-a-distributable-rv64-elf)
+The root Cargo workspace shares one lockfile across the kernel, network service and libraries. `xtask/rv64_release.py` packages default or TLS-enabled RV64 ELFs with checksums, source revision, toolchain and ABI version. TLS builds record the verified profile and trust anchor fingerprints. The RV64 workflow checks an independent rebuild, exercises the native MCP fixture and uploads tested default bundles on `main`. The `just` recipes and additional workflows below describe future work. [RV64 build and bundle](https://github.com/clavenar/core/blob/34f3dd8115e4fb16056834df253ffcc2b35dc6f6/README.md#build-a-distributable-rv64-elf) · [RV64 workflow](https://github.com/clavenar/core/blob/34f3dd8115e4fb16056834df253ffcc2b35dc6f6/.github/workflows/riscv64.yml)
 
 ```bash
 just build riscv64

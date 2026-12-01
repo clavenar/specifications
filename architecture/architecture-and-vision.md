@@ -1,13 +1,13 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.148 — 1 December 2026**
+**Architecture and vision — draft 0.149 — 1 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
 **Native CPU targets.** RV64 on QEMU `virt` is the reference platform. AMD64 is planned for hardware-accelerated Goal Machines.
 
-**Implementation status, 1 December 2026.** The kernel 0.3.80 RV64 bundle boots an independently compiled organizer and reviewer in separate Sv39 tasks from one archive. The goal pins both ELF digests. The organizer uses local Ollama, guest stdio MCP and approved remote MCP before staging its granted change. The reviewer can inspect original file bytes at the captured revision. RamFS publishes approved changes, including deletions, under one revision and attributes the decision to both launches. The tree journal can recover that revision and the batch digest. Local search and brokered MCP checkpoints can resume their original external program identity after reboot. Native networking supports a single-use grant to a build-approved HTTPS peer with transmit and receive budgets, and guest-only goals restrict external calls, member serial output and publication. [Verified baseline](#21-rv64-prototype-and-verification-baseline) · [MVP scenario status](#241-demonstration-scenario)
+**Implementation status, 1 December 2026.** Kernel 0.3.99 packages reproducible default and TLS-enabled RV64 ELFs. The standalone organizer uses a guest stdio MCP search and an approved native MCP call over TLS. The verifier boots digest-pinned worker and reviewer ELFs and an isolated publication monitor. It checks the collected tool result, reviewed batch and recovered RamFS revision. The brokered workflow also supports local Ollama and mediated MCP. Local search and brokered MCP checkpoints can resume their original external program identity after reboot. Guest-only goals restrict external calls, member serial output and publication. [Packaged native acceptance](https://github.com/clavenar/core/blob/34f3dd8115e4fb16056834df253ffcc2b35dc6f6/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp) · [MVP scenario status](#241-demonstration-scenario)
 
 > Intelligence is untrusted. Authority is explicit. Autonomy is bounded. State is reversible where possible. Execution is accountable.
 
@@ -965,6 +965,8 @@ A server can include a copy of the configured trust anchor after its intermediat
 Each peer can set its own HTTPS GET path and MCP search pattern. The default paths are `/probe` for GET and `/mcp` for Streamable HTTP. The peer can set a shorter exchange timeout and pin one UTF-8 probe line of up to 64 bytes. The earlier goal deadline takes precedence. The agent returns the verified text through its reply budget. A peer can bound discovery to one, two or three pages. Native MCP reports tool failures and matching JSON-RPC errors. When the peer asks for more input, the current read-only invocation ends with that outcome. [Network profile](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/README.md#configure-a-native-network-profile) · [Peer selection and grants](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#select-an-https-peer-per-goal)
 
 The boot shell reads up to four HTTPS outcomes with `goal audit --https`. Each row identifies the admitted request, child, operation and peer. It records the terminal status or child cancellation reason, the Ethernet bytes charged to that request and monotonic elapsed time. The most recently closed goal retains the rows for the current boot. [HTTPS audit ABI](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/native-syscall-abi.md#https-exchange-audit)
+
+The extended HTTPS audit records the verified result length, SHA-256 and whether the caller collected the terminal status. Local admission denials retain the authenticated launch and exact counts by operation. A bounded watch can revoke the source grant and stop a dependent organizer exchange. Offline replay uses the saved counts. [Native audit ABI](https://github.com/clavenar/core/blob/34f3dd8115e4fb16056834df253ffcc2b35dc6f6/docs/native-syscall-abi.md#https-exchange-audit)
 
 An authenticated HTTP 403 ends the exchange with a peer refusal status. The HTTP client requests identity encoding and validates the declared response coding. `netd` clears its temporary HTTP response and result buffers after credentialed MCP. [HTTPS fixture](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#fetch-an-https-response-over-native-tcp)
 
