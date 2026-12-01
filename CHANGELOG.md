@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.147 records the packaged organizer and reviewer with both ELF digests pinned, original-file review and live brokered publication on kernel 0.3.70 with `clv-abi` 0.0.133. [Core at `42b458c`](https://github.com/clavenar/core/tree/42b458ceb412e447a080a90ef1a10a5713a17a4e)
+- Repository layout 0.137 locates the organizer admission checks, reviewer access and shared MCP client.
+
 - Architecture draft 0.146 records separate staging and review ELFs, digest-pinned reviewer admission, publication and rejection audit, and durable batch receipts on kernel 0.3.66 with `clv-abi` 0.0.131. [Core at `8a4ab92`](https://github.com/clavenar/core/tree/8a4ab929a2028eb3729b7cee0935a1552ec4de6a)
 - Repository layout 0.136 locates the boot archive parser, executable measurements, review deadline and SDK reviewer example.
 

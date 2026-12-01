@@ -4,15 +4,15 @@ This repository publishes the Clavenar architecture and engineering layout.
 
 ## Project documents
 
-- [Architecture and vision, draft 0.146](architecture/architecture-and-vision.md) defines the goals, security model and release criteria.
-- [Repository layout, revision 0.136](engineering/repository-layout.md) locates the current native implementation and maps the planned components.
+- [Architecture and vision, draft 0.147](architecture/architecture-and-vision.md) defines the goals, security model and release criteria.
+- [Repository layout, revision 0.137](engineering/repository-layout.md) locates the current native implementation and maps the planned components.
 - [Changelog](CHANGELOG.md) records document revisions.
 
 ## RV64 verification
 
 The published baseline is Core `13db707`, kernel 0.3.46 and `clv-abi` 0.0.115. Section 21.1 walks through a complete file-search goal at `clsh>` and gives the Linux commands for the shell, Ethernet and HTTPS checks. Section 24.1 maps the file-organizer scenarios to their QEMU walkthroughs. [Reproduce the baseline](architecture/architecture-and-vision.md#211-reproduce-the-baseline) · [MVP scenario status](architecture/architecture-and-vision.md#241-demonstration-scenario)
 
-The kernel 0.3.66 bundle verifier boots separate staging and review ELFs, checks the reviewer's configured digest and exercises publication and rejection. A third task observes the final outcome. [Independent reviewer walkthrough](https://github.com/clavenar/core/blob/8a4ab929a2028eb3729b7cee0935a1552ec4de6a/docs/qemu-walkthroughs.md#require-an-independent-reviewer)
+The kernel 0.3.70 bundle verifier runs an independently compiled organizer and reviewer with both ELF digests pinned. The same run uses Ollama, guest stdio MCP and a remote MCP endpoint. A third task reports whether the owner published or discarded the change. [Brokered release verification](https://github.com/clavenar/core/blob/42b458ceb412e447a080a90ef1a10a5713a17a4e/docs/qemu-walkthroughs.md#verify-brokered-publication-from-a-release-bundle)
 
 ### Boot and isolation
 

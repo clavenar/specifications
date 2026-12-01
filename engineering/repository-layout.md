@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.136\
+**Document revision:** 0.137\
 **Date:** 1 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the RV64 implementation through kernel 0.3.66 and `clv-abi` 0.0.131. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the RV64 implementation through kernel 0.3.70 and `clv-abi` 0.0.133. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -135,7 +135,7 @@ core/
         └── tls_probe/sse.rs             # Bounded server-sent event decoding
 ```
 
-`native/kernel/portable/src/cpio.rs` checks the boot archive before its selected ELF entries are used. `native/kernel/src/main.rs` measures each validated external ELF and `programs.rs` gives each one its own task and image slot. `scheduler/goal.rs` checks the required reviewer digest at goal creation. `scheduler/goal/rename.rs` binds the previewed batch to the active review launch, accepts its decision and expires a stalled reviewer. The `review_publication` SDK example exercises that authority in user mode. [Boot archive parser](https://github.com/clavenar/core/blob/8a4ab929a2028eb3729b7cee0935a1552ec4de6a/native/kernel/portable/src/cpio.rs) · [Reviewer walkthrough](https://github.com/clavenar/core/blob/8a4ab929a2028eb3729b7cee0935a1552ec4de6a/docs/qemu-walkthroughs.md#require-an-independent-reviewer)
+`native/kernel/portable/src/cpio.rs` checks the boot archive before its selected ELF entries are used. `native/kernel/src/main.rs` measures each validated external ELF and `programs.rs` gives each one its own task and image slot. `scheduler/goal.rs` checks the ELF pins at goal creation. `scheduler.rs` checks the allowed worker image before admitting an agent, and `scheduler/definition.rs` binds the permitted organizer revision. `scheduler/goal/rename.rs` limits original-file reads and verdicts to the active reviewer. The `stage_rename` and `review_publication` SDK examples exercise those checks. `userspace/libclv/mcp/client.rs` contains the shared guest stdio MCP client. [Brokered release verification](https://github.com/clavenar/core/blob/42b458ceb412e447a080a90ef1a10a5713a17a4e/docs/qemu-walkthroughs.md#verify-brokered-publication-from-a-release-bundle)
 
 RamFS records each file's guest-only policy in `fs/ramfs.rs`. The open syscall in `syscall/mod.rs` restricts protected creation and rewriting to the boot shell. File grants consult the metadata in `fs/ramfs/handles.rs`, and `scheduler/goal/reads.rs` checks goal membership and the resolved file's policy before copying bytes. `syscall/mod.rs` reserves the read opt-in flag for the boot shell, and `userspace/shell/files.rs` sets it for `cat --show-protected`. Rename and preservation paths admit linked ordinary sources. The input loop in `userspace/shell/main.rs` uses the write argument parser in `userspace/shell/files.rs` to echo only the command and path during protected file entry. [Create a guest-only file](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#create-a-guest-only-ramfs-file)
 
