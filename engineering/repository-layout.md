@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.147\
+**Document revision:** 0.148\
 **Date:** 1 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 records the RV64 baseline at kernel 0.4.0. The native platform overview covers both targets through kernel 0.4.99 and `clv-abi` 0.0.186. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 records the RV64 baseline at kernel 0.4.0. The native platform overview covers both targets through kernel 0.4.119 and `clv-abi` 0.0.186. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -49,6 +49,8 @@ Native OS development is the primary engineering objective. The QEMU host broker
 | `clavenar/infrastructure` | Private | When operational deployments exist | Infrastructure-as-code, release and production operations; secret references, never plaintext credentials |
 
 The first three repositories form the bootstrap. The remaining names are proposals. Keep reference agents and the first language bindings in Core until independent ownership or distribution justifies a split.
+
+The shared QEMU launcher uses `machine_resources.py` for Linux cgroup v2 limits, `machine_record.py` for owner-side recovery, and `machine_artifact.py` for the durable tree, approval and transfer of one reviewed file. `machine_goal.py` binds guest completion to the reviewed batch digest. [Managed native machines](https://github.com/clavenar/core/tree/043af3d9f66df113425f1c66fa13435440383807/platforms/qemu-riscv64-virt)
 
 ## 2. Main repository: `clavenar/core`
 
