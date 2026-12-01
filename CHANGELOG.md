@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.143 records the live model and both MCP searches in one reviewed organizer goal, offline replay and the source text postcondition on kernel 0.3.35 with `clv-abi` 0.0.105. [Core at `0ee9619`](https://github.com/clavenar/core/tree/0ee96196b3c302e7d1cae69d625d3256896b0695)
+- Repository layout 0.133 locates replay attribution, boot task table storage and RamFS postconditions.
+
 - Architecture draft 0.142 records pinned local and model-backed file organization, nested durable recovery, and validated journal receipts on kernel 0.3.27 with `clv-abi` 0.0.99. [Core at `a1112b4`](https://github.com/clavenar/core/tree/a1112b4694889658685feed4013f6a60ea29cfa4)
 - Repository layout 0.132 locates the organizer definitions and tree journal and records the 160 KiB supervisor stack.
 
