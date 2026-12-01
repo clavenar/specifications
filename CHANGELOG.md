@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.153 records the kernel 0.4.0 bundle with `clv-abi` 0.0.186, preserves the historical 0.3.46 walkthrough and clarifies the planned Linux Hosted sandbox. [Core at `d0c13ac`](https://github.com/clavenar/core/tree/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd)
+- Repository layout 0.143 corrects the toolchain targets, bundled image limits and SDK description, and locates the shared QEMU artifact builders.
+
 - Architecture draft 0.152 records WASI commands, verified stdin, boot assets, protected reply collection and read-only RamFS recovery on kernel 0.3.199 with `clv-abi` 0.0.186. [Core at `9808603`](https://github.com/clavenar/core/tree/9808603601e28311b21cb9f7ab6871d1eb78aaaf)
 - Repository layout 0.142 locates the boot assets, stream and command implementation, and portable acceptance checks.
 
@@ -10,6 +13,9 @@
 
 - Architecture draft 0.150 records native MCP checkpoint recovery and revocable, budgeted directory grants on kernel 0.3.116 with `clv-abi` 0.0.160. [Core at `e0ffd47`](https://github.com/clavenar/core/tree/e0ffd4788823dcfbf94a4375bdd4d554c333887a)
 - Repository layout 0.140 locates the native MCP checkpoint format and journal integration.
+
+- Architecture draft 0.149 records standalone native MCP, independent review and recovery on kernel 0.3.99 with `clv-abi` 0.0.149. [Core at `34f3dd8`](https://github.com/clavenar/core/tree/34f3dd8115e4fb16056834df253ffcc2b35dc6f6)
+- Repository layout 0.139 locates the reproducible TLS bundle and routed publication checks.
 
 - Architecture draft 0.148 records reviewed deletion, revision-bearing tree recovery and digest-pinned checkpoint recovery on kernel 0.3.80 with `clv-abi` 0.0.140. [Core at `191598b`](https://github.com/clavenar/core/tree/191598b7cb3504404bcae0b5608b140244253563)
 - Repository layout 0.138 locates the tree snapshot and checkpoint identity checks.

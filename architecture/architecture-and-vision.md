@@ -1,13 +1,13 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.152 — 1 December 2026**
+**Architecture and vision — draft 0.153 — 1 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
 **Native CPU targets.** RV64 on QEMU `virt` is the reference platform. AMD64 is planned for hardware-accelerated Goal Machines.
 
-**Implementation status, 1 December 2026.** Kernel 0.3.199 boots an RV64 bundle with a pinned external worker and four compiled Wasm modules. They exercise integer functions and WASI commands with explicit arguments, an empty environment and scoped stdin and stdout. The bundle verifier runs them during read-only RamFS recovery and checks protected reply collection after goal close. The standalone organizer combines a guest stdio search with an approved native MCP call over TLS, independent review and durable RamFS publication. Local search and brokered MCP checkpoints can resume their original external program identity. A native MCP checkpoint preserves the verified result or a bounded status for inspection after reboot. [Portable execution](https://github.com/clavenar/core/blob/9808603601e28311b21cb9f7ab6871d1eb78aaaf/docs/qemu-walkthroughs.md#evaluate-a-webassembly-function-in-an-external-elf) · [Packaged native MCP](https://github.com/clavenar/core/blob/9808603601e28311b21cb9f7ab6871d1eb78aaaf/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp) · [MVP scenario status](#241-demonstration-scenario)
+**Implementation status, 1 December 2026.** Kernel 0.4.0 boots an RV64 bundle with a pinned external worker and four compiled Wasm modules. They exercise integer functions and WASI commands with explicit arguments, an empty environment and scoped stdin and stdout. The bundle verifier runs them during read-only RamFS recovery and checks protected reply collection after goal close. The standalone organizer combines a guest stdio search with an approved native MCP call over TLS, independent review and durable RamFS publication. Local search and brokered MCP checkpoints can resume their original external program identity. A native MCP checkpoint preserves the verified result or a bounded status for inspection after reboot. [Portable execution](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/docs/qemu-walkthroughs.md#evaluate-a-webassembly-function-in-an-external-elf) · [Packaged native MCP](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp) · [MVP scenario status](#241-demonstration-scenario)
 
 > Intelligence is untrusted. Authority is explicit. Autonomy is bounded. State is reversible where possible. Execution is accountable.
 
@@ -735,7 +735,7 @@ These primary sources describe the mechanisms used for comparison.
 
 ## 21. RV64 prototype and verification baseline
 
-The examples below use published Core revision `13db707`, kernel 0.3.46 and `clv-abi` 0.0.115. The guest boots on QEMU `virt` with OpenSBI and one RV64 hart. The package version identifies this build. Section 23 defines the cumulative release gates. [Core at `13db707`](https://github.com/clavenar/core/tree/13db70786135d99bcbeb4fdf75f25555115189dd) · [Build and boot](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/README.md#build-and-run-the-rv64-kernel)
+Section 21.1 preserves the file-search walkthrough at Core `13db707`, kernel 0.3.46 and `clv-abi` 0.0.115. For the verified 0.4.0 build at `d0c13ac`, use the RV64 boot bundle. Both boot with OpenSBI on a single QEMU `virt` hart. Section 23 tracks later evidence against the cumulative release gates. [Historical source](https://github.com/clavenar/core/tree/13db70786135d99bcbeb4fdf75f25555115189dd) · [0.4.0 boot bundle](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/README.md#build-a-distributable-rv64-elf) · [Evidence by phase](#rv64-verification-by-phase)
 
 The ELF loader verifies that the complete RV64 entry instruction is present and reserves all segment frames together. Sv39 setup validates each user stack range and reserves its frames and private page tables together. [User stack guard](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#verify-a-user-stack-guard)
 
@@ -1565,7 +1565,7 @@ Use cgroups to enforce memory, process count and CPU bandwidth limits; a cumulat
 
 ### 31.4 Sandbox profiles and revocation
 
-The initial Hosted backend runs Linux native processes (including existing Python and Rust programs). Later backends can use WebAssembly/WASI and microVMs. Use a maintained sandbox launcher where possible; do not treat a single Linux primitive as a complete isolation system.
+The first planned Hosted backend will run Linux processes, including existing Python and Rust programs, under the H0.1 sandbox. Optional WebAssembly and microVM backends have a separate delivery gate at H0.8. The implementation should use a maintained sandbox launcher and combine the controls below. [Hosted delivery gates](#317-hosted-delivery-gates)
 
 - Construct a minimal read-only base filesystem and narrowly scoped writable workspace. Isolate mount, PID and network namespaces as appropriate. Drop unnecessary Linux capabilities, prevent privilege escalation, apply syscall filtering and supported mandatory filesystem restrictions, and close unnecessary inherited handles before executing untrusted code. Do not expose host container-engine sockets, raw devices, host credentials or arbitrary host paths.
 - Deny arbitrary network egress; allow only authenticated, authorized broker paths. A generic proxy or arbitrary URL fetch can bypass tool restrictions and must not be provided by default. Broker endpoints must be isolated from unrelated host services.
