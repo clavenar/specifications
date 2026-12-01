@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.154 records AMD64 user isolation and shared goal scheduling at kernel 0.4.33. [Verified Core revision](https://github.com/clavenar/core/tree/7be18b289dcf43f415ed021858b93497068da065)
+- Repository layout 0.144 locates the AMD64 implementation and QEMU checks.
+
 - Architecture draft 0.153 records the kernel 0.4.0 bundle with `clv-abi` 0.0.186, preserves the historical 0.3.46 walkthrough and clarifies the planned Linux Hosted sandbox. [Core at `d0c13ac`](https://github.com/clavenar/core/tree/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd)
 - Repository layout 0.143 corrects the toolchain targets, bundled image limits and SDK description, and locates the shared QEMU artifact builders.
 

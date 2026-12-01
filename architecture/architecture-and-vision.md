@@ -1,11 +1,11 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.153 — 1 December 2026**
+**Architecture and vision — draft 0.154 — 1 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
-**Native CPU targets.** RV64 on QEMU `virt` is the reference platform. AMD64 is planned for hardware-accelerated Goal Machines.
+**Native CPU targets.** RV64 on QEMU `virt` is the reference platform. AMD64 boots on the QEMU PC with TCG or KVM. Hardware-accelerated Goal Machine management is a deployment milestone.
 
 **Implementation status, 1 December 2026.** Kernel 0.4.0 boots an RV64 bundle with a pinned external worker and four compiled Wasm modules. They exercise integer functions and WASI commands with explicit arguments, an empty environment and scoped stdin and stdout. The bundle verifier runs them during read-only RamFS recovery and checks protected reply collection after goal close. The standalone organizer combines a guest stdio search with an approved native MCP call over TLS, independent review and durable RamFS publication. Local search and brokered MCP checkpoints can resume their original external program identity. A native MCP checkpoint preserves the verified result or a bounded status for inspection after reboot. [Portable execution](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/docs/qemu-walkthroughs.md#evaluate-a-webassembly-function-in-an-external-elf) · [Packaged native MCP](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp) · [MVP scenario status](#241-demonstration-scenario)
 
@@ -1790,6 +1790,14 @@ Separate architecture-specific boot, interrupt entry, paging, context switching,
 | Timers/interrupts | SBI/architectural timer, PLIC or AIA | APIC timer/interrupts and supported virtual clock |
 | Boot | OpenSBI/QEMU virt | Compatible bootloader/firmware or direct VMM boot contract |
 | Rust target | riscv64gc-unknown-none-elf | x86_64-unknown-none |
+
+Kernel 0.4.33 enters the QEMU PC through PVH. It uses COM1, the 8259 PIC and
+PIT, and a calibrated TSC. ELF tasks run in ring three with private page
+tables and guarded stacks. Both native targets now use the same scheduler,
+syscall dispatcher, RamFS and goal budgets. The AMD64 suite exercises user
+fault recovery, two external ELF slots and a goal-scoped typed reply under
+TCG and KVM. VirtIO PCI and unattended VM lifecycle management remain
+release gates. [Core implementation](https://github.com/clavenar/core/tree/7be18b289dcf43f415ed021858b93497068da065) · [AMD64 checks](https://github.com/clavenar/core/blob/7be18b289dcf43f415ed021858b93497068da065/tests/test_amd64.py)
 
 The early AMD64 port should target a deliberately small virtual machine profile before general PC hardware. Test user/kernel isolation, register preservation, interrupt safety and return-to-user validation on both architectures. Use the same conformance suite for native goal/capability behavior. VirtIO transport (MMIO versus PCI) and interrupt setup may vary, while queue and device logic can be reused.
 

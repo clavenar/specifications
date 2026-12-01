@@ -4,9 +4,16 @@ This repository publishes the Clavenar architecture and engineering layout.
 
 ## Project documents
 
-- The architecture and vision draft 0.153 defines the goals, security model and release criteria. [Architecture and vision](architecture/architecture-and-vision.md)
-- Repository layout revision 0.143 locates the current native implementation and maps the planned components. [Repository layout](engineering/repository-layout.md)
+- The architecture and vision draft 0.154 defines the goals, security model and release criteria. [Architecture and vision](architecture/architecture-and-vision.md)
+- Repository layout revision 0.144 locates the current native implementation and maps the planned components. [Repository layout](engineering/repository-layout.md)
 - [Changelog](CHANGELOG.md) records document revisions.
+
+## AMD64 verification
+
+Kernel **0.4.33** boots on a single-vCPU QEMU PC under TCG and KVM. Its native
+shell can create a goal, launch a child and collect its typed reply through
+the shared dispatcher. Run `python3 tests/test_amd64.py` from Core, or set
+`CLV_AMD64_ACCEL=kvm` on a host with KVM access. [Boot checks](https://github.com/clavenar/core/blob/7be18b289dcf43f415ed021858b93497068da065/tests/test_amd64.py)
 
 ## RV64 verification
 

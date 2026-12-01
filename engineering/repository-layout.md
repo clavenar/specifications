@@ -1,6 +1,6 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.143\
+**Document revision:** 0.144\
 **Date:** 1 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
@@ -17,9 +17,14 @@ Clavenar has three deployment modes. Native is the Rust kernel and userland shar
 
 - **Bare Metal** runs the native kernel directly on supported physical hardware, a later platform target.
 - **Hosted** is the proposed Linux runtime for the common goal, agent and policy contracts.
-- **Virtual** runs the native kernel as a VM guest. The RV64 prototype boots in QEMU today. The host-side Goal Machine manager and AMD64/KVM deployment are planned.
+- **Virtual** runs the native kernel as a VM guest. RV64 boots on QEMU virt and AMD64 boots on the QEMU PC with TCG or KVM. The host-side Goal Machine manager is planned.
 
 Use a public engineering monorepo, `clavenar/core`, for the shared implementation. Keep the public specifications and website separate; split other repositories only when independent ownership, release cadence, distribution or access control warrants it.
+
+AMD64 boot, paging and interrupt code lives under `native/kernel/src/arch/amd64/`.
+The ELF parser, syscall dispatcher, scheduler and RamFS serve both targets.
+The PC boot checks run in `tests/test_amd64.py` and `.github/workflows/amd64.yml`.
+[Core at kernel 0.4.33](https://github.com/clavenar/core/tree/7be18b289dcf43f415ed021858b93497068da065)
 
 Native OS development is the primary engineering objective. The QEMU host broker handles model inference and brokered MCP calls. The guest supports MCP over local stdio and can discover and invoke the fixed `text.search` tool over native HTTPS on the simulated QEMU link or through a Linux route with TAP. The build profile can approve four peers. The goal owner selects one and can bound the bytes sent and received across all HTTPS grants on the goal. The proposed Hosted runtime would execute agents on Linux. The planned AMD64 Virtual target would execute the native kernel on Linux/KVM.
 
