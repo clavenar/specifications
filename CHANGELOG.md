@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.142 records pinned local and model-backed file organization, nested durable recovery, and validated journal receipts on kernel 0.3.27 with `clv-abi` 0.0.99. [Core at `a1112b4`](https://github.com/clavenar/core/tree/a1112b4694889658685feed4013f6a60ea29cfa4)
+- Repository layout 0.132 locates the organizer definitions and tree journal and records the 160 KiB supervisor stack.
+
 - Architecture draft 0.141 records the native ABI query, confined grants and reviewed staging from independent Rust programs on kernel 0.3.17 with `clv-abi` 0.0.93. [Core at `2f35eb2`](https://github.com/clavenar/core/tree/2f35eb2ed9655aa38204b88bff81f1cc6eaef4f1)
 - Repository layout 0.131 locates the Cargo examples and describes syscall buffer validation against mapped permissions.
 
