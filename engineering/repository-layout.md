@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.135\
+**Document revision:** 0.136\
 **Date:** 1 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 records the sources for RV64 kernel 0.3.46 and `clv-abi` 0.0.115 at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the RV64 implementation through kernel 0.3.66 and `clv-abi` 0.0.131. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -63,6 +63,7 @@ core/
 ├── tests/
 │   ├── fixtures/
 │   │   ├── external_probe.rs            # Independently compiled RV64 ELF fixture
+│   │   ├── external_review_timeout.rs   # Busy reviewer for the deadline regression
 │   │   ├── fault_hello.rs               # Test-only user-mode breakpoint workload
 │   │   ├── goal_cpu_probe.rs            # CPU-time workload for busy and blocked members
 │   │   ├── goal_deadline_shell.rs       # Test-only shell for short wall-deadline preemption
@@ -81,7 +82,7 @@ core/
 ├── native/
 │   ├── kernel/
 │   │   ├── Cargo.toml
-│   │   ├── portable/                    # Host-tested frame allocator and ELF parser
+│   │   ├── portable/                    # Frame allocator, ELF validation and CPIO parsing
 │   │   ├── build.rs                     # Compile and embed the user ELFs
 │   │   ├── build/definition.rs          # Validate and pin agent definitions
 │   │   ├── build/network_profile.rs     # Build-time IPv4 and HTTPS peer configuration
@@ -118,7 +119,7 @@ core/
     ├── user.ld                          # Embedded user ELF layout
     ├── external.ld                      # External ELF with optional private writable data
     ├── libclv/                          # RV64 syscall wrappers
-    │   └── examples/                    # Independently compiled grant and staging examples
+    │   └── examples/                    # Independently compiled grant, staging and review examples
     ├── shell/                           # clsh commands, help and audit display
     ├── hello/                           # Worker and local MCP client
     │   └── definitions/                 # Pinned greeting and file organizer workflows
@@ -133,6 +134,8 @@ core/
         ├── tls_probe/mcp.rs             # Native MCP initialization, discovery and invocation
         └── tls_probe/sse.rs             # Bounded server-sent event decoding
 ```
+
+`native/kernel/portable/src/cpio.rs` checks the boot archive before its selected ELF entries are used. `native/kernel/src/main.rs` measures each validated external ELF and `programs.rs` gives each one its own task and image slot. `scheduler/goal.rs` checks the required reviewer digest at goal creation. `scheduler/goal/rename.rs` binds the previewed batch to the active review launch, accepts its decision and expires a stalled reviewer. The `review_publication` SDK example exercises that authority in user mode. [Boot archive parser](https://github.com/clavenar/core/blob/8a4ab929a2028eb3729b7cee0935a1552ec4de6a/native/kernel/portable/src/cpio.rs) · [Reviewer walkthrough](https://github.com/clavenar/core/blob/8a4ab929a2028eb3729b7cee0935a1552ec4de6a/docs/qemu-walkthroughs.md#require-an-independent-reviewer)
 
 RamFS records each file's guest-only policy in `fs/ramfs.rs`. The open syscall in `syscall/mod.rs` restricts protected creation and rewriting to the boot shell. File grants consult the metadata in `fs/ramfs/handles.rs`, and `scheduler/goal/reads.rs` checks goal membership and the resolved file's policy before copying bytes. `syscall/mod.rs` reserves the read opt-in flag for the boot shell, and `userspace/shell/files.rs` sets it for `cat --show-protected`. Rename and preservation paths admit linked ordinary sources. The input loop in `userspace/shell/main.rs` uses the write argument parser in `userspace/shell/files.rs` to echo only the command and path during protected file entry. [Create a guest-only file](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#create-a-guest-only-ramfs-file)
 
