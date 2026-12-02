@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.166 — 2 December 2026**
+**Architecture and vision — draft 0.167 — 2 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1029,6 +1029,8 @@ A pending rename discarded by close adds one publication row per staged change. 
 At kernel 0.4.174 the same portable model bytes run inside both native guests. A small perceptron scores two token counts, under a fixed instruction allowance and an explicit four-byte reply grant. Receipts record measured guest CPU time and module reads. Private inference withholds the score and its fingerprint. The paired-release gate transfers reviewed file trees and protected built-in search checkpoints between the two native architectures. Independent native programs retain their original executable identity on recovery. Physical device overhead and larger local models remain unmeasured. [Native inference](https://github.com/clavenar/core/blob/f77207a3cdc1da2eb3425be7854571997e078876/docs/qemu-walkthroughs.md#run-inference-entirely-inside-a-native-guest) · [Paired release verification](https://github.com/clavenar/core/blob/f77207a3cdc1da2eb3425be7854571997e078876/tests/verify_native_pair.py)
 
 At kernel 0.4.199 an owner can retain a protected local search checkpoint in a private host directory. Another standalone VM can inspect a measured copy read-only. Resuming or cancelling takes one durable claim before boot. Successful recovery confirms generation two and removes the consumer's private working disk. The producer's disk holds protected guest bytes and stays within the host operator's trust boundary. Revoking the retained checkpoint removes it. Physical-board qualification and larger-model evaluation remain open. [Managed checkpoint walkthrough](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#hand-a-paused-search-to-another-native-machine)
+
+Kernel and launcher 0.6.25 extend the Virtual V0.6 storage gate. The owner can retain a full committed RamFS tree, inspect its paths and byte hashes, and approve its exact image digest. A standalone VM on either architecture can recover that digest read-only or publish a reviewed successor in a private copy. The supervisor checks unrelated contents and the prior journal generation before retaining the successor. A verified backup can be restored after revocation of the producer and enters a fresh owner review. The paired release check runs both transfer directions. [Tree recovery](https://github.com/clavenar/core/blob/00b487687d7729907abd2ea84a982448721c535e/docs/qemu-walkthroughs.md#back-up-and-recover-an-approved-native-tree) · [Paired release verification](https://github.com/clavenar/core/blob/00b487687d7729907abd2ea84a982448721c535e/tests/verify_native_pair.py)
 
 ### 23.2 Native OS release milestones
 

@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.156\
+**Document revision:** 0.157\
 **Date:** 2 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 locates the native and Hosted entry points at kernel 0.5.199 and `clv-abi` 0.0.188, with a detailed tree for the earlier RV64 baseline. The deployment entry points cover the installed Linux service and native bundles. The build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 locates the native and Hosted entry points at kernel 0.6.25 and `clv-abi` 0.0.188, with a detailed tree for the earlier RV64 baseline. The deployment entry points cover the installed Linux service and native bundles. The build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -41,9 +41,9 @@ Native OS development is the primary engineering objective. The QEMU host broker
 
 The first three repositories form the bootstrap. The remaining names are proposals. Keep reference agents and the first language bindings in Core until independent ownership or distribution justifies a split.
 
-The shared QEMU launcher uses `machine_resources.py` for Linux cgroup v2 limits, `machine_record.py` for owner-side recovery, and `machine_artifact.py` for the durable tree, approval and transfer of one reviewed file. `machine_goal.py` binds guest completion to the reviewed batch digest. [Managed native machines](https://github.com/clavenar/core/tree/043af3d9f66df113425f1c66fa13435440383807/platforms/qemu-riscv64-virt)
+The shared QEMU launcher uses `machine_resources.py` for Linux cgroup v2 limits, `machine_record.py` for owner-side recovery, `machine_artifact.py` for file and tree approval, and `machine_tree_backup.py` for offline verification and restore. `machine_goal.py` binds guest completion to the reviewed batch digest. [Managed native machines](https://github.com/clavenar/core/tree/043af3d9f66df113425f1c66fa13435440383807/platforms/qemu-riscv64-virt)
 
-The native bundles share the portable model in `userspace/portable/text_rank.rs`. `tests/verify_native_pair.py` opens matching RV64 and AMD64 releases and exercises bidirectional storage and checkpoint recovery. [Native code and acceptance](https://github.com/clavenar/core/blob/f77207a3cdc1da2eb3425be7854571997e078876/tests/verify_native_pair.py)
+The native bundles share the portable model in `userspace/portable/text_rank.rs`. `tests/verify_native_pair.py` opens matching RV64 and AMD64 releases and exercises bidirectional storage and checkpoint recovery, including owner-approved tree backups. [Native code and acceptance](https://github.com/clavenar/core/blob/00b487687d7729907abd2ea84a982448721c535e/tests/verify_native_pair.py)
 
 ## 2. Main repository: `clavenar/core`
 
