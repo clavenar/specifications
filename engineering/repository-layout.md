@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.153\
+**Document revision:** 0.154\
 **Date:** 2 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 locates the native and Hosted entry points at kernel 0.5.89 and `clv-abi` 0.0.188, with a detailed tree for the earlier RV64 baseline. The build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 locates the native and Hosted entry points at kernel 0.5.129 and `clv-abi` 0.0.188, with a detailed tree for the earlier RV64 baseline. The build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -49,7 +49,7 @@ The native bundles share the portable model in `userspace/portable/text_rank.rs`
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the successful Hosted organizer at 0.5.89. [Core at `54f08f3`](https://github.com/clavenar/core/tree/54f08f37e401d11330abb5dbc23090bd2ec29ee7)
+These entry points cover both native targets and the Hosted organizer and shared Wasm verifier at 0.5.129. [Core at `daa7230`](https://github.com/clavenar/core/tree/daa7230e9588900018fdb017510628bc56266f27)
 
 | Concern | Entry points |
 | --- | --- |
@@ -60,6 +60,7 @@ These entry points cover both native targets and the successful Hosted organizer
 | Packaging and acceptance | `xtask/native_release.py` builds both bundles. `tests/verify_native_bundle.py` boots and verifies each, and `tests/verify_native_pair.py` exchanges state between them. |
 | AMD64 firmware boot | `xtask/amd64_media.py` builds the UEFI image, `native/kernel/portable/src/multiboot2.rs` validates the handoff, and `tests/verify_amd64_media.py` exercises the image and journal recovery. |
 | Hosted Linux | `hosted/clavenard/src/` owns the Unix protocol, goal lifecycle and Linux namespace launcher. |
+| Hosted execution and recovery | `hosted/clavenard/src/bin/clavenar-wasm-worker.rs` embeds the shared interpreter. `cgroup.rs`, `checkpoint.rs` and `audit.rs` measure interrupted workers, track logical checkpoints and verify exported audits. `tests/verify_hosted_wasm.py` compares the portable result with both native targets. |
 | Hosted effects and review | `hosted/clavenard/src/store.rs`, `ledger.rs` and `tool_ledger.rs` hold durable state and reservations. `hosted/broker_effect.py` calls the loopback adapters. `publication.rs` pins and reconciles the reviewed file. `tests/verify_hosted_organizer.py` exercises the full path. |
 
 #### RV64 baseline tree at 0.4.0

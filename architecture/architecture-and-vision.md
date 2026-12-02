@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.163 — 2 December 2026**
+**Architecture and vision — draft 0.164 — 2 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -11,7 +11,7 @@
 
 > Intelligence is untrusted. Authority is explicit. Autonomy is bounded. State is reversible where possible. Execution is accountable.
 
-**Kernel 0.5 prototype.** The standalone reflex acceptance records one monitor wakeup, one delivered snapshot and 15 coalesced denials at threshold 16 on RV64 and AMD64. AMD64 boots a reproducible UEFI image under OVMF and recovers a reviewed filesystem commit. Core 0.5.89 also verifies a direct Linux Hosted goal from a local Ollama decision and confirmed MCP search through a measured sandboxed worker, owner approval, publication and daemon restart. [Standalone reflex](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/docs/qemu-walkthroughs.md#verify-a-bounded-userspace-reflex) · [AMD64 firmware proof](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/tests/verify_amd64_media.py) · [Hosted organizer verification](https://github.com/clavenar/core/blob/54f08f37e401d11330abb5dbc23090bd2ec29ee7/tests/verify_hosted_organizer.py)
+**Kernel 0.5 prototype.** The standalone reflex acceptance records one monitor wakeup, one delivered snapshot and 15 coalesced denials at threshold 16 on RV64 and AMD64. AMD64 boots a reproducible UEFI image under OVMF and recovers a reviewed filesystem commit. Core 0.5.129 verifies a direct Linux Hosted goal from an Ollama decision and confirmed MCP search through checkpoint claim, daemon restart, owner approval and offline audit. The same portable classifier produced identical scores in Hosted Linux, RV64 under TCG and AMD64 under KVM. [Standalone reflex](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/docs/qemu-walkthroughs.md#verify-a-bounded-userspace-reflex) · [AMD64 firmware proof](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/tests/verify_amd64_media.py) · [Hosted organizer verification](https://github.com/clavenar/core/blob/daa7230e9588900018fdb017510628bc56266f27/tests/verify_hosted_organizer.py) · [Hosted and native Wasm verification](https://github.com/clavenar/core/blob/daa7230e9588900018fdb017510628bc56266f27/tests/verify_hosted_wasm.py)
 
 ## 1. Executive summary
 
@@ -1026,7 +1026,7 @@ A pending rename discarded by close adds one publication row per staged change. 
 
 At kernel 0.4.174 the same portable model bytes run inside both native guests. A small perceptron scores two token counts, under a fixed instruction allowance and an explicit four-byte reply grant. Receipts record measured guest CPU time and module reads. Private inference withholds the score and its fingerprint. The paired-release gate transfers reviewed file trees and protected built-in search checkpoints between the two native architectures. Independent native programs retain their original executable identity on recovery. Physical device overhead and larger local models remain unmeasured. [Native inference](https://github.com/clavenar/core/blob/f77207a3cdc1da2eb3425be7854571997e078876/docs/qemu-walkthroughs.md#run-inference-entirely-inside-a-native-guest) · [Paired release verification](https://github.com/clavenar/core/blob/f77207a3cdc1da2eb3425be7854571997e078876/tests/verify_native_pair.py)
 
-At kernel 0.4.199 an owner can retain a protected local search checkpoint in a private host directory. Another standalone VM can inspect a measured copy read-only. Resuming or cancelling takes one durable claim before boot. Successful recovery confirms generation two and removes the consumer's private working disk. The producer's disk holds protected guest bytes and stays within the host operator's trust boundary. Revoking the retained checkpoint removes it. Physical-board qualification, larger-model evaluation and the separate Linux Hosted runtime remain open. [Managed checkpoint walkthrough](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#hand-a-paused-search-to-another-native-machine)
+At kernel 0.4.199 an owner can retain a protected local search checkpoint in a private host directory. Another standalone VM can inspect a measured copy read-only. Resuming or cancelling takes one durable claim before boot. Successful recovery confirms generation two and removes the consumer's private working disk. The producer's disk holds protected guest bytes and stays within the host operator's trust boundary. Revoking the retained checkpoint removes it. Physical-board qualification and larger-model evaluation remain open. [Managed checkpoint walkthrough](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#hand-a-paused-search-to-another-native-machine)
 
 ### 23.2 Native OS release milestones
 
@@ -1587,7 +1587,7 @@ Atomic visibility for a live directory tree requires a backend that exposes the 
 
 Store goals, agent definition hashes, budgets, reservations, operation states, approvals, event subscriptions and logical checkpoints in SQLite initially; PostgreSQL is an optional later multi-node backend. Keep credentials outside workspace files. Use durable operation identifiers and a state machine (reserved, dispatched, confirmed, failed, unknown) for external actions. Reconcile unknown outcomes instead of automatically repeating them. Preserve audit and billing state across restarts.
 
-The single-file prototype gives the worker a bounded private tmpfs workspace and can supply the confirmed MCP result as a sealed input. The daemon stages the captured output and binds approval to the target, worker, input and output digests and any required tool receipt. It publishes by atomically creating one name in the approved directory. If interrupted after the publication intent, it checks the recorded inode and digest on restart. [Hosted organizer](https://github.com/clavenar/core/blob/54f08f37e401d11330abb5dbc23090bd2ec29ee7/tests/verify_hosted_organizer.py)
+The single-file prototype gives the worker a bounded private tmpfs workspace and can supply the confirmed MCP result as a sealed input. The daemon stages the captured output and binds approval to the target, worker, input and output digests and any required tool receipt. It publishes by atomically creating one name in the approved directory. If interrupted after the publication intent, it checks the recorded inode and digest on restart. [Hosted organizer](https://github.com/clavenar/core/blob/daa7230e9588900018fdb017510628bc56266f27/tests/verify_hosted_organizer.py) · [Hosted and native Wasm verification](https://github.com/clavenar/core/blob/daa7230e9588900018fdb017510628bc56266f27/tests/verify_hosted_wasm.py)
 
 `reflexd` interprets the same restricted rule definitions proposed for native kernel reflexes, using Linux event sources and Clavenar broker notifications. It runs in user space, so its timing, availability and atomicity are different from a kernel reflex. Selected eBPF hooks can be investigated when existing program types and helpers support the required behavior; do not generate arbitrary kernel code or assume eBPF can execute every native action. Shared test vectors should establish semantic equivalence for supported operations and flag unsupported ones.
 
@@ -1632,6 +1632,8 @@ Hosted technology candidates: Rust, Tokio, Axum, Reqwest, rustls, Serde, SQLx/SQ
 | H1.0 | Supported production profiles, hardening, isolation review, recovery, compatibility and operational documentation |
 
 Native v0.4 needs a working approval path for its reviewed guest changes and a durable host journal before its first real external request. It can use a small trusted reviewer and broker while Hosted develops its own workspace publication at H0.5. Hosted H0.7 adds full agent checkpoints and recovery. These tracks share contracts and can release independently.
+
+The H0.7 prototype claims a fingerprinted checkpoint, restarts the daemon and resumes using the same settled provider receipts. It can independently verify a closed-goal audit and recover measured usage from an interrupted worker's exact cgroup in the same delegated service. At H0.8 the Linux prototype runs the shared integer Wasm interpreter and a bounded WASI subset inside Bubblewrap. Its publication review binds the approved module, worker policy, input and output. [Hosted verification](https://github.com/clavenar/core/blob/daa7230e9588900018fdb017510628bc56266f27/README.md#verify-the-hosted-organizer)
 
 ## 32. Clavenar Virtual and Goal Machines
 
