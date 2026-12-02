@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.150\
-**Date:** 1 December 2026\
+**Document revision:** 0.151\
+**Date:** 2 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 records the RV64 baseline at kernel 0.4.0. The native platform overview covers both targets through kernel 0.4.199 and `clv-abi` 0.0.187. The build walkthrough retains a reproducible 0.3.46 baseline at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 locates the native entry points at kernel 0.4.199 and `clv-abi` 0.0.187, with a detailed tree for the earlier RV64 baseline. The build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -17,20 +17,9 @@ Clavenar has three deployment modes. Native is the Rust kernel and userland shar
 
 - **Bare Metal** runs the native kernel directly on supported physical hardware, a later platform target.
 - **Hosted** is the proposed Linux runtime for the common goal, agent and policy contracts.
-- **Virtual** runs the native kernel as a VM guest. RV64 boots on QEMU virt and AMD64 boots on the QEMU PC with TCG or KVM. The host bridge manages a disposable goal on either target, records its lease and authorizes artifact export. [Managed goal lifecycle](https://github.com/clavenar/core/blob/4d604d68146d9198f4aa264f11723724a1e84be2/platforms/qemu-riscv64-virt/machine_lease.py)
+- **Virtual** runs the native kernel as a VM guest. RV64 boots on QEMU `virt` and AMD64 boots on the QEMU PC with TCG or KVM. The launcher can lease a disposable guest on either target and retain an artifact for the owner's review before export. [Managed goal lifecycle](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/platforms/qemu-riscv64-virt/machine_lease.py)
 
 Use a public engineering monorepo, `clavenar/core`, for the shared implementation. Keep the public specifications and website separate; split other repositories only when independent ownership, release cadence, distribution or access control warrants it.
-
-AMD64 boot, interrupt and page-table code lives under `native/kernel/src/arch/amd64/`.
-Its local APIC and PIT timers use the same deadline selection as RV64 in
-`native/kernel/src/scheduler/deadline.rs`. Shared storage recovery lives
-in `boot_storage.rs` and network service recovery
-in `network.rs`. `drivers/virtio/` selects the PCI or MMIO transport.
-`xtask/native_release.py` builds both target bundles. The AMD64 workflow runs
-`tests/test_amd64.py`, the shared policy transcripts and
-`tests/verify_native_bundle.py`. [Core at kernel 0.4.99](https://github.com/clavenar/core/tree/4260a2bdaec18fa28139b5f6152db621e3a9a50b)
-
-The native launcher's `machine_checkpoint.py` handles digest-bound checkpoint copies, single-use claims and revocation. `machine_lease.py` owns the VM's temporary storage and reconciles the final guest record. The two native bundles include an empty local checkpoint template. `tests/verify_native_pair.py` exercises both directions of the handoff. [Checkpoint implementation](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/platforms/qemu-riscv64-virt/machine_checkpoint.py) · [Paired release gate](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/tests/verify_native_pair.py)
 
 Native OS development is the primary engineering objective. The QEMU host broker handles model inference and brokered MCP calls. The guest supports MCP over local stdio and can discover and invoke the fixed `text.search` tool over native HTTPS on the simulated QEMU link or through a Linux route with TAP. The build profile can approve four peers. The goal owner selects one and can bound the bytes sent and received across all HTTPS grants on the goal. The proposed Hosted runtime would execute agents on Linux. The AMD64 PC runs the native kernel on Linux/KVM. Goal Machine lifecycle management is a separate Virtual deliverable.
 
@@ -60,7 +49,19 @@ The native bundles share the portable model in `userspace/portable/text_rank.rs`
 
 ### 2.1 Current Core tree
 
-The build embeds five user ELFs for seven task slots. Two more slots can load external ELFs supplied by QEMU at boot. `echo` supplies the ordinary, supervisor and monitor slots. `netd` starts when a supported NIC initializes. The tree shows the source entry points for this revision. [Core at `d0c13ac`](https://github.com/clavenar/core/tree/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd)
+These entry points cover both native targets at 0.4.199. [Core at `5dcc9a4`](https://github.com/clavenar/core/tree/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963)
+
+| Concern | Entry points |
+| --- | --- |
+| Native CPU support | `native/kernel/src/arch/riscv64/` and `native/kernel/src/arch/amd64/` own boot and traps. `native/kernel/src/scheduler/deadline.rs` selects deadlines for both. |
+| Devices and recovery | `native/kernel/src/drivers/virtio/` selects MMIO or PCI. `native/kernel/src/boot_storage.rs` restores journals and `native/kernel/src/network.rs` supervises `netd` recovery. |
+| QEMU and Goal Machines | `platforms/qemu-riscv64-virt/host_bridge.py` launches either target. Its sibling `machine_lease.py`, `machine_resources.py`, `machine_artifact.py` and `machine_checkpoint.py` handle leases, resource limits, artifact review and checkpoint claims. |
+| Portable workloads | `crates/clv-wasm/` validates and runs Wasm. `userspace/portable/text_rank.rs` builds the small classifier bundled for both native targets. |
+| Packaging and acceptance | `xtask/native_release.py` builds both bundles. `tests/verify_native_bundle.py` boots and verifies each, and `tests/verify_native_pair.py` exchanges state between them. |
+
+#### RV64 baseline tree at 0.4.0
+
+This build embeds five user ELFs for seven task slots. Two more slots can load external ELFs supplied by QEMU at boot. `echo` supplies the ordinary, supervisor and monitor slots. `netd` starts when a supported NIC initializes. [Core at `d0c13ac`](https://github.com/clavenar/core/tree/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd)
 
 ```text
 core/
@@ -892,6 +893,9 @@ The PDF publishing toolchain is planned. Its template should carry the intended 
 ## 13. Build, CI and release conventions
 
 ### 13.1 Build and boot the RV64 prototype
+
+For the supported QEMU build and package commands, start with the Core
+README. [Current native quickstart](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/README.md)
 
 From the Core repository root at `13db707`, build kernel 0.3.46 with Rust 1.100.1 and the `riscv64gc-unknown-none-elf` target pinned in `rust-toolchain.toml`. The command below boots the default image on QEMU `virt` with OpenSBI and the NIC disabled. [Prerequisites and quickstart](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/README.md#build-and-run-the-rv64-kernel)
 

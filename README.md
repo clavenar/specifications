@@ -4,30 +4,43 @@ This repository publishes the Clavenar architecture and engineering layout.
 
 ## Project documents
 
-- The architecture and vision draft 0.155 defines the goals, security model and release criteria. [Architecture and vision](architecture/architecture-and-vision.md)
-- Repository layout revision 0.145 locates the current native implementation and maps the planned components. [Repository layout](engineering/repository-layout.md)
+- The architecture document defines the goals, security model and release criteria. [Architecture and vision](architecture/architecture-and-vision.md)
+- The repository layout locates the native implementation and maps the planned components. [Repository layout](engineering/repository-layout.md)
 - [Changelog](CHANGELOG.md) records document revisions.
 
-## AMD64 verification
+## Native release verification
 
-Kernel **0.4.55** builds a reproducible AMD64 boot bundle. Under KVM, its
-pinned workers ran WASI commands, recovered files and checkpoints and used an
-independent reviewer to publish or discard a change. The restricted bridge
-also completed this scenario with a local Ollama model and MCP service.
-The guest can separately run DNS and authenticated HTTPS over VirtIO PCI.
-[Packaged acceptance](https://github.com/clavenar/core/blob/ca782aeff5352403645f7f08fae2848b969804eb/tests/verify_native_bundle.py) · [Native network walkthroughs](https://github.com/clavenar/core/blob/ca782aeff5352403645f7f08fae2848b969804eb/docs/qemu-walkthroughs.md#run-the-native-amd64-network-service)
+Core `5dcc9a4` ships reproducible RV64 and AMD64 bundles for kernel
+**0.4.199** and `clv-abi` **0.0.187**. Each includes its source revision,
+SHA-256 manifest, native worker, portable workloads and empty journals.
+Follow `BOOT.txt` in the bundle directory to verify and boot it.
+[Boot and package Core](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/README.md)
 
-## RV64 verification
+### AMD64 verification
 
-The latest verified bundle documented here is Core `d0c13ac`, kernel **0.4.0** with `clv-abi` **0.0.186**. It boots on single-hart QEMU `virt`. From the bundle directory, follow `BOOT.txt` to check the hashes, boot the kernel and run the pinned portable workloads. [RV64 boot bundle](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/README.md#build-a-distributable-rv64-elf)
+The QEMU PC runs the native ABI and policy checks under TCG. Local KVM
+verification exercised the packaged organizer with Ollama and MCP.
+[AMD64 acceptance and bundle](https://github.com/clavenar/core/actions/runs/46762464054) · [AMD64 network walkthrough](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#run-the-native-amd64-network-service)
+
+### RV64 verification
+
+The RV64 workflow runs the guest suite on single-hart QEMU `virt`,
+verifies the RV64 bundle and checks native MCP on both architectures.
+The paired check moves a reviewed file tree and a protected search
+checkpoint in both directions. [RV64 acceptance and bundle](https://github.com/clavenar/core/actions/runs/46762464115) · [Paired bundle walkthrough](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#exchange-journals-between-native-releases)
 
 | What to verify | Where to start |
 | --- | --- |
-| Run a compiled Wasm function or WASI command, recover a read-only RamFS journal and collect a protected reply after goal close. | [Bundle verifier](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/tests/verify_rv64_bundle.py) |
-| Run an organizer with an independent reviewer and publication monitor. The brokered check defaults to local protocol fixtures and accepts live Ollama and MCP endpoints. The native TLS check calls MCP from the guest. | [Brokered organizer](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/docs/qemu-walkthroughs.md#verify-brokered-publication-from-a-release-bundle) · [Native organizer](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp) |
+| Run a compiled Wasm function or WASI command, recover a read-only RamFS journal and collect a protected reply after goal close. | [Native bundle verifier](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/tests/verify_native_bundle.py) |
+| Run an organizer with an independent reviewer and publication monitor. The brokered check defaults to local protocol fixtures and accepts live Ollama and MCP endpoints. The native TLS check calls MCP from the guest. | [Brokered organizer](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#verify-brokered-publication-from-a-release-bundle) · [Native organizer](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp) |
 | Recover reviewed changes and resume local or brokered checkpoints under the saved ELF identity. | [Evidence by roadmap phase](architecture/architecture-and-vision.md#rv64-verification-by-phase) |
 
-Section 21.1 preserves the kernel **0.3.46** file-search walkthrough at Core `13db707`. Section 24.1 tracks the file-organizer scenarios. [Reproduce the historical walkthrough](architecture/architecture-and-vision.md#211-reproduce-the-baseline) · [MVP scenario status](architecture/architecture-and-vision.md#241-demonstration-scenario)
+## Earlier RV64 evidence
+
+The following checks record the RV64 baseline through kernel **0.4.0**.
+Section 21.1 preserves the kernel **0.3.46** file-search walkthrough at
+Core `13db707`. Section 24.1 tracks the file-organizer scenarios.
+[Reproduce the historical walkthrough](architecture/architecture-and-vision.md#211-reproduce-the-baseline) · [MVP scenario status](architecture/architecture-and-vision.md#241-demonstration-scenario)
 
 ### Boot and isolation
 

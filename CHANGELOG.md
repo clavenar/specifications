@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Architecture draft 0.161 distinguishes the current RV64 and AMD64 targets, standalone VM launches and the planned Linux Hosted runtime.
+- Repository layout 0.151 maps the 0.4.199 entry points and identifies the earlier RV64 tree and build instructions as baselines.
+
+- Architecture draft 0.160 and layout 0.150 record standalone checkpoint handoff and matching goal deadline behavior at kernel 0.4.199.
+- Architecture draft 0.159 and layout 0.149 record the packaged classifier and cross-architecture recovery at kernel 0.4.174.
+- Architecture draft 0.158 and layout 0.148 record delegated VM resource limits and the reviewed artifact handoff at kernel 0.4.119.
+- Architecture draft 0.157 and layout 0.147 record the AMD64 one-shot timer and packaged cancellation checks at kernel 0.4.99.
+- Architecture draft 0.156 and layout 0.146 record measured boot, the managed VM lease and digest-bound artifact review.
+
 - Architecture draft 0.155 records the verified AMD64/KVM boot bundle, VirtIO devices and brokered model/tool run at kernel 0.4.55.
 - Repository layout 0.145 locates the shared device recovery, native packaging and acceptance entry points.
 

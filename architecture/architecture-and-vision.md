@@ -1,25 +1,25 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.160 — 1 December 2026**
+**Architecture and vision — draft 0.161 — 2 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
 **Native CPU targets.** RV64 on QEMU `virt` is the reference platform. AMD64 boots on the QEMU PC with TCG or KVM. A Linux host with KVM can run a disposable AMD64 Goal Machine and review its declared output.
 
-**Implementation status, 1 December 2026.** Kernel 0.4.199 and `clv-abi` 0.0.187 run on RV64 and AMD64 under QEMU. The reproducible releases contain a native worker, four Wasm/WASI examples, an integer classifier and empty RamFS and checkpoint journals. A standalone VM runs the classifier or resumes a protected search with its NIC and host service device omitted. A separate networked configuration runs the organizer through local stdio and native HTTPS/MCP, independent review and durable file publication. Both architectures enforce guest deadlines and support host lease cancellation. [Native bundle acceptance](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/tests/verify_native_bundle.py) · [Cross-architecture recovery](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/tests/verify_native_pair.py) · [Packaged native MCP](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp) · [MVP scenario status](#241-demonstration-scenario)
+**Implementation status, 1 December 2026.** Kernel 0.4.199 and `clv-abi` 0.0.187 run on RV64 and AMD64 under QEMU. The reproducible releases contain a native worker, four Wasm/WASI examples, an integer classifier and empty RamFS and checkpoint journals. The launcher's `--standalone` mode omits the NIC and host service device and can run the classifier or resume a protected search. The native networking demonstration attaches a NIC and runs the organizer through local stdio and HTTPS/MCP, independent review and durable file publication. Both architectures enforce guest deadlines and support host lease cancellation. [Native bundle acceptance](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/tests/verify_native_bundle.py) · [Cross-architecture recovery](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/tests/verify_native_pair.py) · [Packaged native MCP](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp) · [MVP scenario status](#241-demonstration-scenario)
 
 > Intelligence is untrusted. Authority is explicit. Autonomy is bounded. State is reversible where possible. Execution is accountable.
 
 ## 1. Executive summary
 
-Clavenar OS is a proposed bare-metal, capability-based operating system for RISC-V, written in Rust and designed for secure, observable, bounded and reversible autonomous computation. Rather than recreating Linux or merely running an AI assistant on top of a conventional OS, Clavenar OS treats agents and their goals as first-class system entities.
+Clavenar OS is a capability-based operating system written in Rust for bounded, observable and reversible autonomous workloads. The kernel treats agents and their goals as first-class system entities with explicit authority and resource limits.
 
 A conventional OS manages processes, memory, files, devices and CPU time. Clavenar OS would additionally coordinate goal lifetimes, delegated authority, agent communication, events, inference budgets, action quotas, approval requests, checkpoints and provenance. The model is a fallible planner, not a trusted security component.
 
 The central research question is whether a clean-slate operating system can provide these guarantees more consistently, with a smaller auditable security boundary and less integration complexity, than an equivalently hardened Linux-hosted agent runtime.
 
-The reference target is QEMU's RV64 `virt` machine with OpenSBI. The native kernel and its userland are the primary engineering deliverables. Clavenar Hosted would provide the same logical agent API on Linux and can develop independently. Clavenar Virtual runs the native kernel as a guest. Development uses QEMU/TCG on non-RISC-V hosts. The roadmap starts the AMD64 port during native v0.3 and targets QEMU/KVM on compatible AMD64 hosts at Virtual V0.5. Disposable VMs scoped to a goal (Goal Machines) are the first commercial native deployment proposed. Physical RISC-V boards, robotics, hardware co-design and a dedicated Rust VMM are longer-term options.
+The native kernel and its userland are the primary engineering deliverables. RV64 on QEMU `virt` with OpenSBI is the reference target. AMD64 boots on the QEMU PC under TCG and KVM. Clavenar Virtual runs this kernel as a guest. Disposable AMD64/KVM Goal Machines are the first proposed commercial native deployment. Clavenar Hosted is a planned runtime that would run agents directly on Linux with the same logical API. Physical RISC-V boards, robotics, hardware co-design and a dedicated Rust VMM are longer-term options.
 
 Clavenar is not an agent-only OS. Conventional tools, services and native applications are essential; agents use these deterministic components to perform work efficiently. Three complementary execution models define the platform: imperative programs, goal-driven agents, and verified reactive policies (Agentic Reflex Architecture). MCP is a core user-space interoperability standard, not a privileged protocol or security boundary. Agent definitions combine detailed instructions, skills, workflows, requested capabilities, budgets and lifecycle settings.
 
