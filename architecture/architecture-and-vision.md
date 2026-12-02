@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.168 — 2 December 2026**
+**Architecture and vision — draft 0.169 — 2 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -15,7 +15,7 @@
 
 The AMD64 Linux Hosted package contains the daemon, Wasm worker, loopback provider adapters and KVM supervisor. It uses a manifest-pinned install and systemd user service. The release verifier compares the exact source revision and portable score across the Hosted, RV64 and AMD64 packages. [Hosted installation](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md#install-the-hosted-linux-bundle) · [Deployment verifier](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/tests/verify_deployment_release.py)
 
-**Kernel 0.6 prototype.** The exact RV64 and AMD64 release pair verifies reviewed tree updates and an eight-file journal, offline backups and one-time local checkpoint claims. Native TLS bundles can use an operator-configured TAP for managed MCP. After a successful call, the opposite architecture reads its completed checkpoint with the same peer policy and without a NIC. Hosted publication backups include the approved bytes. A restored Wasm result from the same Core revision matches the native classifier output. [Native persistence](https://github.com/clavenar/core/blob/430e02cb87409ccdd87c223c7b34a44425a82816/tests/verify_native_pair.py) · [Native TAP acceptance](https://github.com/clavenar/core/blob/5d618ad7d8e75037e0596d004c826bc9529d445e/tests/verify_native_tap.py) · [Same-revision acceptance](https://github.com/clavenar/core/blob/fe498b03e502bfdd2ca31004d49f0cb0a6264257/tests/verify_deployment_release.py)
+Core 0.6.199 and `clv-abi` 0.0.194 qualify the persistence paths on RV64 and AMD64 under QEMU and on AMD64 Linux Hosted. The native pair exchanges reviewed file trees and protected checkpoint claims. Native MCP over TAP archives successful results and confirmed failures, and either architecture can inspect a restore offline. AMD64 UEFI boots the measured optical and USB image and recovers a read-only journal. Hosted Wasm resumes with recovered published bytes after two ledger restores. The installed Hosted KVM profile runs its measured launcher and archives the same portable result. A systemd upgrade and rollback preserve the closed-goal audit. [Persistence release qualification](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/ROADMAP.md#persistence-release-qualification) · [Native TAP recovery](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/tests/verify_native_tap.py) · [Same-revision deployment qualification](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/tests/verify_deployment_release.py)
 
 ## 1. Executive summary
 
@@ -1038,6 +1038,8 @@ The extended RamFS journal retains eight files in the same four-directory model.
 
 The native service allows up to three supervised recoveries per boot. After the first recovery, each new attempt requires a two-second ready interval. The packaged TAP check exercises a bounded call to the measured peer and verifies the recovered checkpoint on an offline guest. Interrupted attempts stay unconfirmed. [Restart budget](https://github.com/clavenar/core/blob/5d618ad7d8e75037e0596d004c826bc9529d445e/docs/qemu-walkthroughs.md#verify-the-native-network-restart-budget) · [Native MCP and offline recovery](https://github.com/clavenar/core/blob/5d618ad7d8e75037e0596d004c826bc9529d445e/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
 
+A native checkpoint can retain an authenticated tool failure or a reply-allowance failure with its peer policy and traffic. Backups bind the original terminal record and journal bytes. An offline inspector can recover this evidence after revocation of the producer while disconnected from the peer. The same acceptance measures one tool invocation per producing VM. [Native MCP checkpoint backup and inspection](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
+
 ### 23.2 Native OS release milestones
 
 These are proposed software release gates. Each release carries forward earlier required phases and their regression checks. Native v0.1 can ship with conventional userland. Native v0.5 requires bounded reflexes in user space. Adding a privileged reflex engine requires verifier and helper safety evidence, bounded aggregate event cost and a measured reason to move that work into the kernel. Virtual milestones have their own gates.
@@ -1108,6 +1110,8 @@ H and V release numbers are independently versioned and do not imply the same ma
 | v0.7 Standalone | H0.8+: optional Wasm/microVM backend integrations | V0.7: expanded VM testing, optional native networking; no-NIC remains supported |
 | v0.8+ Expansion | H0.9+: fleet management as justified | V0.8+: snapshots, Firecracker evaluation on AMD64 or direct-KVM VMM research |
 | v1.0 Production | H1.0 only after hosted release gates | V1.0 only after virtual release gates |
+
+The 0.6.199 qualification exercises V0.6 reviewed storage and recovery on the two QEMU targets and H0.7 durable Hosted checkpoints and audit. The same revision also exercises bounded capabilities from the adjacent gates, including the offline Hosted KVM and Wasm profiles and native MCP over an explicitly configured Linux TAP. [Verified deployment paths](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/ROADMAP.md#persistence-release-qualification)
 
 **Priority order:** RV64 kernel foundation; secure agent primitives; early AMD64 bring-up; native agent MVP with host services; AMD64 Goal Machine MVP; then persistence, standalone networking and hardening. No custom VMM is required for these first commercial milestones. Section 30.4 is a subsystem roadmap aligned to these release gates, not a replacement for the master roadmap.
 
@@ -1648,6 +1652,8 @@ Native v0.4 needs a working approval path for its reviewed guest changes and a d
 The H0.7 prototype claims a fingerprinted checkpoint, restarts the daemon and resumes using the same settled provider receipts. It can independently verify a closed-goal audit and recover measured usage from an interrupted worker's exact cgroup in the same delegated service. At H0.8 the Linux prototype runs the shared integer Wasm interpreter and a bounded WASI subset inside Bubblewrap. Its publication review binds the approved module, worker policy, input and output. [Hosted verification](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md#verify-the-hosted-organizer)
 
 The H0.8 KVM profile starts a separately measured AMD64 native guest for the offline classifier. It boots without a NIC or host service device, validates the four-byte completion against the guest receipt and measures host usage in a delegated cgroup. The package can supervise up to four configured workers with separate resource domains. H0.9 has an initial single-user package and service. The offline ledger backup preserves checkpoints, provider accounting and publication scopes during restore. [KVM acceptance](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/tests/verify_hosted_machine.py) · [Installed service and restore](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/tests/verify_hosted_service.py)
+
+The Hosted daemon can seal an approved publication as input to a second goal. Its input, checkpoint and downstream review preserve the original goal and approval digest. A later backup can carry the original publication manifest alongside an updated ledger. Offline verification checks both goal audits and the archived bytes. The installer records the current and previous release identities in one atomic selection. It can check the stopped ledger's supported schema before changing the service release. [Hosted publication handoff](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/README.md#feed-a-reviewed-publication-to-another-hosted-goal) · [Hosted release selection](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/README.md#switch-or-roll-back-an-installed-hosted-release)
 
 ## 32. Clavenar Virtual and Goal Machines
 
