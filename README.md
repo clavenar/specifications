@@ -27,6 +27,15 @@ boots it as optical and USB media, runs the pinned classifier and
 recovers a reviewed file from a read-only VirtIO disk.
 [Firmware build and verification](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/README.md#boot-the-amd64-uefi-image)
 
+### Hosted Linux verification
+
+Core 0.5.89 verifies a same-user Linux goal with a loopback Ollama
+decision, one approved MCP call, a sealed worker input and reviewed
+file publication. The worker runs under a delegated cgroup on AMD64.
+The verifier reads back the file and goal, provider and publication
+receipts after restarting the daemon.
+[Hosted organizer verification](https://github.com/clavenar/core/blob/54f08f37e401d11330abb5dbc23090bd2ec29ee7/tests/verify_hosted_organizer.py)
+
 ### RV64 verification
 
 The RV64 workflow runs the guest suite on single-hart QEMU `virt`,

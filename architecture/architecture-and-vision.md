@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.162 — 2 December 2026**
+**Architecture and vision — draft 0.163 — 2 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -11,7 +11,7 @@
 
 > Intelligence is untrusted. Authority is explicit. Autonomy is bounded. State is reversible where possible. Execution is accountable.
 
-**Kernel 0.5 prototype.** The standalone reflex acceptance records one monitor wakeup, one delivered snapshot and 15 coalesced denials at threshold 16 on RV64 and AMD64. AMD64 can also boot a reproducible UEFI image under OVMF and recover a reviewed filesystem commit. The Hosted daemon now creates owner-bound goals and can start an operator-pinned static worker in Linux namespaces. [Standalone reflex](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/docs/qemu-walkthroughs.md#verify-a-bounded-userspace-reflex) · [AMD64 firmware proof](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/tests/verify_amd64_media.py) · [Hosted control daemon](https://github.com/clavenar/core/tree/8947f9ab0c963c6a5845ca6b2742f807105daf94/hosted/clavenard)
+**Kernel 0.5 prototype.** The standalone reflex acceptance records one monitor wakeup, one delivered snapshot and 15 coalesced denials at threshold 16 on RV64 and AMD64. AMD64 boots a reproducible UEFI image under OVMF and recovers a reviewed filesystem commit. Core 0.5.89 also verifies a direct Linux Hosted goal from a local Ollama decision and confirmed MCP search through a measured sandboxed worker, owner approval, publication and daemon restart. [Standalone reflex](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/docs/qemu-walkthroughs.md#verify-a-bounded-userspace-reflex) · [AMD64 firmware proof](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/tests/verify_amd64_media.py) · [Hosted organizer verification](https://github.com/clavenar/core/blob/54f08f37e401d11330abb5dbc23090bd2ec29ee7/tests/verify_hosted_organizer.py)
 
 ## 1. Executive summary
 
@@ -1500,7 +1500,7 @@ The 2026-07-28 revision provides per-request version and capability metadata, wi
 
 ### 31.1 Three deployment modes, one programming model
 
-Clavenar Hosted is the Rust agent runtime on an unmodified Linux kernel. The local prototype authenticates the socket peer by Linux UID and launches a measured static worker in Linux namespaces. In Clavenar Virtual, agents run inside the Clavenar guest and a Python broker on Linux handles selected external requests. Bare Metal would run the native kernel directly on supported hardware.
+Clavenar Hosted is the Rust agent runtime on an unmodified Linux kernel. The local prototype authenticates the socket peer by Linux UID and launches a measured static AMD64 worker with namespace isolation, syscall filtering and optional delegated cgroup limits. It records goal lifetimes and provider reservations in SQLite. In Clavenar Virtual, agents run inside the Clavenar guest and a Python broker on Linux handles selected external requests. Bare Metal would run the native kernel directly on supported hardware.
 
 | Mode | Kernel executing agents | Intended use |
 |---|---|---|
@@ -1586,6 +1586,8 @@ For a repository job, give the sandbox an immutable input snapshot and a private
 Atomic visibility for a live directory tree requires a backend that exposes the entire reviewed version in a single switch. An overlay can isolate private writes. Durable publication also requires recovery of the committed version after a crash. Reject goals whose required guarantee is unavailable. [Linux OverlayFS](https://docs.kernel.org/filesystems/overlayfs.html)
 
 Store goals, agent definition hashes, budgets, reservations, operation states, approvals, event subscriptions and logical checkpoints in SQLite initially; PostgreSQL is an optional later multi-node backend. Keep credentials outside workspace files. Use durable operation identifiers and a state machine (reserved, dispatched, confirmed, failed, unknown) for external actions. Reconcile unknown outcomes instead of automatically repeating them. Preserve audit and billing state across restarts.
+
+The single-file prototype gives the worker a bounded private tmpfs workspace and can supply the confirmed MCP result as a sealed input. The daemon stages the captured output and binds approval to the target, worker, input and output digests and any required tool receipt. It publishes by atomically creating one name in the approved directory. If interrupted after the publication intent, it checks the recorded inode and digest on restart. [Hosted organizer](https://github.com/clavenar/core/blob/54f08f37e401d11330abb5dbc23090bd2ec29ee7/tests/verify_hosted_organizer.py)
 
 `reflexd` interprets the same restricted rule definitions proposed for native kernel reflexes, using Linux event sources and Clavenar broker notifications. It runs in user space, so its timing, availability and atomicity are different from a kernel reflex. Selected eBPF hooks can be investigated when existing program types and helpers support the required behavior; do not generate arbitrary kernel code or assume eBPF can execute every native action. Shared test vectors should establish semantic equivalence for supported operations and flag unsupported ones.
 
