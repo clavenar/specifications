@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.157\
+**Document revision:** 0.158\
 **Date:** 2 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 locates the native and Hosted entry points at kernel 0.6.25 and `clv-abi` 0.0.188, with a detailed tree for the earlier RV64 baseline. The deployment entry points cover the installed Linux service and native bundles. The build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 locates the native and Hosted entry points at kernel 0.6.98 and `clv-abi` 0.0.192, with a detailed tree for the earlier RV64 baseline. The deployment entry points cover the installed Linux service and native bundles. The build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -44,6 +44,8 @@ The first three repositories form the bootstrap. The remaining names are proposa
 The shared QEMU launcher uses `machine_resources.py` for Linux cgroup v2 limits, `machine_record.py` for owner-side recovery, `machine_artifact.py` for file and tree approval, and `machine_tree_backup.py` for offline verification and restore. `machine_goal.py` binds guest completion to the reviewed batch digest. [Managed native machines](https://github.com/clavenar/core/tree/043af3d9f66df113425f1c66fa13435440383807/platforms/qemu-riscv64-virt)
 
 The native bundles share the portable model in `userspace/portable/text_rank.rs`. `tests/verify_native_pair.py` opens matching RV64 and AMD64 releases and exercises bidirectional storage and checkpoint recovery, including owner-approved tree backups. [Native code and acceptance](https://github.com/clavenar/core/blob/00b487687d7729907abd2ea84a982448721c535e/tests/verify_native_pair.py)
+
+The managed native TAP entry point is in `host_bridge.py`. `native_tap.py` opens the owner-configured device and `tests/verify_native_tap.py` checks the same measured route and offline checkpoint recovery on both targets. The Hosted ledger and published-file backup implementation is in `hosted/clavenard/src/backup.rs`. Its cross-deployment test compares recovered output with the native result. [Native network verifier](https://github.com/clavenar/core/blob/5d618ad7d8e75037e0596d004c826bc9529d445e/tests/verify_native_tap.py) · [Hosted backup](https://github.com/clavenar/core/blob/fe498b03e502bfdd2ca31004d49f0cb0a6264257/hosted/clavenard/src/backup.rs) · [Deployment verifier](https://github.com/clavenar/core/blob/fe498b03e502bfdd2ca31004d49f0cb0a6264257/tests/verify_deployment_release.py)
 
 ## 2. Main repository: `clavenar/core`
 
