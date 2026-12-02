@@ -10,21 +10,21 @@ This repository publishes the Clavenar architecture and engineering layout.
 
 ## Verified prototype
 
-Core `a5bfbd3` supplies the kernel **0.5.199** bundles and
-`clv-abi` **0.0.188**. Follow `BOOT.txt` in the native bundle to verify
-its checksums and boot it. The AMD64 Linux Hosted package is version
-**0.1.1** and uses control protocol 1. [Core build and run instructions](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md)
+Core `20cbf3b` supplies the kernel **0.6.199** bundles and
+`clv-abi` **0.0.194**. Each native bundle includes checksum and boot
+instructions in `BOOT.txt`. The AMD64 Linux Hosted package is
+version **0.1.1** and uses control protocol 1. [Core build and run instructions](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/README.md)
 
 | Deployment | Verified behavior |
 | --- | --- |
-| RV64 on QEMU `virt` | Native guest suite, portable workloads, and bidirectional transfer of reviewed files and protected checkpoints. [RV64 acceptance and bundle](https://github.com/clavenar/core/actions/runs/46879057725) · [Paired bundle walkthrough](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/docs/qemu-walkthroughs.md#exchange-journals-between-native-releases) |
-| AMD64 on the QEMU PC | Native ABI and policy checks, OVMF boot from optical and USB media, and recovery of a reviewed file from a read-only VirtIO disk. Local KVM checks also exercised the packaged organizer. [AMD64 acceptance and bundle](https://github.com/clavenar/core/actions/runs/46879057738) · [UEFI walkthrough](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md#boot-the-amd64-uefi-image) |
-| AMD64 Linux Hosted | Installed user service, restart and verified backup and restore. The organizer exercises loopback Ollama and MCP, a claimed checkpoint, reviewed publication and offline audit. [Hosted acceptance and archive](https://github.com/clavenar/core/actions/runs/46879057718) · [Installation](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md#install-the-hosted-linux-bundle) · [Organizer](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md#verify-the-hosted-organizer) |
+| RV64 and AMD64 guests | Exchange reviewed file trees and protected checkpoints in both directions. Managed TAP runs retain successful native MCP results and typed failures for offline inspection. [Paired bundle walkthrough](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/docs/qemu-walkthroughs.md#exchange-journals-between-native-releases) · [TAP verifier](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/tests/verify_native_tap.py) |
+| AMD64 on the QEMU PC | The measured UEFI image boots under OVMF from optical or USB media and recovers a reviewed file from a read-only VirtIO disk. [AMD64 CI](https://github.com/clavenar/core/actions/runs/46908107271) · [UEFI walkthrough](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/README.md#boot-the-amd64-uefi-image) |
+| AMD64 Linux Hosted | Systemd upgrade and rollback preserve the ledger. A restored Wasm result can feed a new approved goal. The measured KVM Goal Machine archives the same portable result. [Hosted CI](https://github.com/clavenar/core/actions/runs/46908107350) · [Installation](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/README.md#install-the-hosted-linux-bundle) |
 
-The deployment verifier checks the source revision and classifier digest
-across the three bundles. The same Wasm module returns the same score
-in the Hosted worker and both native guests. The prototype also runs
-the classifier in an offline KVM Goal Machine. [Deployment check](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md#verify-one-deployment-revision) · [Hosted Goal Machine](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md#verify-the-hosted-kvm-goal-machine)
+The deployment verifier compares the exact source revision, shared ABI
+and classifier result across the three packages. The paired native
+release job passed. The published RV64 workflow also recorded a failed
+debug boot and two failed native MCP fixture jobs. [Deployment check](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/README.md#verify-one-deployment-revision) · [RV64 workflow](https://github.com/clavenar/core/actions/runs/46908107276)
 
 ## Earlier RV64 evidence
 
@@ -39,7 +39,7 @@ Core `13db707`. Section 24.1 tracks the file-organizer scenarios.
 - The boot shell can launch an external RV64 ELF supplied through QEMU’s boot payload. The kernel restores its private writable data and clears its stack on each launch. [Independent ELF walkthrough](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#launch-an-independently-compiled-elf)
 - The unoptimized RV64 build boots with a 160 KiB supervisor stack. QEMU reads a saved goal audit with the NIC disabled and verifies Ethernet, ARP, ICMP, UDP and TCP with VirtIO-net attached. A QEMU fixture verifies that accessing the unmapped 4 KiB supervisor stack guard raises a load page fault at its address after Sv39 starts and before scheduler construction. [RV64 build instructions](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/README.md#build-and-run-the-rv64-kernel) · [Guard check](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#verify-the-supervisor-stack-guard)
 - Each user stack has an unmapped 4 KiB guard below it. QEMU verifies syscall buffer rejection and a child load page fault at the guard address for a two-page image. The shell can read RamFS after collecting the fault. A supervisor-memory fixture verifies user load and store faults at a mapped test marker and checks its original value after each fault. [User guard check](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#verify-a-user-stack-guard) · [Supervisor memory check](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#verify-supervisor-memory-isolation)
-- The loader checks that the first RV64 instruction fits in the ELF and reserves its segment frames together. The current shell image limit is 108 KiB, and the embedded `echo` image has a 16 KiB limit. Boot also reserves each validated task stack and its page tables together. [Frame and image limits](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/docs/qemu-walkthroughs.md#verify-the-supervisor-stack-guard)
+- The loader checks that the first RV64 instruction fits in the ELF and reserves its segment frames together. At this baseline, the shell image limit is 108 KiB and the embedded `echo` image limit is 16 KiB. Boot also reserves each validated task stack and its page tables together. [Frame and image limits](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/docs/qemu-walkthroughs.md#verify-the-supervisor-stack-guard)
 - The combined HTTP and TLS build boots with four peers, eight leaf pins and four maximum-size probe bodies under the 208 KiB `netd` image cap. [Network profile](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/README.md#configure-a-native-network-profile)
 - RV64 boots using the firmware's devicetree timebase. QEMU verifies deadline and CPU budget timing at 12,345,678 Hz and the 10 MHz fallback for a duplicate timebase property. [RV64 build instructions](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/README.md#build-and-run-the-rv64-kernel)
 - The boot shell wakes on a UART receive interrupt. QEMU records zero timer re-arms and zero user-mode syscalls at a quiet prompt with the NIC disabled. It also verifies a supervisor external interrupt while a goal child runs and input denial for standalone and guest-only children in both read modes. [UART input checks](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#wait-for-uart-input-at-the-shell)

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Architecture draft 0.170 and layout 0.160 align the overview with the Core 0.6.199 release evidence, clarify the Hosted profiles and identify the offline backup entry points.
+- Architecture draft 0.169 and layout 0.159 record the Core 0.6.199 persistence qualification, including typed native TAP outcomes, Hosted archive handoff and systemd rollback. [Core 0.6.199](https://github.com/clavenar/core/tree/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6)
+- Architecture draft 0.168 and layout 0.158 record the eight-file native journal, managed TAP recovery and Hosted publication backups.
+- Architecture draft 0.167 and layout 0.157 record the reviewed native tree handoff and offline backup gate at kernel 0.6.25. [Native tree verifier](https://github.com/clavenar/core/blob/00b487687d7729907abd2ea84a982448721c535e/tests/verify_native_pair.py)
 - Architecture draft 0.166 and layout 0.156 clarify the Hosted execution profiles and align the current implementation map and verification guide.
 - Architecture draft 0.165 and layout 0.155 record the verified Core 0.5.199 deployment, including the installed Hosted service and native rank experiment.
 - Architecture draft 0.164 and layout 0.154 record Hosted checkpoint claims, offline audits and portable execution at kernel 0.5.129.
