@@ -1,6 +1,6 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.161\
+**Document revision:** 0.162\
 **Date:** 2 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
@@ -51,7 +51,7 @@ These entry points cover both native targets and the Linux, Wasm and KVM Hosted 
 | --- | --- |
 | Native CPU support | `native/kernel/src/arch/riscv64/` and `native/kernel/src/arch/amd64/` own boot and traps. `native/kernel/src/scheduler/deadline.rs` selects deadlines for both. |
 | Devices and recovery | `native/kernel/src/drivers/virtio/` selects MMIO or PCI. `native/kernel/src/boot_storage.rs` restores journals and `native/kernel/src/network.rs` supervises `netd` recovery. |
-| QEMU and Goal Machines | `platforms/qemu-riscv64-virt/host_bridge.py` launches either target. Its siblings `machine_lease.py`, `machine_resources.py` and `machine_record.py` handle leases, Linux cgroup limits and owner-side recovery. `uefi_media.py` verifies the kernel, archive and loaders inside the AMD64 ISO. |
+| QEMU and Goal Machines | `platforms/qemu-riscv64-virt/host_bridge.py` launches either target. `boot_bundle.py` resolves boot inputs and verifies release metadata against the checksum manifest. `machine_lease.py`, `machine_resources.py` and `machine_record.py` handle leases, Linux cgroup limits and owner-side recovery. `uefi_media.py` verifies the kernel, archive and loaders inside the AMD64 ISO. |
 | Native review and recovery | Under `platforms/qemu-riscv64-virt/`, `machine_goal.py` binds completion to the reviewed batch. `machine_artifact.py` handles file and tree approval, and `machine_checkpoint.py` handles claims. `machine_tree_backup.py` restores measured file trees for owner review. |
 | Native MCP over TAP | `native_tap.py` opens the owner-configured device. `machine_checkpoint_backup.py` archives and restores settled outcomes for offline inspection under the same peer policy. [Native TAP verifier](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/tests/verify_native_tap.py) |
 | Portable workloads | `crates/clv-wasm/` validates and runs Wasm. `userspace/portable/text_rank.rs` builds the small classifier bundled for both native targets. |
@@ -899,7 +899,9 @@ The PDF publishing toolchain is planned. Its template should carry the intended 
 ### 13.1 Build and boot the RV64 prototype
 
 For the supported QEMU build and package commands, start with the Core
-README. [Current native quickstart](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/README.md)
+README. Core 0.7.199 reserves a 160 KiB RV64 supervisor stack in release
+builds and 192 KiB in unoptimized builds. Both use a 4 KiB guard page.
+[Current native quickstart](https://github.com/clavenar/core/blob/main/README.md#build-and-run-the-rv64-kernel) · [RV64 stack layout](https://github.com/clavenar/core/blob/8ad67e0db6f95b1fb739ff72ed099d603e3442bb/docs/qemu-walkthroughs.md#verify-the-supervisor-stack-guard)
 
 From the Core repository root at `13db707`, build kernel 0.3.46 with Rust 1.100.1 and the `riscv64gc-unknown-none-elf` target pinned in `rust-toolchain.toml`. The command below boots the default image on QEMU `virt` with OpenSBI and the NIC disabled. [Prerequisites and quickstart](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/README.md#build-and-run-the-rv64-kernel)
 
@@ -914,7 +916,7 @@ qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios default -nographic -nic n
 
 At this revision the serial console prints `Clavenar kernel booted (v0.3.46)`, five loaded ELF entries and `Sv39 paging enabled`. Type `help` at the `clsh>` prompt for shell commands. Press `Ctrl+a`, then `x`, to quit QEMU.
 
-For the unoptimized build, use `--profile dev` in place of `--release` and boot `target/riscv64gc-unknown-none-elf/debug/clavenar-kernel`. The linker reserves a 160 KiB supervisor stack with a 4 KiB guard page directly below it and checks that the image, stack, guard and frame pool fit in the aligned 2 MiB region. `BootMappings` leaves the guard unmapped in the shared supervisor leaf table. `arch/riscv64/trap.rs` activates the initial task's Sv39 root before constructing the scheduler. `scheduler.rs` builds the task table in place in supervisor memory. [RV64 linker script](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/native/linker/riscv64.ld) · [Sv39 mappings](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/native/kernel/src/memory/sv39.rs) · [Boot order](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/native/kernel/src/arch/riscv64/trap.rs) · [Guard check](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#verify-the-supervisor-stack-guard)
+For the unoptimized 0.3.46 build, use `--profile dev` in place of `--release` and boot `target/riscv64gc-unknown-none-elf/debug/clavenar-kernel`. At that revision the linker reserves a 160 KiB supervisor stack with a 4 KiB guard page directly below it and checks that the image, stack, guard and frame pool fit in the aligned 2 MiB region. `BootMappings` leaves the guard unmapped in the shared supervisor leaf table. `arch/riscv64/trap.rs` activates the initial task's Sv39 root before constructing the scheduler. `scheduler.rs` builds the task table in place in supervisor memory. [RV64 linker script](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/native/linker/riscv64.ld) · [Sv39 mappings](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/native/kernel/src/memory/sv39.rs) · [Boot order](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/native/kernel/src/arch/riscv64/trap.rs) · [Guard check](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#verify-the-supervisor-stack-guard)
 
 `BootMappings::task_address_space` leaves one unmapped 4 KiB page between the loaded user image and the stack in each task's Sv39 leaf table. The mapped stack supplies the initial stack pointer. `memory/usercopy.rs` checks each nonempty syscall range against one mapping with the required permission. [User guard check](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#verify-a-user-stack-guard) · [Syscall buffer rules](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/native-syscall-abi.md)
 

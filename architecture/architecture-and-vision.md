@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.171 — 2 December 2026**
+**Architecture and vision — draft 0.172 — 2 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1113,7 +1113,7 @@ H and V release numbers are independently versioned and do not imply the same ma
 | v0.8+ Expansion | H0.9+: fleet management as justified | V0.8+: snapshots, Firecracker evaluation on AMD64 or direct-KVM VMM research |
 | v1.0 Production | H1.0 only after hosted release gates | V1.0 only after virtual release gates |
 
-The 0.6.199 qualification exercises V0.6 reviewed storage and recovery on the two QEMU targets and H0.7 durable Hosted checkpoints and audit. The same revision also exercises bounded capabilities from the adjacent gates, including the offline Hosted KVM and Wasm profiles and native MCP over an explicitly configured Linux TAP. [Verified deployment paths](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/ROADMAP.md#persistence-release-qualification)
+The Core 0.7.199 qualification exercises the V0.7 standalone networking path on both QEMU targets. It runs the native organizer over Linux TAP, recovers its reviewed archive offline, and compares byte and word counts with the H0.8 Hosted Wasm profile. The same revision exercises the offline Hosted KVM profile and H0.7 ledger recovery through a pinned systemd upgrade and rollback. [Deployment qualification](https://github.com/clavenar/core/blob/8ad67e0db6f95b1fb739ff72ed099d603e3442bb/ROADMAP.md#core-07199-qualification)
 
 **Priority order:** RV64 kernel foundation; secure agent primitives; early AMD64 bring-up; native agent MVP with host services; AMD64 Goal Machine MVP; then persistence, standalone networking and hardening. No custom VMM is required for these first commercial milestones. Section 30.4 is a subsystem roadmap aligned to these release gates, not a replacement for the master roadmap.
 

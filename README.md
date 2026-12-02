@@ -24,6 +24,10 @@ The paired verifier binds all three packages to one source revision and
 ABI. It compares the classifier and the byte and word counts from the
 approved native file. [Deployment check](https://github.com/clavenar/core/blob/8ad67e0db6f95b1fb739ff72ed099d603e3442bb/tests/verify_deployment_release.py)
 
+The RV64 guest job passed in GitHub Actions. The separate RV64 MCP job
+hit the 2 MiB boot limit while building its instrumented restart fixture.
+[Published RV64 workflow](https://github.com/clavenar/core/actions/runs/46934970202)
+
 ## Earlier RV64 evidence
 
 The following checks record the RV64 baseline through kernel **0.4.0**.

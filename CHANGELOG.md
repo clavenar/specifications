@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Architecture draft 0.172 and layout 0.162 align the cross-product release gates with Core 0.7.199, clarify the current and historical RV64 stack sizes, and locate the native bundle verifier.
 - Architecture draft 0.171 and layout 0.161 record Core 0.7.199, the paired standalone organizer, measured UEFI and Hosted file handoff, protected Wasm audits and delegated native file trials. [Qualified Core source](https://github.com/clavenar/core/tree/8ad67e0db6f95b1fb739ff72ed099d603e3442bb)
 - Architecture draft 0.170 and layout 0.160 align the overview with the Core 0.6.199 release evidence, clarify the Hosted profiles and identify the offline backup entry points.
 - Architecture draft 0.169 and layout 0.159 record the Core 0.6.199 persistence qualification, including typed native TAP outcomes, Hosted archive handoff and systemd rollback. [Core 0.6.199](https://github.com/clavenar/core/tree/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6)
