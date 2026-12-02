@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Architecture draft 0.176 and layout 0.166 clarify native ABI discovery and distinguish the policy receipts from the network and device evidence. The overview now uses the qualified 0.9.399 baseline.
+- Architecture draft 0.175 and layout 0.165 record Core 0.9.399, paired native upgrades, the expanded network checks, measured QEMU journal activity and both Hosted rollback paths. [Qualified Core source](https://github.com/clavenar/core/tree/9519e17f93de859bee728af6522d32b63cf17d76)
 - Architecture draft 0.174 and layout 0.164 clarify the Hosted and Virtual gates, the locally qualified KVM policy matrix and the native and Hosted policy entry points.
 - Architecture draft 0.173 and layout 0.163 record Core 0.8.199, the offline policy, the three-target native policy matrix, the paired WASI stream and the archive-backed file trials. [Qualified Core source](https://github.com/clavenar/core/tree/2466ebe99b7a77fa813123e626dcd332cd8c6808)
 - Architecture draft 0.172 and layout 0.162 align the cross-product release gates with Core 0.7.199, clarify the current and historical RV64 stack sizes, and locate the native bundle verifier.

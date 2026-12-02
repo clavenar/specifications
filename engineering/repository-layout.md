@@ -1,6 +1,6 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.165\
+**Document revision:** 0.166\
 **Date:** 2 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
@@ -62,7 +62,7 @@ These entry points cover both native targets and the Linux, Wasm and KVM Hosted 
 | Hosted control plane | `hosted/clavenard/src/local.rs` owns the Unix socket. `goals.rs` coordinates goal lifecycle, and `goals/` holds checkpoint, provider, publication and reflex handlers. `sandbox.rs` launches static Linux and Wasm workers. |
 | Hosted execution and recovery | `hosted/clavenard/src/bin/clavenar-wasm-worker.rs` embeds the shared interpreter. `cgroup.rs`, `checkpoint.rs` and `audit.rs` measure interrupted workers, track logical checkpoints and verify exported audits. `tests/verify_hosted_wasm.py` compares the portable result with both native targets. |
 | Hosted packaging and recovery | `xtask/hosted_release.py` builds, verifies and selects the Linux release. `hosted/systemd/` holds the user service. Under `hosted/clavenard/src/`, `machine.rs` validates KVM worker receipts, `machine/launcher.rs` snapshots measured launcher modules and `backup.rs` verifies offline ledger and publication snapshots. |
-| Deployment acceptance and experiments | `tests/verify_deployment_release.py` compares pinned packages, portable output and archive recovery. `tests/verify_native_pair.py` qualifies journal handoff across architectures and releases. `tests/verify_native_network.py` binds host observations to the case roster and boot images. `tests/verify_native_device_io.py` measures QEMU block activity and read-only recovery. `xtask/rank_experiment.py` verifies independently run shards against pinned boot inputs and machine records. |
+| Deployment acceptance and experiments | `tests/verify_deployment_release.py` compares pinned packages, portable output and archive recovery. `tests/verify_native_pair.py` qualifies journal handoff across architectures and releases. `tests/verify_native_network.py` binds host observations to the case roster digest and measured kernel images. `tests/verify_native_device_io.py` measures QEMU block activity during the shared publication and checkpoint scenarios. `xtask/rank_experiment.py` verifies independently run shards against pinned boot inputs and machine records. |
 | Hosted effects and review | `hosted/clavenard/src/store.rs`, `ledger.rs` and `tool_ledger.rs` hold durable state and reservations. `hosted/broker_effect.py` calls the loopback adapters. `publication.rs` pins and reconciles the reviewed file. `tests/verify_hosted_organizer.py` exercises the full path. |
 
 #### RV64 baseline tree at 0.4.0
