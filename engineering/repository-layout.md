@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.167\
-**Date:** 2 December 2026\
+**Document revision:** 0.168\
+**Date:** 3 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the native and Hosted code at kernel 0.10.3 and `clv-abi` 0.0.206. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the native and Hosted code at kernel 0.10.7 and `clv-abi` 0.0.206. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. The deployment qualification covers Core 0.9.399. [Core 0.10.3 source](https://github.com/clavenar/core/tree/6993cbbec07e3cb97dc7d5e80cd2ce44f24dc749) · [Deployment qualification](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/ROADMAP.md#core-09399-qualification)
+These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. The deployment qualification covers Core 0.9.399. [Core 0.10.7 source](https://github.com/clavenar/core/tree/2890fb1ac896609155a282bbf9261fdab72bfc4a) · [Deployment qualification](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/ROADMAP.md#core-09399-qualification)
 
 | Concern | Entry points |
 | --- | --- |
@@ -63,7 +63,7 @@ These entry points cover both native targets and the Linux, Wasm and KVM Hosted 
 | Hosted control plane | `hosted/clavenard/src/local.rs` owns the Unix socket. `goals.rs` owns goal records and routes operations to the checkpoint, provider, publication, reflex and worker handlers under `goals/`. `goals/worker.rs` admits workers and records their results and resource usage. |
 | Hosted execution and recovery | Under `hosted/clavenard/src/`, `sandbox.rs` configures Bubblewrap for static Linux and Wasm workers. `process.rs` supervises Linux, KVM launcher and provider child processes. `bin/clavenar-wasm-worker.rs` embeds the shared interpreter. `cgroup.rs`, `checkpoint.rs` and `audit.rs` measure worker resources, track logical checkpoints and verify exported audits. [Portable result comparison](https://github.com/clavenar/core/blob/6993cbbec07e3cb97dc7d5e80cd2ce44f24dc749/tests/verify_hosted_wasm.py) |
 | Hosted packaging and recovery | `xtask/hosted_release.py` builds, verifies and selects the Linux release. `hosted/systemd/` holds the user service. Under `hosted/clavenard/src/`, `machine.rs` validates KVM worker receipts, `machine/launcher.rs` snapshots measured launcher modules and `backup.rs` verifies offline ledger and publication snapshots. |
-| Deployment acceptance and experiments | `tests/verify_deployment_release.py` compares pinned packages, portable output and archive recovery. `tests/verify_native_pair.py` qualifies journal handoff across architectures and releases. `tests/verify_native_network.py` binds host observations to the case roster digest and measured kernel images. `tests/verify_native_device_io.py` measures QEMU block activity during the shared publication and checkpoint scenarios. `xtask/rank_experiment.py` verifies independently run shards against pinned boot inputs and machine records. |
+| Deployment acceptance and experiments | `tests/verify_deployment_release.py` compares pinned packages, portable output and archive recovery. `tests/verify_native_pair.py` qualifies journal handoff across architectures and releases. `tests/verify_native_network.py` binds host observations to the case roster digest and measured kernel images. `tests/verify_native_device_io.py` measures QEMU block activity during the shared publication and checkpoint scenarios. `xtask/rank_experiment.py` runs named executor assignments, verifies signed shard packages and retains the evidence for offline review. |
 | Hosted effects and review | `hosted/clavenard/src/goals/effects.rs` checks provider admission and handles receipt lookup, cancellation and budgets for model and tool operations. `store.rs`, `ledger.rs` and `tool_ledger.rs` hold durable state and reservations. `hosted/broker_effect.py` calls the loopback adapters. `publication.rs` pins and reconciles the reviewed file. `tests/verify_hosted_organizer.py` exercises the full path. |
 
 #### RV64 baseline tree at 0.4.0

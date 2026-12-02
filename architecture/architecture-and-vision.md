@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.176 — 2 December 2026**
+**Architecture and vision — draft 0.177 — 3 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1069,7 +1069,9 @@ These are proposed software release gates. Each release carries forward earlier 
 
 Each release should include a tagged source revision, a documented build/run procedure, a bootable image or ELF for the supported QEMU target, automated acceptance-test results, an ABI compatibility statement, release notes and known limitations. A hosted runtime release is not a substitute for these native artifacts. Early versions are research prototypes, not production security products.
 
-Phase 19 compares bounded trials across independent VMs on one Linux host. The 0.9.399 file plan pins the input archive, module, release, kernel and initrd. Two shards run the same input twice on RV64 TCG, AMD64 TCG and AMD64 KVM. The coordinator compares all six results in an offline merge and can verify the exact machine records afterwards. The merged report summarizes guest CPU, lease duration and cgroup usage. A fresh approval of the same archive can resume confirmed trials with their original receipts. Physical boards, accelerator devices and multi-host operation remain open. [Native rank experiment](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/docs/qemu-walkthroughs.md#compare-standalone-rank-trials-across-native-machines) · [Approved file experiment](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/docs/qemu-walkthroughs.md#measure-an-approved-file-across-native-machines)
+Phase 19 compares bounded trials across independent VMs. The 0.9.399 file plan pins the input archive, module, release, kernel and initrd. Two shards run the same input twice on RV64 TCG, AMD64 TCG and AMD64 KVM. The coordinator compares all six results in an offline merge. The merged report summarizes guest CPU, lease duration and cgroup usage. A fresh approval of the same archive can resume confirmed trials with their original receipts. [Approved file experiment](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/docs/qemu-walkthroughs.md#measure-an-approved-file-across-native-machines)
+
+Core 0.10.7 supports version 5 plans that assign trials to named executors and require signed packages containing each report and its exact machine records. The coordinator verifies the plan's Ed25519 pins and reconstructs the results against its own approval of the input archive. Reviewers can verify the merged report from its retained shard packages. Acceptance exercises three executor assignments on one Linux host. Physical boards, accelerator devices and qualification across separate hosts remain open. [Transfer and verify measured shards](https://github.com/clavenar/core/blob/2890fb1ac896609155a282bbf9261fdab72bfc4a/docs/qemu-walkthroughs.md#transfer-measured-shard-results)
 
 ### 23.3 Parallel development tracks and convergence
 
