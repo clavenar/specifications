@@ -22,6 +22,11 @@ The QEMU PC runs the native ABI and policy checks under TCG. Local KVM
 verification exercised the packaged organizer with Ollama and MCP.
 [AMD64 acceptance and bundle](https://github.com/clavenar/core/actions/runs/46762464054) · [AMD64 network walkthrough](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#run-the-native-amd64-network-service)
 
+Core 0.5.23 builds a reproducible AMD64 UEFI image. OVMF verification
+boots it as optical and USB media, runs the pinned classifier and
+recovers a reviewed file from a read-only VirtIO disk.
+[Firmware build and verification](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/README.md#boot-the-amd64-uefi-image)
+
 ### RV64 verification
 
 The RV64 workflow runs the guest suite on single-hart QEMU `virt`,

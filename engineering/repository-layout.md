@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.151\
+**Document revision:** 0.152\
 **Date:** 2 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 locates the native entry points at kernel 0.4.199 and `clv-abi` 0.0.187, with a detailed tree for the earlier RV64 baseline. The build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 locates the native and Hosted entry points at kernel 0.5.32 and `clv-abi` 0.0.188, with a detailed tree for the earlier RV64 baseline. The build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -16,7 +16,7 @@ Section 2.1 locates the native entry points at kernel 0.4.199 and `clv-abi` 0.0.
 Clavenar has three deployment modes. Native is the Rust kernel and userland shared by Bare Metal and Virtual.
 
 - **Bare Metal** runs the native kernel directly on supported physical hardware, a later platform target.
-- **Hosted** is the proposed Linux runtime for the common goal, agent and policy contracts.
+- **Hosted** has a Linux daemon that owns goal records and starts an operator-approved static Linux worker.
 - **Virtual** runs the native kernel as a VM guest. RV64 boots on QEMU `virt` and AMD64 boots on the QEMU PC with TCG or KVM. The launcher can lease a disposable guest on either target and retain an artifact for the owner's review before export. [Managed goal lifecycle](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/platforms/qemu-riscv64-virt/machine_lease.py)
 
 Use a public engineering monorepo, `clavenar/core`, for the shared implementation. Keep the public specifications and website separate; split other repositories only when independent ownership, release cadence, distribution or access control warrants it.
@@ -27,7 +27,7 @@ Native OS development is the primary engineering objective. The QEMU host broker
 
 | Repository | Intended visibility | Stage | Responsibility |
 |---|---|---|---|
-| `clavenar/core` | Public | In use | Native kernel and userland today. Planned home for Hosted, Virtual, shared services, SDK and engineering tests. |
+| `clavenar/core` | Public | In use | Native kernel and userland, QEMU tooling, Hosted daemon and engineering tests. |
 | `clavenar/specifications` | Public | In use | Canonical architecture and engineering layout, with space for normative security and protocol documents and ADRs. |
 | `clavenar/website` | Public | Scaffold | Project site content, assets and documentation navigation. |
 | `clavenar/registry` | Public | When packages stabilize | Agent, skill, workflow and tool package catalog; manifests, examples and distribution metadata |
@@ -49,7 +49,7 @@ The native bundles share the portable model in `userspace/portable/text_rank.rs`
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets at 0.4.199. [Core at `5dcc9a4`](https://github.com/clavenar/core/tree/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963)
+These entry points cover both native targets and the initial Hosted daemon at 0.5.32. [Core at `8947f9a`](https://github.com/clavenar/core/tree/8947f9ab0c963c6a5845ca6b2742f807105daf94)
 
 | Concern | Entry points |
 | --- | --- |
@@ -58,6 +58,8 @@ These entry points cover both native targets at 0.4.199. [Core at `5dcc9a4`](htt
 | QEMU and Goal Machines | `platforms/qemu-riscv64-virt/host_bridge.py` launches either target. Its sibling `machine_lease.py`, `machine_resources.py`, `machine_artifact.py` and `machine_checkpoint.py` handle leases, resource limits, artifact review and checkpoint claims. |
 | Portable workloads | `crates/clv-wasm/` validates and runs Wasm. `userspace/portable/text_rank.rs` builds the small classifier bundled for both native targets. |
 | Packaging and acceptance | `xtask/native_release.py` builds both bundles. `tests/verify_native_bundle.py` boots and verifies each, and `tests/verify_native_pair.py` exchanges state between them. |
+| AMD64 firmware boot | `xtask/amd64_media.py` builds the UEFI image, `native/kernel/portable/src/multiboot2.rs` validates the handoff, and `tests/verify_amd64_media.py` exercises the image and journal recovery. |
+| Hosted Linux | `hosted/clavenard/src/` owns the Unix protocol, goal lifecycle and Linux namespace launcher. |
 
 #### RV64 baseline tree at 0.4.0
 

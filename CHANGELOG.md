@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Architecture draft 0.162 and layout 0.152 record AMD64 firmware boot, the standalone reflex proof and the first Hosted Linux worker.
 - Architecture draft 0.161 distinguishes the current RV64 and AMD64 targets, standalone VM launches and the planned Linux Hosted runtime.
 - Repository layout 0.151 maps the 0.4.199 entry points and identifies the earlier RV64 tree and build instructions as baselines.
 

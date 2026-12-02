@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.161 — 2 December 2026**
+**Architecture and vision — draft 0.162 — 2 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -11,6 +11,8 @@
 
 > Intelligence is untrusted. Authority is explicit. Autonomy is bounded. State is reversible where possible. Execution is accountable.
 
+**Kernel 0.5 prototype.** The standalone reflex acceptance records one monitor wakeup, one delivered snapshot and 15 coalesced denials at threshold 16 on RV64 and AMD64. AMD64 can also boot a reproducible UEFI image under OVMF and recover a reviewed filesystem commit. The Hosted daemon now creates owner-bound goals and can start an operator-pinned static worker in Linux namespaces. [Standalone reflex](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/docs/qemu-walkthroughs.md#verify-a-bounded-userspace-reflex) · [AMD64 firmware proof](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/tests/verify_amd64_media.py) · [Hosted control daemon](https://github.com/clavenar/core/tree/8947f9ab0c963c6a5845ca6b2742f807105daf94/hosted/clavenard)
+
 ## 1. Executive summary
 
 Clavenar OS is a capability-based operating system written in Rust for bounded, observable and reversible autonomous workloads. The kernel treats agents and their goals as first-class system entities with explicit authority and resource limits.
@@ -19,7 +21,7 @@ A conventional OS manages processes, memory, files, devices and CPU time. Claven
 
 The central research question is whether a clean-slate operating system can provide these guarantees more consistently, with a smaller auditable security boundary and less integration complexity, than an equivalently hardened Linux-hosted agent runtime.
 
-The native kernel and its userland are the primary engineering deliverables. RV64 on QEMU `virt` with OpenSBI is the reference target. AMD64 boots on the QEMU PC under TCG and KVM. Clavenar Virtual runs this kernel as a guest. Disposable AMD64/KVM Goal Machines are the first proposed commercial native deployment. Clavenar Hosted is a planned runtime that would run agents directly on Linux with the same logical API. Physical RISC-V boards, robotics, hardware co-design and a dedicated Rust VMM are longer-term options.
+The native kernel and its userland are the primary engineering deliverables. RV64 on QEMU `virt` with OpenSBI is the reference target. AMD64 boots on the QEMU PC under TCG and KVM. Clavenar Virtual runs this kernel as a guest. Disposable AMD64/KVM Goal Machines are the first proposed commercial native deployment. The Clavenar Hosted prototype runs static Linux workers and is developing the shared logical API. Physical RISC-V boards, robotics, hardware co-design and a dedicated Rust VMM are longer-term options.
 
 Clavenar is not an agent-only OS. Conventional tools, services and native applications are essential; agents use these deterministic components to perform work efficiently. Three complementary execution models define the platform: imperative programs, goal-driven agents, and verified reactive policies (Agentic Reflex Architecture). MCP is a core user-space interoperability standard, not a privileged protocol or security boundary. Agent definitions combine detailed instructions, skills, workflows, requested capabilities, budgets and lifecycle settings.
 
@@ -1498,7 +1500,7 @@ The 2026-07-28 revision provides per-request version and capability metadata, wi
 
 ### 31.1 Three deployment modes, one programming model
 
-Clavenar Hosted is the proposed Rust agent runtime on an unmodified Linux kernel. In today’s QEMU prototype, agents run inside the Clavenar guest and a Python broker on Linux handles selected external requests. Clavenar Virtual uses this guest execution model. Bare Metal would run the native kernel directly on supported hardware.
+Clavenar Hosted is the Rust agent runtime on an unmodified Linux kernel. The local prototype authenticates the socket peer by Linux UID and launches a measured static worker in Linux namespaces. In Clavenar Virtual, agents run inside the Clavenar guest and a Python broker on Linux handles selected external requests. Bare Metal would run the native kernel directly on supported hardware.
 
 | Mode | Kernel executing agents | Intended use |
 |---|---|---|
@@ -1569,7 +1571,7 @@ Use cgroups to enforce memory, process count and CPU bandwidth limits; a cumulat
 
 ### 31.4 Sandbox profiles and revocation
 
-The first planned Hosted backend will run Linux processes, including existing Python and Rust programs, under the H0.1 sandbox. Optional WebAssembly and microVM backends have a separate delivery gate at H0.8. The implementation should use a maintained sandbox launcher and combine the controls below. [Hosted delivery gates](#317-hosted-delivery-gates)
+The first Hosted backend starts with an operator-pinned static Linux ELF. The prototype uses Bubblewrap for isolated user, mount, PID and network namespaces and keeps the worker image read-only. General Linux programs need a defined runtime filesystem and the remaining controls below. WebAssembly and microVM backends have a separate delivery gate at H0.8. [Hosted delivery gates](#317-hosted-delivery-gates)
 
 - Construct a minimal read-only base filesystem and narrowly scoped writable workspace. Isolate mount, PID and network namespaces as appropriate. Drop unnecessary Linux capabilities, prevent privilege escalation, apply syscall filtering and supported mandatory filesystem restrictions, and close unnecessary inherited handles before executing untrusted code. Do not expose host container-engine sockets, raw devices, host credentials or arbitrary host paths.
 - Deny arbitrary network egress; allow only authenticated, authorized broker paths. A generic proxy or arbitrary URL fetch can bypass tool restrictions and must not be provided by default. Broker endpoints must be isolated from unrelated host services.
@@ -1700,7 +1702,7 @@ The broker starts QEMU, creates a private Unix socket and connects it to port 0 
 
 The production Goal Machine design binds the channel to a short-lived authenticated machine lease. The host must enforce aggregate limits independently of guest-supplied identifiers and authorize each external operation. Future approval, artifact and credential services require their own scoped operations. A guest with no NIC can still send data through its permitted services.
 
-For a future AMD64 bootable disk, an illustrative development command is `qemu-system-x86_64 -machine q35 -accel kvm -cpu host -m 128M -smp 1 -nographic -nic none -drive file=clavenar-amd64.img,format=raw`. That image and its boot and device contracts belong to the AMD64 port.
+The AMD64 PC can use QEMU's direct PVH loader or start through OVMF with the boot ISO. The firmware path uses GRUB Multiboot2 to load the same kernel and portable archive. Core verification boots the ISO as both optical media and USB mass storage, runs the pinned classifier, and reboots with the same VirtIO journal mounted read-only. [AMD64 firmware boot](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/README.md#boot-the-amd64-uefi-image)
 
 ### 32.4 Goal Machine contract and lifecycle
 
