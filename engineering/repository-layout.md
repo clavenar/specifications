@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.162\
+**Document revision:** 0.163\
 **Date:** 2 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the native and Hosted code at kernel 0.7.199 and `clv-abi` 0.0.196. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the native and Hosted code at kernel 0.8.199 and `clv-abi` 0.0.199. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. Core 0.7.199 supplies the verified standalone baseline. [Exact Core source](https://github.com/clavenar/core/tree/8ad67e0db6f95b1fb739ff72ed099d603e3442bb)
+These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. Core 0.8.199 supplies the verified deployment baseline. [Exact Core source](https://github.com/clavenar/core/tree/2466ebe99b7a77fa813123e626dcd332cd8c6808)
 
 | Concern | Entry points |
 | --- | --- |
@@ -54,13 +54,13 @@ These entry points cover both native targets and the Linux, Wasm and KVM Hosted 
 | QEMU and Goal Machines | `platforms/qemu-riscv64-virt/host_bridge.py` launches either target. `boot_bundle.py` resolves boot inputs and verifies release metadata against the checksum manifest. `machine_lease.py`, `machine_resources.py` and `machine_record.py` handle leases, Linux cgroup limits and owner-side recovery. `uefi_media.py` verifies the kernel, archive and loaders inside the AMD64 ISO. |
 | Native review and recovery | Under `platforms/qemu-riscv64-virt/`, `machine_goal.py` binds completion to the reviewed batch. `machine_artifact.py` handles file and tree approval, and `machine_checkpoint.py` handles claims. `machine_tree_backup.py` restores measured file trees for owner review. |
 | Native MCP over TAP | `native_tap.py` opens the owner-configured device. `machine_checkpoint_backup.py` archives and restores settled outcomes for offline inspection under the same peer policy. [Native TAP verifier](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/tests/verify_native_tap.py) |
-| Portable workloads | `crates/clv-wasm/` validates and runs Wasm. `userspace/portable/text_rank.rs` builds the small classifier bundled for both native targets. |
+| Portable workloads | `crates/clv-wasm/` validates and runs Wasm. `crates/clv-wasm/src/wasi.rs` implements sealed streams and command imports. `userspace/portable/text_rank.rs` builds the small classifier and `tests/fixtures/wasm_stream.rs` exercises the shared descriptor contract. |
 | Packaging and acceptance | `xtask/native_release.py` builds both bundles. `tests/verify_native_bundle.py` boots and verifies each, and `tests/verify_native_pair.py` exchanges state between them. |
 | AMD64 firmware boot | `xtask/amd64_media.py` builds the UEFI image, `native/kernel/portable/src/multiboot2.rs` validates the handoff, and `tests/verify_amd64_media.py` measures embedded boot files and exercises optical and USB recovery. |
 | Hosted control plane | `hosted/clavenard/src/local.rs` owns the Unix socket. `goals.rs` coordinates goal lifecycle, and `goals/` holds checkpoint, provider, publication and reflex handlers. `sandbox.rs` launches static Linux and Wasm workers. |
 | Hosted execution and recovery | `hosted/clavenard/src/bin/clavenar-wasm-worker.rs` embeds the shared interpreter. `cgroup.rs`, `checkpoint.rs` and `audit.rs` measure interrupted workers, track logical checkpoints and verify exported audits. `tests/verify_hosted_wasm.py` compares the portable result with both native targets. |
 | Hosted packaging and recovery | `xtask/hosted_release.py` builds, verifies and selects the Linux release. `hosted/systemd/` holds the user service. Under `hosted/clavenard/src/`, `machine.rs` validates KVM worker receipts, `machine/launcher.rs` snapshots measured launcher modules and `backup.rs` verifies offline ledger and publication snapshots. |
-| Deployment acceptance and experiments | `tests/verify_deployment_release.py` compares pinned releases, portable output and archive recovery. It verifies the original approval when recovered bytes feed a new Wasm goal. Optional checks exercise AMD64 UEFI, Hosted KVM and systemd upgrade and rollback. `xtask/rank_experiment.py` runs and merges bounded standalone rank trials. |
+| Deployment acceptance and experiments | `tests/verify_deployment_release.py` compares pinned releases, portable output and archive recovery. `tests/native_policy_cases.txt` lists the shared cases and `tests/verify_native_policy.py` binds the RV64 and AMD64 receipts. `xtask/rank_experiment.py` verifies pinned boot inputs and machine records for independently run shards. Optional deployment checks exercise AMD64 UEFI, Hosted KVM and systemd upgrade and rollback. |
 | Hosted effects and review | `hosted/clavenard/src/store.rs`, `ledger.rs` and `tool_ledger.rs` hold durable state and reservations. `hosted/broker_effect.py` calls the loopback adapters. `publication.rs` pins and reconciles the reviewed file. `tests/verify_hosted_organizer.py` exercises the full path. |
 
 #### RV64 baseline tree at 0.4.0
@@ -899,9 +899,10 @@ The PDF publishing toolchain is planned. Its template should carry the intended 
 ### 13.1 Build and boot the RV64 prototype
 
 For the supported QEMU build and package commands, start with the Core
-README. Core 0.7.199 reserves a 160 KiB RV64 supervisor stack in release
-builds and 192 KiB in unoptimized builds. Both use a 4 KiB guard page.
-[Current native quickstart](https://github.com/clavenar/core/blob/main/README.md#build-and-run-the-rv64-kernel) · [RV64 stack layout](https://github.com/clavenar/core/blob/8ad67e0db6f95b1fb739ff72ed099d603e3442bb/docs/qemu-walkthroughs.md#verify-the-supervisor-stack-guard)
+README. Core 0.8.199 reserves a 160 KiB RV64 supervisor stack in release
+builds and 192 KiB in unoptimized builds. Both use a 4 KiB guard page
+and can map the supervisor image across four adjacent 2 MiB regions.
+[Current native quickstart](https://github.com/clavenar/core/blob/main/README.md#build-and-run-the-rv64-kernel) · [RV64 stack layout](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/docs/qemu-walkthroughs.md#verify-the-supervisor-stack-guard)
 
 From the Core repository root at `13db707`, build kernel 0.3.46 with Rust 1.100.1 and the `riscv64gc-unknown-none-elf` target pinned in `rust-toolchain.toml`. The command below boots the default image on QEMU `virt` with OpenSBI and the NIC disabled. [Prerequisites and quickstart](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/README.md#build-and-run-the-rv64-kernel)
 

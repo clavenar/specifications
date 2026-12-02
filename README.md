@@ -10,23 +10,19 @@ This repository publishes the Clavenar architecture and engineering layout.
 
 ## Verified prototype
 
-Core `8ad67e0` supplies the kernel **0.7.199** and shared
-`clv-abi` **0.0.196**. The Linux Hosted package is version
-**0.1.1** and uses control protocol 1. [Exact Core source](https://github.com/clavenar/core/tree/8ad67e0db6f95b1fb739ff72ed099d603e3442bb)
+Core `2466ebe` supplies kernel **0.8.199** and shared `clv-abi` **0.0.199**.
+The Linux Hosted package is version **0.1.1** and uses control protocol 1.
+[Exact Core source](https://github.com/clavenar/core/tree/2466ebe99b7a77fa813123e626dcd332cd8c6808)
 
 | Deployment | Verified behavior |
 | --- | --- |
-| RV64 and AMD64 guests | Standalone organizer over Linux TAP, both checkpoint handoff directions, archive restore and guest-only reply protection. [Standalone qualification](https://github.com/clavenar/core/blob/8ad67e0db6f95b1fb739ff72ed099d603e3442bb/ROADMAP.md#core-07199-qualification) |
-| AMD64 on the QEMU PC | Leased optical and USB UEFI boots with measured firmware, read-only recovery of the approved journal, and file trials on RV64 TCG and AMD64 TCG and KVM. [Firmware and deployment verification](https://github.com/clavenar/core/blob/8ad67e0db6f95b1fb739ff72ed099d603e3442bb/README.md#verify-one-deployment-revision) |
-| AMD64 Linux Hosted | Measured Wasm and offline KVM execution, sealed input from an approved native archive, and a systemd ledger migration with pinned offline rollback. [Hosted installation](https://github.com/clavenar/core/blob/8ad67e0db6f95b1fb739ff72ed099d603e3442bb/README.md#install-the-hosted-linux-bundle) |
+| RV64 and AMD64 guests | 152 shared policy cases under RV64 TCG, AMD64 TCG and AMD64 KVM. The Linux TAP organizer verifies reviewed publication, scoped refusals, and archive and checkpoint recovery. [Standalone qualification](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/ROADMAP.md#core-08199-qualification) |
+| AMD64 on the QEMU PC | Leased optical and USB UEFI boots with measured firmware. Two independent shards run six approved-file trials and verify their machine receipts. [Firmware and deployment verification](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/README.md#verify-one-deployment-revision) |
+| AMD64 Linux Hosted | Measured offline Wasm and KVM execution, sealed input from an approved native archive, and a systemd schema 14 to 15 migration with pinned rollback. [Hosted installation](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/README.md#install-the-hosted-linux-bundle) |
 
 The paired verifier binds all three packages to one source revision and
-ABI. It compares the classifier and the byte and word counts from the
-approved native file. [Deployment check](https://github.com/clavenar/core/blob/8ad67e0db6f95b1fb739ff72ed099d603e3442bb/tests/verify_deployment_release.py)
-
-The RV64 guest job passed in GitHub Actions. The separate RV64 MCP job
-hit the 2 MiB boot limit while building its instrumented restart fixture.
-[Published RV64 workflow](https://github.com/clavenar/core/actions/runs/46934970202)
+ABI. It compares the sealed WASI stream, classifier and byte and word
+counts from the approved native file. [Deployment check](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/tests/verify_deployment_release.py)
 
 ## Earlier RV64 evidence
 
