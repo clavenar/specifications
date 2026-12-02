@@ -5,49 +5,26 @@ This repository publishes the Clavenar architecture and engineering layout.
 ## Project documents
 
 - The architecture document defines the goals, security model and release criteria. [Architecture and vision](architecture/architecture-and-vision.md)
-- The repository layout locates the native implementation and maps the planned components. [Repository layout](engineering/repository-layout.md)
+- The repository layout locates the native and Hosted implementation and describes planned components. [Repository layout](engineering/repository-layout.md)
 - [Changelog](CHANGELOG.md) records document revisions.
 
-## Native release verification
+## Verified prototype
 
-Core `5dcc9a4` ships reproducible RV64 and AMD64 bundles for kernel
-**0.4.199** and `clv-abi` **0.0.187**. Each includes its source revision,
-SHA-256 manifest, native worker, portable workloads and empty journals.
-Follow `BOOT.txt` in the bundle directory to verify and boot it.
-[Boot and package Core](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/README.md)
+Core `a5bfbd3` supplies the kernel **0.5.199** bundles and
+`clv-abi` **0.0.188**. Follow `BOOT.txt` in the native bundle to verify
+its checksums and boot it. The AMD64 Linux Hosted package is version
+**0.1.1** and uses control protocol 1. [Core build and run instructions](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md)
 
-### AMD64 verification
-
-The QEMU PC runs the native ABI and policy checks under TCG. Local KVM
-verification exercised the packaged organizer with Ollama and MCP.
-[AMD64 acceptance and bundle](https://github.com/clavenar/core/actions/runs/46762464054) · [AMD64 network walkthrough](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#run-the-native-amd64-network-service)
-
-Core 0.5.23 builds a reproducible AMD64 UEFI image. OVMF verification
-boots it as optical and USB media, runs the pinned classifier and
-recovers a reviewed file from a read-only VirtIO disk.
-[Firmware build and verification](https://github.com/clavenar/core/blob/4169c41423cbe12f22db50f301167ec6411e46a9/README.md#boot-the-amd64-uefi-image)
-
-### Hosted Linux verification
-
-Core 0.5.89 verifies a same-user Linux goal with a loopback Ollama
-decision, one approved MCP call, a sealed worker input and reviewed
-file publication. The worker runs under a delegated cgroup on AMD64.
-The verifier reads back the file and goal, provider and publication
-receipts after restarting the daemon.
-[Hosted organizer verification](https://github.com/clavenar/core/blob/54f08f37e401d11330abb5dbc23090bd2ec29ee7/tests/verify_hosted_organizer.py)
-
-### RV64 verification
-
-The RV64 workflow runs the guest suite on single-hart QEMU `virt`,
-verifies the RV64 bundle and checks native MCP on both architectures.
-The paired check moves a reviewed file tree and a protected search
-checkpoint in both directions. [RV64 acceptance and bundle](https://github.com/clavenar/core/actions/runs/46762464115) · [Paired bundle walkthrough](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#exchange-journals-between-native-releases)
-
-| What to verify | Where to start |
+| Deployment | Verified behavior |
 | --- | --- |
-| Run a compiled Wasm function or WASI command, recover a read-only RamFS journal and collect a protected reply after goal close. | [Native bundle verifier](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/tests/verify_native_bundle.py) |
-| Run an organizer with an independent reviewer and publication monitor. The brokered check defaults to local protocol fixtures and accepts live Ollama and MCP endpoints. The native TLS check calls MCP from the guest. | [Brokered organizer](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#verify-brokered-publication-from-a-release-bundle) · [Native organizer](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp) |
-| Recover reviewed changes and resume local or brokered checkpoints under the saved ELF identity. | [Evidence by roadmap phase](architecture/architecture-and-vision.md#rv64-verification-by-phase) |
+| RV64 on QEMU `virt` | Native guest suite, portable workloads, and bidirectional transfer of reviewed files and protected checkpoints. [RV64 acceptance and bundle](https://github.com/clavenar/core/actions/runs/46879057725) · [Paired bundle walkthrough](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/docs/qemu-walkthroughs.md#exchange-journals-between-native-releases) |
+| AMD64 on the QEMU PC | Native ABI and policy checks, OVMF boot from optical and USB media, and recovery of a reviewed file from a read-only VirtIO disk. Local KVM checks also exercised the packaged organizer. [AMD64 acceptance and bundle](https://github.com/clavenar/core/actions/runs/46879057738) · [UEFI walkthrough](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md#boot-the-amd64-uefi-image) |
+| AMD64 Linux Hosted | Installed user service, restart and verified backup and restore. The organizer exercises loopback Ollama and MCP, a claimed checkpoint, reviewed publication and offline audit. [Hosted acceptance and archive](https://github.com/clavenar/core/actions/runs/46879057718) · [Installation](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md#install-the-hosted-linux-bundle) · [Organizer](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md#verify-the-hosted-organizer) |
+
+The deployment verifier checks the source revision and classifier digest
+across the three bundles. The same Wasm module returns the same score
+in the Hosted worker and both native guests. The prototype also runs
+the classifier in an offline KVM Goal Machine. [Deployment check](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md#verify-one-deployment-revision) · [Hosted Goal Machine](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/README.md#verify-the-hosted-kvm-goal-machine)
 
 ## Earlier RV64 evidence
 

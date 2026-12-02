@@ -1,13 +1,13 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.165 — 2 December 2026**
+**Architecture and vision — draft 0.166 — 2 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
 **Native CPU targets.** RV64 on QEMU `virt` is the reference platform. AMD64 boots on the QEMU PC with TCG or KVM. A Linux host with KVM can run a disposable AMD64 Goal Machine and review its declared output.
 
-**Implementation status, 1 December 2026.** Kernel 0.4.199 and `clv-abi` 0.0.187 run on RV64 and AMD64 under QEMU. The reproducible releases contain a native worker, four Wasm/WASI examples, an integer classifier and empty RamFS and checkpoint journals. The launcher's `--standalone` mode omits the NIC and host service device and can run the classifier or resume a protected search. The native networking demonstration attaches a NIC and runs the organizer through local stdio and HTTPS/MCP, independent review and durable file publication. Both architectures enforce guest deadlines and support host lease cancellation. [Native bundle acceptance](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/tests/verify_native_bundle.py) · [Cross-architecture recovery](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/tests/verify_native_pair.py) · [Packaged native MCP](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp) · [MVP scenario status](#241-demonstration-scenario)
+**Verified baseline, 1 December 2026.** Kernel 0.4.199 and `clv-abi` 0.0.187 run on RV64 and AMD64 under QEMU. The reproducible releases contain a native worker, four Wasm/WASI examples, an integer classifier and empty RamFS and checkpoint journals. The launcher's `--standalone` mode omits the NIC and host service device and can run the classifier or resume a protected search. The native networking demonstration attaches a NIC and runs the organizer through local stdio and HTTPS/MCP, independent review and durable file publication. Both architectures enforce guest deadlines and support host lease cancellation. [Native bundle acceptance](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/tests/verify_native_bundle.py) · [Cross-architecture recovery](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/tests/verify_native_pair.py) · [Packaged native MCP](https://github.com/clavenar/core/blob/5dcc9a4deaa4ce4633e67acb15fe023e2efdb963/docs/qemu-walkthroughs.md#run-the-organizer-with-native-mcp) · [MVP scenario status](#241-demonstration-scenario)
 
 > Intelligence is untrusted. Authority is explicit. Autonomy is bounded. State is reversible where possible. Execution is accountable.
 
@@ -1504,11 +1504,11 @@ The 2026-07-28 revision provides per-request version and capability metadata, wi
 
 ### 31.1 Three deployment modes, one programming model
 
-Clavenar Hosted is the Rust agent runtime on an unmodified Linux kernel. The local prototype authenticates the socket peer by Linux UID and launches a measured static AMD64 worker with namespace isolation, syscall filtering and optional delegated cgroup limits. It records goal lifetimes and provider reservations in SQLite. In Clavenar Virtual, agents run inside the Clavenar guest and a Python broker on Linux handles selected external requests. Bare Metal would run the native kernel directly on supported hardware.
+The Clavenar Hosted daemon runs on Linux and authenticates each local socket peer by UID. It launches measured static AMD64 workers, including the bounded Wasm interpreter, with namespace isolation, syscall filtering and optional delegated cgroup limits. The daemon records goal lifetimes and provider reservations in SQLite. An optional offline execution profile starts the approved classifier inside a native AMD64 KVM Goal Machine. In a mediated Clavenar Virtual deployment, agents run inside the native guest and a Python broker on Linux handles selected external requests. Bare Metal would run the native kernel directly on supported hardware.
 
 | Mode | Kernel executing agents | Intended use |
 |---|---|---|
-| Hosted | Linux | Developer compatibility, existing applications and early enterprise adoption |
+| Hosted | Linux for static workers and Wasm; native AMD64 for the optional offline KVM profile | Developer compatibility and single-user Linux deployment |
 | Virtual | Clavenar guest OS, with a Linux/KVM or QEMU host initially | Isolated Goal Machines and dedicated autonomous workloads |
 | Bare Metal | Clavenar OS directly on supported hardware | Embedded devices, research, offline autonomy and hardware/software co-design |
 
@@ -1536,7 +1536,7 @@ flowchart TB
     Linux --> Hardware["Physical hardware"]
 ```
 
-**Figure 31.2.** In Hosted mode, `clavenard` manages goal policy and lifecycle. Linux enforces the restrictions on workloads and brokers.
+**Figure 31.2.** Target Hosted interfaces and services. The current CLI uses the same-user Unix socket. The daemon manages goal policy and supervises provider adapters as child processes. Remote interfaces and named services in the diagram describe the intended design.
 
 Begin with a modular control daemon (`clavenard`), not a fleet of microservices. Separate the privileged sandbox launcher, untrusted workloads, credentials and network-facing brokers into restricted processes when needed for security. The daemon authenticates users and service identities and manages goal state; the kernel enforces the actual process restrictions. A trusted broker, not an agent-supplied `goal_id`, identifies a caller using authenticated IPC and its assigned execution/session context.
 
@@ -1557,7 +1557,7 @@ A local Unix socket is sufficient for the initial SDK and CLI. Remote APIs requi
 
 ### 31.3 Mapping goal objects to Linux resources
 
-Each hosted goal owns a logical policy and lifecycle record, a sandbox/process group, a cgroup subtree, a workspace, delegated authority, inference and action accounts, event subscriptions and an audit journal. A child goal receives a subset of the parent's authority and an atomically reserved allocation of its available resources. The system must not trust agent cooperation to maintain these restrictions.
+The daemon owns the goal policy, lifecycle, provider budgets, event watches and audit records. A static Linux worker has a private workspace. A delegated profile gives each active goal its own cgroup. The planned child-goal interface would reserve resources atomically and grant children a subset of their parent's authority.
 
 | Abstraction | Hosted implementation | Native implementation |
 |---|---|---|

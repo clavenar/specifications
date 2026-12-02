@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Architecture draft 0.166 and layout 0.156 clarify the Hosted execution profiles and align the current implementation map and verification guide.
+- Architecture draft 0.165 and layout 0.155 record the verified Core 0.5.199 deployment, including the installed Hosted service and native rank experiment.
+- Architecture draft 0.164 and layout 0.154 record Hosted checkpoint claims, offline audits and portable execution at kernel 0.5.129.
 - Architecture draft 0.163 and layout 0.153 record direct Linux Hosted inference, tool authority, measured execution, durable review and recovery at kernel 0.5.89.
 - Architecture draft 0.162 and layout 0.152 record AMD64 firmware boot, the standalone reflex proof and the first Hosted Linux worker.
 - Architecture draft 0.161 distinguishes the current RV64 and AMD64 targets, standalone VM launches and the planned Linux Hosted runtime.

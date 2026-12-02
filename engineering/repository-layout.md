@@ -1,6 +1,6 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.155\
+**Document revision:** 0.156\
 **Date:** 2 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
@@ -49,7 +49,7 @@ The native bundles share the portable model in `userspace/portable/text_rank.rs`
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles and deployment checks at 0.5.199. [Core at `a5bfbd3`](https://github.com/clavenar/core/tree/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d)
+These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. Core 0.5.199 supplies the verified deployment baseline. [Core at `a5bfbd3`](https://github.com/clavenar/core/tree/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d)
 
 | Concern | Entry points |
 | --- | --- |
@@ -59,7 +59,7 @@ These entry points cover both native targets and the Linux, Wasm and KVM Hosted 
 | Portable workloads | `crates/clv-wasm/` validates and runs Wasm. `userspace/portable/text_rank.rs` builds the small classifier bundled for both native targets. |
 | Packaging and acceptance | `xtask/native_release.py` builds both bundles. `tests/verify_native_bundle.py` boots and verifies each, and `tests/verify_native_pair.py` exchanges state between them. |
 | AMD64 firmware boot | `xtask/amd64_media.py` builds the UEFI image, `native/kernel/portable/src/multiboot2.rs` validates the handoff, and `tests/verify_amd64_media.py` exercises the image and journal recovery. |
-| Hosted Linux | `hosted/clavenard/src/` owns the Unix protocol, goal lifecycle and Linux namespace launcher. |
+| Hosted control plane | `hosted/clavenard/src/local.rs` owns the Unix socket. `goals.rs` coordinates goal lifecycle, and `goals/` holds checkpoint, provider, publication and reflex handlers. `sandbox.rs` launches static Linux and Wasm workers. |
 | Hosted execution and recovery | `hosted/clavenard/src/bin/clavenar-wasm-worker.rs` embeds the shared interpreter. `cgroup.rs`, `checkpoint.rs` and `audit.rs` measure interrupted workers, track logical checkpoints and verify exported audits. `tests/verify_hosted_wasm.py` compares the portable result with both native targets. |
 | Hosted packaging and recovery | `xtask/hosted_release.py` builds and verifies the Linux release. `hosted/systemd/` holds the user service, `hosted/clavenard/src/machine.rs` validates KVM worker receipts, and `backup.rs` verifies offline SQLite backup and restore. |
 | Deployment acceptance and experiments | `tests/verify_deployment_release.py` checks the native and Hosted release identities and portable output. `xtask/rank_experiment.py` runs and merges bounded standalone rank trials. |
