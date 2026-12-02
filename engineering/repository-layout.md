@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.160\
+**Document revision:** 0.161\
 **Date:** 2 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the native and Hosted code at kernel 0.6.199 and `clv-abi` 0.0.194. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the native and Hosted code at kernel 0.7.199 and `clv-abi` 0.0.196. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,13 +45,13 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. Core 0.6.199 supplies the verified persistence baseline. [Exact Core source](https://github.com/clavenar/core/tree/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6)
+These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. Core 0.7.199 supplies the verified standalone baseline. [Exact Core source](https://github.com/clavenar/core/tree/8ad67e0db6f95b1fb739ff72ed099d603e3442bb)
 
 | Concern | Entry points |
 | --- | --- |
 | Native CPU support | `native/kernel/src/arch/riscv64/` and `native/kernel/src/arch/amd64/` own boot and traps. `native/kernel/src/scheduler/deadline.rs` selects deadlines for both. |
 | Devices and recovery | `native/kernel/src/drivers/virtio/` selects MMIO or PCI. `native/kernel/src/boot_storage.rs` restores journals and `native/kernel/src/network.rs` supervises `netd` recovery. |
-| QEMU and Goal Machines | `platforms/qemu-riscv64-virt/host_bridge.py` launches either target. Its siblings `machine_lease.py`, `machine_resources.py` and `machine_record.py` handle leases, Linux cgroup limits and owner-side recovery. |
+| QEMU and Goal Machines | `platforms/qemu-riscv64-virt/host_bridge.py` launches either target. Its siblings `machine_lease.py`, `machine_resources.py` and `machine_record.py` handle leases, Linux cgroup limits and owner-side recovery. `uefi_media.py` verifies the kernel, archive and loaders inside the AMD64 ISO. |
 | Native review and recovery | Under `platforms/qemu-riscv64-virt/`, `machine_goal.py` binds completion to the reviewed batch. `machine_artifact.py` handles file and tree approval, and `machine_checkpoint.py` handles claims. `machine_tree_backup.py` restores measured file trees for owner review. |
 | Native MCP over TAP | `native_tap.py` opens the owner-configured device. `machine_checkpoint_backup.py` archives and restores settled outcomes for offline inspection under the same peer policy. [Native TAP verifier](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/tests/verify_native_tap.py) |
 | Portable workloads | `crates/clv-wasm/` validates and runs Wasm. `userspace/portable/text_rank.rs` builds the small classifier bundled for both native targets. |

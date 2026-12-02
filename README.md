@@ -10,21 +10,19 @@ This repository publishes the Clavenar architecture and engineering layout.
 
 ## Verified prototype
 
-Core `20cbf3b` supplies the kernel **0.6.199** bundles and
-`clv-abi` **0.0.194**. Each native bundle includes checksum and boot
-instructions in `BOOT.txt`. The AMD64 Linux Hosted package is
-version **0.1.1** and uses control protocol 1. [Core build and run instructions](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/README.md)
+Core `8ad67e0` supplies the kernel **0.7.199** and shared
+`clv-abi` **0.0.196**. The Linux Hosted package is version
+**0.1.1** and uses control protocol 1. [Exact Core source](https://github.com/clavenar/core/tree/8ad67e0db6f95b1fb739ff72ed099d603e3442bb)
 
 | Deployment | Verified behavior |
 | --- | --- |
-| RV64 and AMD64 guests | Exchange reviewed file trees and protected checkpoints in both directions. Managed TAP runs retain successful native MCP results and typed failures for offline inspection. [Paired bundle walkthrough](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/docs/qemu-walkthroughs.md#exchange-journals-between-native-releases) · [TAP verifier](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/tests/verify_native_tap.py) |
-| AMD64 on the QEMU PC | The measured UEFI image boots under OVMF from optical or USB media and recovers a reviewed file from a read-only VirtIO disk. [AMD64 CI](https://github.com/clavenar/core/actions/runs/46908107271) · [UEFI walkthrough](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/README.md#boot-the-amd64-uefi-image) |
-| AMD64 Linux Hosted | Systemd upgrade and rollback preserve the ledger. A restored Wasm result can feed a new approved goal. The measured KVM Goal Machine archives the same portable result. [Hosted CI](https://github.com/clavenar/core/actions/runs/46908107350) · [Installation](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/README.md#install-the-hosted-linux-bundle) |
+| RV64 and AMD64 guests | Standalone organizer over Linux TAP, both checkpoint handoff directions, archive restore and guest-only reply protection. [Standalone qualification](https://github.com/clavenar/core/blob/8ad67e0db6f95b1fb739ff72ed099d603e3442bb/ROADMAP.md#core-07199-qualification) |
+| AMD64 on the QEMU PC | Leased optical and USB UEFI boots with measured firmware, read-only recovery of the approved journal, and file trials on RV64 TCG and AMD64 TCG and KVM. [Firmware and deployment verification](https://github.com/clavenar/core/blob/8ad67e0db6f95b1fb739ff72ed099d603e3442bb/README.md#verify-one-deployment-revision) |
+| AMD64 Linux Hosted | Measured Wasm and offline KVM execution, sealed input from an approved native archive, and a systemd ledger migration with pinned offline rollback. [Hosted installation](https://github.com/clavenar/core/blob/8ad67e0db6f95b1fb739ff72ed099d603e3442bb/README.md#install-the-hosted-linux-bundle) |
 
-The deployment verifier compares the exact source revision, shared ABI
-and classifier result across the three packages. The paired native
-release job passed. The published RV64 workflow also recorded a failed
-debug boot and two failed native MCP fixture jobs. [Deployment check](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/README.md#verify-one-deployment-revision) · [RV64 workflow](https://github.com/clavenar/core/actions/runs/46908107276)
+The paired verifier binds all three packages to one source revision and
+ABI. It compares the classifier and the byte and word counts from the
+approved native file. [Deployment check](https://github.com/clavenar/core/blob/8ad67e0db6f95b1fb739ff72ed099d603e3442bb/tests/verify_deployment_release.py)
 
 ## Earlier RV64 evidence
 
