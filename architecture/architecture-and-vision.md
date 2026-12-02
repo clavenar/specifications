@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.173 — 2 December 2026**
+**Architecture and vision — draft 0.174 — 2 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -741,7 +741,7 @@ These primary sources describe the mechanisms used for comparison.
 
 ## 21. RV64 prototype and verification baseline
 
-Section 21.1 preserves the file-search walkthrough at Core `13db707`, kernel 0.3.46 and `clv-abi` 0.0.115. For the verified 0.4.0 build at `d0c13ac`, use the RV64 boot bundle. Both boot with OpenSBI on a single QEMU `virt` hart. Section 23 tracks later evidence against the cumulative release gates. [Historical source](https://github.com/clavenar/core/tree/13db70786135d99bcbeb4fdf75f25555115189dd) · [0.4.0 boot bundle](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/README.md#build-a-distributable-rv64-elf) · [Evidence by phase](#rv64-verification-by-phase)
+Section 21.1 preserves the file-search walkthrough at Core `13db707`, kernel 0.3.46 and `clv-abi` 0.0.115. For the verified 0.4.0 build at `d0c13ac`, use the RV64 boot bundle. Both boot with OpenSBI on a single QEMU `virt` hart. Section 23 tracks later evidence against the cumulative release gates. [Historical source](https://github.com/clavenar/core/tree/13db70786135d99bcbeb4fdf75f25555115189dd) · [0.4.0 boot bundle](https://github.com/clavenar/core/blob/d0c13ac57d1f7898f6683ac5162f9eeadaa215bd/README.md#build-a-distributable-rv64-elf) · [Evidence by phase](#verification-by-phase)
 
 The ELF loader verifies that the complete RV64 entry instruction is present and reserves all segment frames together. Sv39 setup validates each user stack range and reserves its frames and private page tables together. [User stack guard](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#verify-a-user-stack-guard)
 
@@ -936,7 +936,7 @@ Each release requires all of its exit criteria and those of earlier releases.
 | 18 | Wasm/WASI, selected hardware and local inference | Portable tool and agent execution; measured device overhead |
 | 19 | Distributed agents and hardware acceleration experiments | Evaluated research prototypes |
 
-#### RV64 verification by phase
+#### Verification by phase
 
 Kernel 0.3.70 loads two boot-provided programs from one `newc` archive. The bundle verifier checks both ELF pins and runs the monitor in a third address space. The organizer uses the same pinned definition and resource checks as the embedded program. The reviewer can read original bytes at the captured base, approve the frozen batch digest or record a rejection. A stalled external reviewer is cancelled at two seconds or the earlier goal deadline. [Independent reviewer walkthrough](https://github.com/clavenar/core/blob/42b458ceb412e447a080a90ef1a10a5713a17a4e/docs/qemu-walkthroughs.md#require-an-independent-reviewer) · [RV64 bundle verifier](https://github.com/clavenar/core/blob/42b458ceb412e447a080a90ef1a10a5713a17a4e/tests/verify_rv64_bundle.py)
 
@@ -990,9 +990,9 @@ The QEMU regression suite exercises protected input, display and result collecti
 
 RamFS filters protected names before a lookup allocates a handle or a directory scan delivers an entry. The boot shell can opt in to a protected listing. A goal can grant a read-only directory under its read scope and revoke all derived handles. Entries copied to a goal member and file contents share the goal's read budget. QEMU checks protected name visibility, descendant revocation, and the first directory entry denied by the budget. [RAM filesystem ABI](https://github.com/clavenar/core/blob/e0ffd4788823dcfbf94a4375bdd4d554c333887a/docs/native-syscall-abi.md)
 
-The offline policy denies native HTTPS, broker calls and external checkpoints before dispatch. It preserves local checkpoint recovery and independently reviewed publication. Native machine receipts confirm the policy before launching a local goal and after protected recovery. Hosted retains its offline policy through schema 15 checkpoint and audit recovery. [Native offline goals](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/docs/qemu-walkthroughs.md#keep-a-reviewed-goal-offline) · [Hosted offline goals](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/README.md#keep-a-hosted-goal-offline)
+The offline policy denies native HTTPS, broker calls and external checkpoints before dispatch. It preserves local checkpoint recovery and independently reviewed publication. Managed local goals record the policy confirmed by the guest. Publication and classifier goals confirm `offline`. Protected search confirms `guest-only` at launch and again after resume. Hosted retains its offline policy through schema 15 checkpoint and audit recovery. [Native offline goals](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/docs/qemu-walkthroughs.md#keep-a-reviewed-goal-offline) · [Hosted offline goals](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/README.md#keep-a-hosted-goal-offline)
 
-Phase 17 exercises the same 152 native scenarios on RV64 TCG, AMD64 TCG and AMD64 KVM. The paired verifier checks the source, ABI source digest, exact case roster and base kernel identity. The two AMD64 accelerators use the same test image. [Native policy conformance](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/docs/native-syscall-abi.md#native-policy-conformance)
+Phase 17 exercises the same 152 native scenarios on RV64 TCG and AMD64 TCG in CI. The 0.8.199 local qualification also runs the roster on AMD64 KVM. The paired verifier checks the source revision, ABI source digest, case roster and base image. Both AMD64 runs use the same base image. [Native policy conformance](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/docs/native-syscall-abi.md#native-policy-conformance)
 
 Phase 18 has a shared user-space Wasm interpreter for a bounded integer profile on RV64, AMD64 and Hosted. It validates function bodies before execution, limits call depth and fuel, and gives each run fresh globals and linear memory. File-backed modules can occupy up to 512 bytes and be pinned to a SHA-256 digest. WASI Preview 1 commands accept up to four explicit arguments and an empty environment and preopen table. Bound stdin supports read and tell. Captured stdout supports write, sync and datasync. The captured bytes and native result share the reply budget and protected display policy. The paired release runs the same sealed stream in offline goals and checks that fuel exhaustion leaves the reply allowance unspent. The packaged classifier demonstrates local inference in QEMU and Linux. Physical device overhead remains unmeasured. [Native Wasm audit](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/docs/native-syscall-abi.md#webassembly-launch-audit) · [Hosted Wasm verification](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/README.md#verify-the-hosted-wasm-worker)
 
@@ -1067,9 +1067,7 @@ These are proposed software release gates. Each release carries forward earlier 
 
 Each release should include a tagged source revision, a documented build/run procedure, a bootable image or ELF for the supported QEMU target, automated acceptance-test results, an ABI compatibility statement, release notes and known limitations. A hosted runtime release is not a substitute for these native artifacts. Early versions are research prototypes, not production security products.
 
-The Phase 19 rank experiment runs a bounded plan across separate native machines. It records guest CPU time and Linux cgroup measurements for RV64 TCG, AMD64 TCG and AMD64 KVM. Independently run shards can be merged offline using their approved report digests and the same plan. The current evidence comes from one Linux host. Physical-board qualification, accelerator devices and production multi-node operation remain open. [Native rank experiment](https://github.com/clavenar/core/blob/a5bfbd3591b78fcc5734273a9faabd128bc7ee3d/docs/qemu-walkthroughs.md#compare-standalone-rank-trials-across-native-machines)
-
-The 0.8.199 measured file plan runs one archived input twice on RV64 TCG, AMD64 TCG and AMD64 KVM. It pins the source archive, portable module, release, kernel and initrd. Two independently executed shards produce six matching results. The verifier checks each original machine record and aggregates guest CPU, monotonic lease duration and Linux cgroup usage. A fresh approval of the same archive can resume confirmed trials while retaining their receipts. [Approved file experiment](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/docs/qemu-walkthroughs.md#measure-an-approved-file-across-native-machines)
+Phase 19 compares bounded trials across independent VMs on one Linux host. The 0.8.199 file plan pins the input archive, module, release, kernel and initrd. Two shards run the same input twice on RV64 TCG, AMD64 TCG and AMD64 KVM. The coordinator compares all six results in an offline merge and can verify the exact machine records afterwards. The merged report summarizes guest CPU, lease duration and cgroup usage. A fresh approval of the same archive can resume confirmed trials with their original receipts. Physical boards, accelerator devices and multi-host operation remain open. [Native rank experiment](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/docs/qemu-walkthroughs.md#compare-standalone-rank-trials-across-native-machines) · [Approved file experiment](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/docs/qemu-walkthroughs.md#measure-an-approved-file-across-native-machines)
 
 ### 23.3 Parallel development tracks and convergence
 
@@ -1652,7 +1650,7 @@ Hosted technology candidates: Rust, Tokio, Axum, Reqwest, rustls, Serde, SQLx/SQ
 | H0.6 | Deterministic hosted reflexes, events and policy conformance |
 | H0.7 | Durable logical checkpoints, accounting, audit and tested recovery |
 | H0.8 | Optional Wasm and hardware-isolated execution backends, tested separately |
-| H0.9 | Fleet/deployment management and enterprise features if demand is established |
+| H0.9 | Linux packaging and service lifecycle, with fleet management and enterprise features subject to demand |
 | H1.0 | Supported production profiles, hardening, isolation review, recovery, compatibility and operational documentation |
 
 Native v0.4 needs a working approval path for its reviewed guest changes and a durable host journal before its first real external request. It can use a small trusted reviewer and broker while Hosted develops its own workspace publication at H0.5. Hosted H0.7 adds full agent checkpoints and recovery. These tracks share contracts and can release independently.
@@ -1802,7 +1800,7 @@ Commands are proposed CLI contracts. Distinguish logical agent checkpoints, file
 | V0.5 | AMD64/QEMU/KVM Goal Machine MVP; launch, cancel, artifact review and no-bypass tests |
 | V0.6 | Persistent/scratch block storage, durable artifact publication and recovery |
 | V0.7 | Wider VM integration and optional native networking; no-NIC profile remains available (not a dependency of Goal Machines) |
-| V0.8+ | VM checkpoint experiments, pools, Firecracker on AMD64 or direct KVM research, as justified |
+| V0.8+ | Policy conformance and pinned cross-platform release evidence. VM checkpoint experiments, pools and alternate VMMs as justified |
 | V1.0 | Supported hardened production deployment with independent review, tested isolation, resource control, recovery, documented platform matrix and operational procedures |
 
 These revised virtual milestones supersede earlier suggestions to postpone AMD64 until late expansion. Native release v0.5 and Virtual V0.5 are intended convergence targets, not a requirement to delay RV64 releases if AMD64 slips.

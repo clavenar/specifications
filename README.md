@@ -16,8 +16,8 @@ The Linux Hosted package is version **0.1.1** and uses control protocol 1.
 
 | Deployment | Verified behavior |
 | --- | --- |
-| RV64 and AMD64 guests | 152 shared policy cases under RV64 TCG, AMD64 TCG and AMD64 KVM. The Linux TAP organizer verifies reviewed publication, scoped refusals, and archive and checkpoint recovery. [Standalone qualification](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/ROADMAP.md#core-08199-qualification) |
-| AMD64 on the QEMU PC | Leased optical and USB UEFI boots with measured firmware. Two independent shards run six approved-file trials and verify their machine receipts. [Firmware and deployment verification](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/README.md#verify-one-deployment-revision) |
+| RV64 and AMD64 guests | CI runs 152 shared policy cases on both TCG targets. Local qualification also covers AMD64 KVM. The Linux TAP organizer verifies reviewed publication, scoped refusals, and archive and checkpoint recovery. [Standalone qualification](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/ROADMAP.md#core-08199-qualification) |
+| AMD64 on the QEMU PC | Leased optical and USB UEFI boots with measured firmware. The resulting archive supplies six measured file trials across RV64 TCG, AMD64 TCG and AMD64 KVM. [Firmware and deployment verification](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/README.md#verify-one-deployment-revision) |
 | AMD64 Linux Hosted | Measured offline Wasm and KVM execution, sealed input from an approved native archive, and a systemd schema 14 to 15 migration with pinned rollback. [Hosted installation](https://github.com/clavenar/core/blob/2466ebe99b7a77fa813123e626dcd332cd8c6808/README.md#install-the-hosted-linux-bundle) |
 
 The paired verifier binds all three packages to one source revision and
