@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.179\
+**Document revision:** 0.180\
 **Date:** 3 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the native and Hosted code at kernel 0.10.139 and `clv-abi` 0.0.217. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the native and Hosted code at kernel 0.10.149 and `clv-abi` 0.0.218. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. The signed QEMU and Linux qualification covers Core 0.10.128. [Core 0.10.139 source](https://github.com/clavenar/core/tree/f4e1226c46b4f01723583e5fbf6f759969125070) · [Deployment qualification](https://github.com/clavenar/core/blob/f4e1226c46b4f01723583e5fbf6f759969125070/ROADMAP.md#core-010128-paired-qualification)
+These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. The signed QEMU and Linux qualification covers Core 0.10.142. [Core 0.10.149 source](https://github.com/clavenar/core/tree/01632000fc5b2818281956956a7e19d59ace9212) · [Deployment qualification](https://github.com/clavenar/core/blob/01632000fc5b2818281956956a7e19d59ace9212/ROADMAP.md#core-010142-paired-qualification)
 
 | Concern | Entry points |
 | --- | --- |
@@ -56,7 +56,7 @@ These entry points cover both native targets and the Linux, Wasm and KVM Hosted 
 | Offline VM snapshots | `tests/verify_native_snapshot.py` uses QMP file migration to retain and restore a suspended offline goal and RamFS marker. The verifier measures the kernel, state and QEMU runtime. |
 | Native review and recovery | Under `platforms/qemu-riscv64-virt/`, `machine_goal.py` binds completion to the reviewed batch. `machine_artifact.py` handles file and tree approval, and `machine_checkpoint.py` handles claims. `machine_tree_backup.py` restores measured file trees for owner review. |
 | Native ABI | `crates/clv-abi/src/goal.rs` defines the goal wire layouts. `crates/clv-abi/src/lib.rs` defines the ABI compatibility and CPU feature queries, and `crates/clv-abi/src/wasm.rs` defines the Wasm limits query. `crates/clv-abi/compatible-versions.txt` supplies the earlier ABI versions to the kernel and release packagers. `native/kernel/portable/tests/abi_contract.rs` checks released call numbers and wire fields. `tests/fixtures/abi_probe.rs` builds the probe shipped with the native release. |
-| Native SDK | `xtask/native_sdk.py` packages `userspace/libclv`, the shared crates, examples and linker scripts. Both native bundles carry the same source archive. The native upgrade check runs the exact earlier SDK probe when the ABI is unchanged. |
+| Native SDK | `xtask/native_sdk.py` packages `userspace/libclv`, the shared crates, examples and linker scripts. Both native bundles carry the same source archive. The native upgrade check runs the exact earlier SDK probe when the ABI is unchanged and exercises the earlier reader, stager and reviewer on compatible releases. |
 | Native syscall boundary | `native/kernel/src/syscall/mod.rs` dispatches syscalls for both architectures. Under `syscall/`, `goal_query.rs` translates status, budget and audit views to result registers or user buffers. `network.rs` handles network syscalls. |
 | Goal egress | `native/kernel/src/scheduler/goal.rs` holds the native policy and handles broker requests. Its `goal/` modules check HTTPS and checkpoint admission. `platforms/qemu-riscv64-virt/machine_goal.py` records the policy confirmed by the guest. `hosted/clavenard/src/goals/effects.rs` checks Hosted provider admission. |
 | Native MCP over TAP | `native_tap.py` opens the owner-configured device. `machine_checkpoint_backup.py` archives and restores settled outcomes for offline inspection under the same peer policy. [Native TAP verifier](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/tests/verify_native_tap.py) |
