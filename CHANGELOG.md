@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Architecture draft 0.184 and layout 0.175 record quantized local inference, signed RV64 and AMD64 firmware trials, and packaged ABI acceptance. [Core 0.10.103](https://github.com/clavenar/core/tree/b0e27ad61a46a0fb6f063d4fa2216e7ce6e136cb)
 - Architecture draft 0.179 and layout 0.170 record retained offline snapshots, signed deployment qualification and comparative RV64 board trials. [Core 0.10.34](https://github.com/clavenar/core/tree/8071a09bb18156ef0dd4fa2ed004428ab4d45202)
 - Architecture draft 0.178 and layout 0.169 record RV64 firmware discovery, 64-bit WASI file operations and the offline QEMU snapshot experiment. [Core 0.10.23](https://github.com/clavenar/core/tree/a70d86fcdbf21c790e1a678110980489051b43f5)
 - Architecture draft 0.177 and layout 0.168 record the signed native experiment handoff and offline review of retained evidence. [Core 0.10.7](https://github.com/clavenar/core/tree/2890fb1ac896609155a282bbf9261fdab72bfc4a)
