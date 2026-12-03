@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.173\
+**Document revision:** 0.174\
 **Date:** 3 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the native and Hosted code at kernel 0.10.81 and `clv-abi` 0.0.208. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the native and Hosted code at kernel 0.10.92 and `clv-abi` 0.0.209. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. The complete deployment qualification covers Core 0.9.399. [Core 0.10.81 source](https://github.com/clavenar/core/tree/f5b9c60dc1d5ef6c971bfce2d4f330f278f4e6ca) · [Deployment qualification](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/ROADMAP.md#core-09399-qualification)
+These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. The complete deployment qualification covers Core 0.9.399. [Core 0.10.92 source](https://github.com/clavenar/core/tree/3ef9af5333ed98cb53b64e6369a25946c360067d) · [Deployment qualification](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/ROADMAP.md#core-09399-qualification)
 
 | Concern | Entry points |
 | --- | --- |
