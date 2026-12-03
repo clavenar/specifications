@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.183\
+**Document revision:** 0.184\
 **Date:** 3 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the native and Hosted code at kernel 0.10.175 and `clv-abi` 0.0.219. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the native and Hosted code at kernel 0.10.181 and `clv-abi` 0.0.219. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. The signed QEMU and Linux qualification covers Core 0.10.161 and includes the retained SDK checks added in 0.10.175. [Core 0.10.175 source](https://github.com/clavenar/core/tree/01513e5fb1ae00c43557a36e0fff7cf327d663c5) · [Deployment qualification](https://github.com/clavenar/core/blob/01513e5fb1ae00c43557a36e0fff7cf327d663c5/ROADMAP.md#core-010161-paired-qualification)
+These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. The signed QEMU and Linux qualification covers Core 0.10.177 and includes the retained native SDK checks for every advertised ABI. [Core 0.10.181 source](https://github.com/clavenar/core/tree/8d26b460a8288bc2eda5241fb38779226261b566) · [Deployment qualification](https://github.com/clavenar/core/blob/8d26b460a8288bc2eda5241fb38779226261b566/ROADMAP.md#core-010177-paired-qualification)
 
 | Concern | Entry points |
 | --- | --- |
@@ -53,8 +53,8 @@ These entry points cover both native targets and the Linux, Wasm and KVM Hosted 
 | RV64 firmware description | `native/kernel/portable/src/fdt.rs` validates RAM and device properties. `native/kernel/src/arch/riscv64/devicetree.rs` binds the boot hart’s console, PLIC, RTC and VirtIO transports to their firmware mappings. |
 | Devices and recovery | `native/kernel/src/drivers/virtio/` selects MMIO or PCI. `native/kernel/src/boot_storage.rs` restores journals and `native/kernel/src/network.rs` supervises `netd` recovery. |
 | QEMU and Goal Machines | `platforms/qemu-riscv64-virt/host_bridge.py` launches either target. `boot_bundle.py` resolves boot inputs and verifies release metadata against the checksum manifest. `machine_lease.py`, `machine_resources.py` and `machine_record.py` handle leases, Linux cgroup limits and owner-side recovery. `uefi_media.py` verifies the kernel, archive and loaders inside the AMD64 ISO. |
-| Release archives and approvals | `xtask/release_archive.py` packs and stages releases. `platforms/qemu-riscv64-virt/bundle_archive.py` handles bounded extraction for the Native launcher and both packagers. `release_qualification.py` authenticates paired reports and matches the approved native release. |
-| Offline VM snapshots | `tests/verify_native_snapshot.py` uses QMP file migration to retain and restore a suspended offline goal with measured boot inputs and QEMU. An RV64 snapshot can retain pinned OpenSBI firmware. `tests/verify_deployment_release.py` can include the save and restore results in the paired report. |
+| Release archives and approvals | `xtask/release_archive.py` packs and stages releases. `platforms/qemu-riscv64-virt/bundle_archive.py` handles bounded extraction for the Native launcher and both packagers. `release_qualification.py` authenticates paired reports. `release_withdrawals.py` verifies signed exclusions by release manifest digest. |
+| Offline VM snapshots | `tests/verify_native_snapshot.py` uses QMP file migration to retain and restore a suspended offline goal. Its private archive can retain the measured QEMU executable, boot inputs and approved RV64 OpenSBI firmware. `tests/verify_deployment_release.py` can include the archive save and restore results in the paired report. |
 | Native review and recovery | Under `platforms/qemu-riscv64-virt/`, `machine_goal.py` binds completion to the reviewed batch. `machine_artifact.py` handles file and tree approval, and `machine_checkpoint.py` handles claims. `machine_tree_backup.py` restores measured file trees for owner review. |
 | Native ABI | `crates/clv-abi/src/goal.rs` defines the goal wire layouts. `crates/clv-abi/src/lib.rs` defines the ABI compatibility and CPU feature queries. `crates/clv-abi/src/wasm.rs` defines the limits queries for modules, streams, fuel, decoded instructions and memory. `crates/clv-abi/compatible-versions.txt` supplies the earlier ABI versions to the kernel and release packagers. `native/kernel/portable/tests/abi_contract.rs` checks released call numbers and wire fields. `tests/fixtures/abi_probe.rs` builds the probe shipped with the native release. |
 | Native SDK | `xtask/native_sdk.py` packages `userspace/libclv`, the shared crates, examples and linker scripts. Both native bundles carry the same source archive. The native upgrade check runs the exact earlier SDK probe when the ABI is unchanged and exercises the earlier reader, stager and reviewer on compatible releases. |
