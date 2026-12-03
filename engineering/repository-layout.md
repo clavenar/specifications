@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.176\
+**Document revision:** 0.177\
 **Date:** 3 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the native and Hosted code at kernel 0.10.108 and `clv-abi` 0.0.210. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the native and Hosted code at kernel 0.10.116 and `clv-abi` 0.0.214. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. The complete deployment qualification covers Core 0.9.399. [Core 0.10.108 source](https://github.com/clavenar/core/tree/510072447cf30c4fcfdcc367f672fed8d2fd3fa1) · [Deployment qualification](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/ROADMAP.md#core-09399-qualification)
+These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. The complete deployment qualification covers Core 0.9.399. [Core 0.10.116 source](https://github.com/clavenar/core/tree/38c7e9d228b1507037d2722b1f871fdb261bf690) · [Deployment qualification](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/ROADMAP.md#core-09399-qualification)
 
 | Concern | Entry points |
 | --- | --- |
@@ -60,8 +60,8 @@ These entry points cover both native targets and the Linux, Wasm and KVM Hosted 
 | Native syscall boundary | `native/kernel/src/syscall/mod.rs` dispatches syscalls for both architectures. Under `syscall/`, `goal_query.rs` translates status, budget and audit views to result registers or user buffers. `network.rs` handles network syscalls. |
 | Goal egress | `native/kernel/src/scheduler/goal.rs` holds the native policy and handles broker requests. Its `goal/` modules check HTTPS and checkpoint admission. `platforms/qemu-riscv64-virt/machine_goal.py` records the policy confirmed by the guest. `hosted/clavenard/src/goals/effects.rs` checks Hosted provider admission. |
 | Native MCP over TAP | `native_tap.py` opens the owner-configured device. `machine_checkpoint_backup.py` archives and restores settled outcomes for offline inspection under the same peer policy. [Native TAP verifier](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/tests/verify_native_tap.py) |
-| Portable workloads | `crates/clv-wasm/` validates and runs Wasm. `crates/clv-wasm/src/wasi.rs` implements sealed streams and command imports. Its `wasi/preopen.rs` exposes the sealed input file, and `math.rs` implements the bounded dot product. `userspace/portable/linear_score.rs` evaluates an approved quantized model from sealed stdin. |
-| Offline WASI commands | `boot_bundle.py` verifies the native worker and assembles a per-lease initramfs for externally approved modules. `machine_goal.py` verifies the native command reply against the guest audit. `hosted/clavenard/src/machine.rs` admits packaged WASI commands on KVM and checks the output before retaining the Hosted receipt. |
+| Portable workloads | `crates/clv-wasm/` validates and runs Wasm. `wasi.rs` implements sealed streams and command imports. Its `wasi/preopen.rs` exposes the sealed input file. `float.rs` implements single-precision operations, and `math.rs` implements the bounded integer dot product. `userspace/portable/linear_score.rs` evaluates quantized and floating-point models from sealed stdin. |
+| Offline WASI commands | `boot_bundle.py` verifies the native worker and release limits and assembles a per-lease initramfs for externally approved modules. `machine_goal.py` checks the requested fuel against the release limit and verifies the native command reply against the guest audit. `hosted/clavenard/src/machine.rs` admits WASI commands on KVM and checks the output before retaining the Hosted receipt. |
 | Packaging and acceptance | `xtask/native_release.py` builds both bundles. `tests/verify_native_bundle.py` boots and verifies each, and `tests/verify_native_pair.py` exchanges state between them. The packagers and `boot_bundle.py` use `ssh_signatures.py` to authenticate the native and Hosted checksum manifests. |
 | RV64 firmware boot | `xtask/rv64_image.py` builds the flat boot image and FAT volume. `platforms/qemu-riscv64-virt/uboot_media.py` checks the Extlinux entry and the embedded kernel and archive. The Goal Machine records their digests after checking the firmware pin. |
 | Distributed trials | `xtask/rank_experiment.py` checks coordinator approval, assigns workers and merges signed shard packages. Plans can bind QEMU, OpenSBI and U-Boot, or an AMD64 UEFI image and its OVMF code and variable store. |

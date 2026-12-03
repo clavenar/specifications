@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Architecture draft 0.186 and layout 0.177 document bounded floating-point execution, 512-byte sealed input and the explicit fuel allowance for 64-term WASI models. [Core 0.10.116](https://github.com/clavenar/core/tree/38c7e9d228b1507037d2722b1f871fdb261bf690)
 - Architecture draft 0.185 and layout 0.176 record RV64 floating-point support, the native CPU feature query, compatibility across native upgrades and the standalone source SDK. [Core 0.10.108](https://github.com/clavenar/core/tree/510072447cf30c4fcfdcc367f672fed8d2fd3fa1)
 - Architecture draft 0.184 and layout 0.175 record quantized local inference, signed RV64 and AMD64 firmware trials, and packaged ABI acceptance. [Core 0.10.103](https://github.com/clavenar/core/tree/b0e27ad61a46a0fb6f063d4fa2216e7ce6e136cb)
 - Architecture draft 0.179 and layout 0.170 record retained offline snapshots, signed deployment qualification and comparative RV64 board trials. [Core 0.10.34](https://github.com/clavenar/core/tree/8071a09bb18156ef0dd4fa2ed004428ab4d45202)
