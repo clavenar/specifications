@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.191 — 3 December 2026**
+**Architecture and vision — draft 0.192 — 3 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1113,6 +1113,8 @@ Core 0.10.144 runs 4 KiB portable modules and publishes ABI 0.0.218 with support
 
 Core 0.10.154 exposes the Wasm instruction and memory limits through the existing native probe syscall. The upgrade retains the 0.0.218 SDK reader and publication programs with ABI 0.0.219. Core 0.10.155 records the limits reported by the running kernel on RV64 TCG, AMD64 TCG and AMD64 KVM. [Native Wasm limits query](https://github.com/clavenar/core/blob/cf041ac9e3875579cbc5204405b6cf8d589a0f39/docs/native-syscall-abi.md#console-and-timer-calls)
 
+The 0.10.175 verifier ran four earlier SDKs on the 0.10.161 release. The original 0.0.215 reader requires an exact ABI version and exits before reading. The 0.0.216–0.0.218 readers each use 18 read bytes and 18 reply bytes on all three QEMU profiles. The 0.0.217 and 0.0.218 publication programs pass on those profiles. Offline review independently checks the signed results and downloaded release and SDK archives. [Retained native SDK qualification](https://github.com/clavenar/core/blob/01513e5fb1ae00c43557a36e0fff7cf327d663c5/ROADMAP.md#core-010161-paired-qualification)
+
 Core 0.10.56 can pin the QEMU executable in each distributed trial. A coordinator signs the exact plan before worker admission. Each worker verifies and copies its approved emulator. The signed shard packages retain the confirmed digest. The local exercise covered six trials across RV64 TCG, AMD64 TCG and AMD64 KVM. [Signed deployment trials](https://github.com/clavenar/core/blob/a7a7e145816c6800e978c84df40325eaf72b47ed/tests/verify_amd64_media.py)
 
 Core 0.10.77 allows the signed plan to specify a WASI command and approve its exact result. Core 0.10.78 also supports separately supplied pinned modules and stdin. The worker checks the derived boot archive before launch and signs the result and resource measurements. Six trials across two executor identities on one Linux host exercise RV64 TCG, AMD64 TCG and AMD64 KVM. The coordinator reconstructs the approved report offline. [Signed WASI trial plans](https://github.com/clavenar/core/blob/2717395485654e637cb27fe5329ea859dc5f4641/docs/qemu-walkthroughs.md#compare-a-packaged-wasi-command-in-signed-shards)
@@ -1173,7 +1175,9 @@ H and V release numbers are independently versioned and do not imply the same ma
 
 Core 0.10.161 qualifies the shipped models with approved QEMU executable digests on direct native boot, U-Boot, optical and USB UEFI, and Hosted KVM. The Hosted Wasm worker reproduces both scores. Core 0.10.151 adds quantized batches of up to three feature vectors. Core 0.10.153 adds floating-point batches of two 32-value vectors. Signed deployment checks compare the complete output from each batch across the native and Hosted runtimes. [Deployment qualification](https://github.com/clavenar/core/blob/92635a278f610f711a53bf231fe8406ad42044d5/ROADMAP.md#core-010161-paired-qualification) · [Model inputs and outputs](https://github.com/clavenar/core/blob/92635a278f610f711a53bf231fe8406ad42044d5/docs/qemu-walkthroughs.md#run-a-quantized-linear-model)
 
-Hosted verification, installation and release selection can require a signed paired qualification. A native launch can apply the same check. A Hosted Goal Machine can use a pinned private copy of the qualification for its guest release. The paired verifier can also save and separately restore a Virtual snapshot from each approved native archive. The snapshot retains the measured kernel, boot archive and QEMU runtime. [Hosted installation](https://github.com/clavenar/core/blob/92635a278f610f711a53bf231fe8406ad42044d5/README.md#install-the-hosted-linux-bundle) · [Virtual snapshot](https://github.com/clavenar/core/blob/92635a278f610f711a53bf231fe8406ad42044d5/docs/qemu-walkthroughs.md#verify-an-offline-vm-snapshot)
+Hosted verification, installation and release selection can require a signed paired qualification. The native launcher can apply that check directly to a release archive. A Hosted Goal Machine can use a pinned private copy of the qualification for its guest release. The paired verifier can save and separately restore a Virtual snapshot from each approved native archive. The snapshot retains the measured kernel, boot archive and QEMU runtime. On RV64 it can also retain an approved OpenSBI binary for restore. [Hosted installation](https://github.com/clavenar/core/blob/01513e5fb1ae00c43557a36e0fff7cf327d663c5/README.md#install-the-hosted-linux-bundle) · [Virtual snapshot](https://github.com/clavenar/core/blob/01513e5fb1ae00c43557a36e0fff7cf327d663c5/docs/qemu-walkthroughs.md#verify-an-offline-vm-snapshot)
+
+Core 0.10.174 records the verification host and exact compressed download digests in the paired report. Offline review can require those digests for every supplied archive. The reference deployment profiles describe the Native, Virtual and Hosted paths exercised on the AMD64 Debian 13 host. [Reference deployment profiles](https://github.com/clavenar/core/blob/01513e5fb1ae00c43557a36e0fff7cf327d663c5/ROADMAP.md#reference-deployment-profiles)
 
 **Priority order:** RV64 kernel foundation; secure agent primitives; early AMD64 bring-up; native agent MVP with host services; AMD64 Goal Machine MVP; then persistence, standalone networking and hardening. No custom VMM is required for these first commercial milestones. Section 30.4 is a subsystem roadmap aligned to these release gates, not a replacement for the master roadmap.
 
