@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Architecture draft 0.178 and layout 0.169 record RV64 firmware discovery, 64-bit WASI file operations and the offline QEMU snapshot experiment. [Core 0.10.23](https://github.com/clavenar/core/tree/a70d86fcdbf21c790e1a678110980489051b43f5)
 - Architecture draft 0.177 and layout 0.168 record the signed native experiment handoff and offline review of retained evidence. [Core 0.10.7](https://github.com/clavenar/core/tree/2890fb1ac896609155a282bbf9261fdab72bfc4a)
 - Layout 0.167 maps the Core 0.10.3 syscall queries, Hosted worker supervision and provider receipt handling. [Core source](https://github.com/clavenar/core/tree/6993cbbec07e3cb97dc7d5e80cd2ce44f24dc749)
 - Architecture draft 0.176 and layout 0.166 clarify native ABI discovery and distinguish the policy receipts from the network and device evidence. The overview now uses the qualified 0.9.399 baseline.
