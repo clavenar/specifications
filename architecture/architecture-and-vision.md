@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.208 — 4 December 2026**
+**Architecture and vision — draft 0.209 — 4 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1018,6 +1018,10 @@ From Core 0.10.384, the Native Goal Machine can use a separate offline goal to i
 
 The Core 0.10.394 Ubuntu qualification required separate import inspections for both scoring commands and confirmed the inspection audits on all eight Virtual restores. Offline review checked the exact 0.10.394 and 0.10.371 archives, nineteen requested ABI versions through 0.0.234, and both journal timeout recovery paths on ext4. [Ubuntu CI run](https://github.com/clavenar/core/actions/runs/47264366417)
 
+The Core 0.11.12 Ubuntu qualification ran the quantized SIMD classifier with 256-bit RVV on the direct and U-Boot RV64 profiles. Offline review verified the exact signed releases, eight Virtual restores and matching CPU measurements before and after each RV64 restore. A fresh launch can inherit the approved vector width from the signed report. [RVV qualification](https://github.com/clavenar/core/actions/runs/47307087229)
+
+Core 0.11.19 supports the 236 fixed-width WebAssembly SIMD instructions within the interpreter's existing memory and fuel limits. The quantized dot-product path uses SSE2 on AMD64 and can use RVV on supported RV64 harts. Core 0.11.20 boots the signed release through U-Boot and SD on the emulated HiFive Unleashed. Its managed receipt records the board, firmware and boot image. Physical board validation remains open. [Portable SIMD worker](https://github.com/clavenar/core/blob/6fc70996/README.md#build-a-distributable-rv64-elf) · [HiFive Unleashed SD launch](https://github.com/clavenar/core/blob/10d0fbbe/README.md#boot-the-emulated-sifive-hifive-unleashed)
+
 The packaged classifier demonstrates local inference in QEMU and Linux. QEMU block statistics capture device work for reviewed publications and protected checkpoints. The sample compact commit writes 2 KiB and the extended commit writes 4 KiB. Read-only replay preserves the journal bytes. The paired verifier can also hold a checkpoint flush past the guest deadline, check the last confirmed state while the guest remains live, then release the flush and match the attempted receipt on a read-only reboot. Physical device overhead remains unmeasured. [Virtual device measurements](https://github.com/clavenar/core/blob/2bac515f/README.md#verify-one-deployment-revision) · [Hosted Wasm verification](https://github.com/clavenar/core/blob/64a288d3/README.md#verify-the-hosted-wasm-worker)
 
 Core 0.10.22 adds Wasm 64-bit integer intermediates and sealed stdin seeking, positioned reads and file status. The same fixtures pass on RV64, AMD64 and Hosted. File status reports the sealed type and byte count, with zero timestamps and filesystem identifiers. [WASI descriptor contract](https://github.com/clavenar/core/blob/bd0a8021f68c152111af961e445dffbc3adee140/docs/qemu-walkthroughs.md#evaluate-a-webassembly-function-in-an-external-elf)
@@ -1116,6 +1120,8 @@ These are proposed software release gates. Each release carries forward earlier 
 Each release should include a tagged source revision, a documented build/run procedure, a bootable image or ELF for the supported QEMU target, automated acceptance-test results, an ABI compatibility statement, release notes and known limitations. A hosted runtime release is not a substitute for these native artifacts. Early versions are research prototypes, not production security products.
 
 Phase 19 compares bounded trials across independent VMs. The 0.9.399 file plan pins the input archive, module, release, kernel and initrd. Two shards run the same input twice on RV64 TCG, AMD64 TCG and AMD64 KVM. The coordinator compares all six results in an offline merge. The merged report summarizes guest CPU, lease duration and cgroup usage. A fresh approval of the same archive can resume confirmed trials with their original receipts. [Approved file experiment](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/docs/qemu-walkthroughs.md#measure-an-approved-file-across-native-machines)
+
+Core 0.11.21 lets signed experiments use the HiFive Unleashed SD profile. Two executors ran the same packaged classifier twice through SD or VirtIO firmware boot. The signed packages verified the same score, and the timing report identifies the boot medium for each group. [Signed WASI experiments](https://github.com/clavenar/core/blob/e025e439/docs/qemu-walkthroughs.md#compare-a-packaged-wasi-command-in-signed-shards)
 
 Core 0.10.7 supports version 5 plans that assign trials to named executors and require signed packages containing each report and its exact machine records. The coordinator verifies the plan's Ed25519 pins and reconstructs the results against its own approval of the input archive. Core 0.10.299 allows each executor to pin its QEMU executable. Core 0.10.300 also allows executor-specific firmware pins. Debian and an Ubuntu VM ran the same packaged WASI command using the same optical and USB release image under AMD64 KVM. Offline review reconstructed the eight trials from signed shards and matched the reply while retaining timing ranges by emulator and firmware. [Transfer and verify measured shards](https://github.com/clavenar/core/blob/a1a0a08e/docs/qemu-walkthroughs.md#transfer-measured-shard-results)
 
