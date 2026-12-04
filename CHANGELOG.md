@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Architecture draft 0.216 and layout 0.192 record eleven Virtual restores, separate signed CI executors and compact inference over sealed WASI files through Core 0.11.122. [Core source](https://github.com/clavenar/core/tree/c2874936)
 - Architecture draft 0.211 and layout 0.187 record the qualified SD boot, writable journals and managed publication handoffs through Core 0.11.58. [Core source](https://github.com/clavenar/core/tree/5a5151bf)
 - Architecture draft 0.210 and layout 0.186 record standard SIMD scoring, the measured Unleashed SD and Ethernet paths, and recovery of a signed read-only journal through Core 0.11.46. [Core source](https://github.com/clavenar/core/tree/f161dcd7)
 - Architecture draft 0.208 and layout 0.185 align the verified deployment overview with Core 0.10.394 and update the code map for WASI inspection and Virtual recovery. [Ubuntu CI evidence](https://github.com/clavenar/core/actions/runs/47264366417)
