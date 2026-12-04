@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.214 — 4 December 2026**
+**Architecture and vision — draft 0.215 — 4 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1135,6 +1135,8 @@ Core 0.11.42 ran the same packaged classifier through the full HiFive Unleashed 
 
 Core 0.11.73 binds the format of a preopened WASI archive to the signed experiment plan. Local runs across two executor identities covered prepackaged commands, independently supplied archives and result agreement. Merge and offline review checked the exact archive measurement and input format in each retained execution receipt. [Signed WASI archive experiments](https://github.com/clavenar/core/blob/94e3456c/docs/qemu-walkthroughs.md#compare-a-packaged-wasi-command-in-signed-shards)
 
+Core 0.11.113 lets a signed plan pin the compressed native release and publisher from a paired deployment report. Core 0.11.114 also lets it pin a distinct Linux boot for each executor. The Debian development host and its Ubuntu test VM ran the same signed Core 0.11.66 AMD64 archive under KVM. Offline review matched both sealed WASI replies, the common archive digest and the distinct boot and QEMU measurements. [Transfer and verify measured shards](https://github.com/clavenar/core/blob/9c425e96/docs/qemu-walkthroughs.md#transfer-measured-shard-results)
+
 Core 0.10.7 supports version 5 plans that assign trials to named executors and require signed packages containing each report and its exact machine records. The coordinator verifies the plan's Ed25519 pins and reconstructs the results against its own approval of the input archive. Core 0.10.299 allows each executor to pin its QEMU executable. Core 0.10.300 also allows executor-specific firmware pins. Debian and an Ubuntu VM ran the same packaged WASI command using the same optical and USB release image under AMD64 KVM. Offline review reconstructed the eight trials from signed shards and matched the reply while retaining timing ranges by emulator and firmware. [Transfer and verify measured shards](https://github.com/clavenar/core/blob/a1a0a08e/docs/qemu-walkthroughs.md#transfer-measured-shard-results)
 
 Core 0.10.31 verifies independently rebuilt native and Hosted packages against approved Ed25519 publisher keys and records them with the common revision and ABI. The signed deployment exercises the portable workload, Hosted installation and KVM execution, and cross-architecture journal recovery. A version 3 Hosted KVM profile binds the native publisher to the execution policy and checks the publisher in the machine record before accepting its output. [Paired signed deployment](https://github.com/clavenar/core/blob/9d4f0fbd7f941f545e4660a445e93721314425dc/README.md#verify-one-deployment-revision)
@@ -1832,6 +1834,8 @@ Core 0.11.98 ran packaged integer, floating-point, SIMD and preopened-file WASI 
 
 Core 0.11.104 retains Firecracker device state, guest memory, boot files and an optional approved read-only journal in a private snapshot package. Local verification of eleven QEMU and Firecracker profiles checked the restored preopened-file WASI reply and its import inspection against the signed release. Core 0.11.106 adds a fresh Firecracker restore to the Ubuntu release workflow and retains its typed reply. The Firecracker snapshot profile targets restoration on the same host. [Snapshot collection and replay](https://github.com/clavenar/core/blob/64ae5342/README.md#verify-one-deployment-revision)
 
+Core 0.11.108 lets an installed Hosted daemon launch a measured offline Firecracker Goal Machine. Core 0.11.109 adds its packaged WASI runs to paired qualification. Core 0.11.111 verifies cold checkpoint handoffs across Firecracker and QEMU KVM. The signed result binds the source checkpoint, read-only inspection, terminal disposition and single recovery claim. [Hosted Goal Machine profiles](https://github.com/clavenar/core/blob/3a10addd/README.md#verify-the-hosted-kvm-goal-machine) · [Paired WASI and checkpoint verification](https://github.com/clavenar/core/blob/b3a37276/README.md#verify-one-deployment-revision)
+
 ### 32.3 Minimal virtual hardware and bridge
 
 | Device / facility | Purpose |
@@ -2024,7 +2028,7 @@ This is a design sketch, not a runnable VMM. The minimal virtual platform should
 | QEMU/TCG | Cross-architecture kernel development and CI |
 | QEMU/KVM | First accelerated AMD64 Goal Machine backend |
 | QEMU `microvm` | Measured AMD64 offline profile on TCG and KVM, with a retained qboot ROM for recovery |
-| Firecracker | Candidate for high-density deployment if compatible boot and virtual devices are implemented |
+| Firecracker | Measured offline AMD64/KVM Goal Machines, same-host VM snapshots and cold checkpoint handoff |
 | Clavenar VMM/KVM | Optional purpose-built VMM after evaluation |
 | Other KVM VMMs | Evaluate only for demonstrated deployment needs |
 
@@ -2262,4 +2266,4 @@ Before expanding beyond the current release gate, record the supported platform/
 - **Native v0.5:** migrate only justified reflex actions to the kernel after verifier, helper and event-rate tests; keep ordinary policies in user space.
 - **Production:** declare a supported security profile, verify all mandatory guarantees across the relevant trust boundary, obtain independent review and maintain a vulnerability response and release process.
 
-The decision to proceed with later ports, local inference, Firecracker or a dedicated Rust VMM depends on demonstrated need and evidence. The authoritative release sequence remains Section 23.
+Broader hardware support, larger local models and additional VMM work depend on demonstrated need and measured results. The authoritative release sequence remains Section 23.
