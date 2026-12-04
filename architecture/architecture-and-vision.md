@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.212 — 4 December 2026**
+**Architecture and vision — draft 0.213 — 4 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1028,6 +1028,8 @@ Core 0.11.58 supports reviewed RamFS publications on writable SD journals. Manag
 
 Core 0.11.65 extends native networking to the emulated Unleashed's Cadence GEM controller. The trusted network service uses the same frame interface as on VirtIO. A signed SD image can enable GEM and authorize the managed QEMU boot inputs for TLS. Local checks used an isolated Linux TAP link, authenticated the HTTPS peer and completed MCP tool discovery and invocation. The guest consumes the one-use entropy and clock record before accepting the authenticated connection. [GEM and SD launch](https://github.com/clavenar/core/blob/bc64d758/README.md#assemble-a-hifive-unleashed-sd-image)
 
+The Core 0.11.66 Ubuntu paired release verified a committed SD publication and a cold read-only recovery. It also checked authenticated native MCP over GEM on Linux TAP. Offline review matched the exact SD journal, the two publication and recovery records, and the measured network receipt alongside the six signed release archives and eight Virtual snapshots. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47349922399)
+
 Core 0.11.71 can package an approved WASI command with a read-only `newc` archive containing up to four files. The archive has a separate approval from the module and uses the existing 4 KiB input allowance. The command can enumerate the directory and open independent file descriptors. Signed local packages returned identical bytes on Hosted Linux, both native targets, Hosted KVM and the Unleashed SD boot path. Virtual recovery in Core 0.11.72 confirmed the same archive measurements and typed reply after restoring a suspended command or collecting an already queued result. [WASI file archives and Virtual recovery](https://github.com/clavenar/core/blob/33eeb6cb/docs/qemu-walkthroughs.md#verify-an-offline-vm-snapshot)
 
 The packaged classifier demonstrates local inference in QEMU and Linux. QEMU block statistics capture device work for reviewed publications and protected checkpoints. The sample compact commit writes 2 KiB and the extended commit writes 4 KiB. Read-only replay preserves the journal bytes. The paired verifier can also hold a checkpoint flush past the guest deadline, check the last confirmed state while the guest remains live, then release the flush and match the attempted receipt on a read-only reboot. Physical device overhead remains unmeasured. [Virtual device measurements](https://github.com/clavenar/core/blob/2bac515f/README.md#verify-one-deployment-revision) · [Hosted Wasm verification](https://github.com/clavenar/core/blob/64a288d3/README.md#verify-the-hosted-wasm-worker)
@@ -1824,6 +1826,8 @@ QEMU TCG translates RV64 guest instructions on an AMD64 development host. It is 
 
 AMD64 means x86-64, including compatible Intel processors. KVM availability depends on the host kernel, processor, permissions and cloud/nested virtualization policy. An AMD64 port is necessary for efficient native guest execution on AMD64 but does not by itself make Clavenar compatible with every VMM or boot protocol.
 
+Core 0.11.84 can save and restore offline goals on QEMU's AMD64 `microvm` machine. The managed path boots a measured PVH ELF and initrd with a pinned qboot ROM and uses the serial console and RamFS. Local TCG and KVM checks recovered suspended execution and queued WASI replies. Core 0.11.85 compared PC and microVM leases in eight runs with two executor identities on one Linux host. The signed reports preserve the selected emulator, firmware and resource measurements for each boot. [microVM launch](https://github.com/clavenar/core/blob/9034b2f7/README.md#run-an-offline-amd64-microvm) · [Virtual recovery](https://github.com/clavenar/core/blob/e983ffb8/docs/qemu-walkthroughs.md#verify-an-offline-vm-snapshot) · [Signed measurements](https://github.com/clavenar/core/blob/06e1f272/docs/qemu-walkthroughs.md#compare-a-packaged-wasi-command-in-signed-shards)
+
 ### 32.3 Minimal virtual hardware and bridge
 
 | Device / facility | Purpose |
@@ -2015,6 +2019,7 @@ This is a design sketch, not a runnable VMM. The minimal virtual platform should
 |---|---|
 | QEMU/TCG | Cross-architecture kernel development and CI |
 | QEMU/KVM | First accelerated AMD64 Goal Machine backend |
+| QEMU `microvm` | Measured AMD64 offline profile on TCG and KVM, with a retained qboot ROM for recovery |
 | Firecracker | Candidate for high-density deployment if compatible boot and virtual devices are implemented |
 | Clavenar VMM/KVM | Optional purpose-built VMM after evaluation |
 | Other KVM VMMs | Evaluate only for demonstrated deployment needs |
