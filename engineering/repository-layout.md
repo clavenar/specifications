@@ -1,7 +1,7 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.196\
-**Date:** 4 December 2026\
+**Document revision:** 0.197\
+**Date:** 5 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
@@ -21,7 +21,7 @@ Clavenar has three deployment modes. Native is the Rust kernel and userland shar
 
 Use a public engineering monorepo, `clavenar/core`, for the shared implementation. Keep the public specifications and website separate; split other repositories only when independent ownership, release cadence, distribution or access control warrants it.
 
-Native OS development is the primary engineering objective. The QEMU host broker handles model inference and brokered MCP calls for guests that enable host services. The guest supports MCP over local stdio and can discover and invoke the fixed `text.search` tool over native HTTPS on the simulated QEMU link or through a Linux route with TAP. A build profile can approve up to four peers. The goal owner selects a peer and can bound the bytes sent and received across all HTTPS grants on the goal.
+Native OS development is the primary engineering objective. The QEMU host broker handles model inference and brokered MCP calls for guests that enable host services. The guest supports MCP over local stdio and can discover and invoke an approved tool over native HTTPS on the simulated QEMU link or through a Linux route with TAP. A build profile can approve up to eight peers, each with a pinned tool name and bounded reply. The goal owner selects a peer and can bound the bytes sent and received across all HTTPS grants on the goal.
 
 ### 1.1 GitHub organization
 
@@ -197,8 +197,8 @@ The direct serial write guard checks live goal membership in `scheduler/goal.rs`
 
 | Native HTTPS component | Responsibility |
 | --- | --- |
-| `native/kernel/build/network_profile.rs` | Validates the profile and stages each peer’s DER trust anchor. The profile sets the GET path and expected body, exchange timeout, MCP path and version, search pattern, catalog limit and credential requirement. [Network profile](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/README.md#configure-a-native-network-profile) |
-| `native/kernel/src/scheduler/goal/https.rs` | Checks the grant and any required bearer token before admission. A successful claim hands the token to `netd`. Completion wakes the waiting agent and retains a successful GET body or MCP call result for collection. [HTTPS result ABI](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/native-syscall-abi.md#goal-authorized-https) |
+| `native/kernel/build/network_profile.rs` | Validates the profile and stages each peer’s DER trust anchor. The profile sets the GET response policy, exchange timeout, MCP path and version, approved tool and string argument, catalog and result limits, and credential requirement. [Network profile](https://github.com/clavenar/core/blob/ea82d8a8232ea9d000f599b9ae48f32c2ddb53ee/README.md#configure-a-native-network-profile) |
+| `native/kernel/src/scheduler/goal/https.rs` | Checks the grant and any required bearer token before admission. A successful claim hands the token to `netd`. Completion wakes the waiting agent and makes the verified GET body, configured discovery name or MCP result available for collection. [HTTPS result ABI](https://github.com/clavenar/core/blob/5a975dbbdb59681bec9ca862981930f9e9a211a0/docs/native-syscall-abi.md#goal-authorized-https) |
 | `native/kernel/src/syscall/network.rs` | Charges transmitted frames when the queue accepts them and received frames after a successful copy to `netd`. [Frame accounting](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/native-syscall-abi.md#goal-authorized-https) |
 | `native/kernel/src/scheduler/goal/checkpoint/native.rs` | Encodes the peer policy, optional external ELF identity, confirmed network traffic and bounded native MCP result or status. The common checkpoint scheduler gates launch and result delivery on the journal flush. [Native MCP checkpoint ABI](https://github.com/clavenar/core/blob/e0ffd4788823dcfbf94a4375bdd4d554c333887a/docs/native-syscall-abi.md#native-mcp-checkpoint) |
 | `native/kernel/src/scheduler/goal/audit.rs` | Serves each exchange’s terminal outcome, byte counts and elapsed time through view 3 of call 50 for the open or most recently closed goal. [HTTPS audit ABI](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/native-syscall-abi.md#https-exchange-audit) |
@@ -206,7 +206,7 @@ The direct serial write guard checks live goal membership in `scheduler/goal.rs`
 | `userspace/netd/tls_probe/mcp.rs` and `sse.rs` | Handle handshake and per-request MCP, bounded catalog discovery, session renewal, pattern headers and a single UTF-8 search result. The stream decoder skips notifications and extracts one reply for validation. [MCP call](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#call-the-mcp-search-tool-over-native-https) · [Mixed-version fixture](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#exercise-mcp-2026-07-28) |
 | `userspace/libclv/net.rs` and `userspace/shell/goal.rs` | The agent library waits for the result. The shell supplies one-use tokens and reads the selected peer, unused grants and timeout through call 35. [Authenticated MCP](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#authorize-one-native-mcp-exchange) |
 
-The `mcp-peers` fixture calls all four peers in one guest. It also checks the configured GET before and after recovering a durable rename and a local search checkpoint from separate disks. [Four-peer QEMU fixture](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#select-an-https-peer-per-goal)
+The `mcp-peers` fixture calls all eight peers in one guest. It checks both MCP revisions against pinned tool and argument shapes and recovers the eighth peer's result from a cold read-only journal. It also checks the configured GET before and after recovering a durable rename and a local search checkpoint from separate disks. [Eight-peer QEMU fixture](https://github.com/clavenar/core/blob/ea82d8a8232ea9d000f599b9ae48f32c2ddb53ee/docs/qemu-walkthroughs.md#select-an-https-peer-per-goal)
 
 `userspace/libclv/bridge.rs` waits for live host plan and MCP replies through syscall 76. `drivers/virtio/console.rs` requests receive notifications, and `arch/riscv64/trap.rs` handles the PLIC interrupt and the wait deadline. `host_bridge.rs` assembles frames, discards stale request IDs and retains the terminal result until the owner collects it. [Host-bridge ABI](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/native-syscall-abi.md#host-bridge-requests)
 
