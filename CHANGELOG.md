@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Architecture draft 0.210 and layout 0.186 record standard SIMD scoring, the measured Unleashed SD and Ethernet paths, and recovery of a signed read-only journal through Core 0.11.46. [Core source](https://github.com/clavenar/core/tree/f161dcd7)
 - Architecture draft 0.208 and layout 0.185 align the verified deployment overview with Core 0.10.394 and update the code map for WASI inspection and Virtual recovery. [Ubuntu CI evidence](https://github.com/clavenar/core/actions/runs/47264366417)
 - Architecture draft 0.202 records the paired Debian 13 and Ubuntu 26.04 qualification for Core 0.10.294 and the signed cross-distribution WASI trials. [Core qualification](https://github.com/clavenar/core/blob/a1a0a08e/ROADMAP.md#core-010294-paired-qualification)
 - Architecture draft 0.187 and layout 0.178 record the signed 0.10.117 deployment baseline, the native Wasm limits query, double-precision execution and the combined qualification command. [Core 0.10.123](https://github.com/clavenar/core/tree/5394bfd29ddd6a36ebe4438c3a70cba8ae36b357)
