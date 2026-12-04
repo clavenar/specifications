@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.207 — 4 December 2026**
+**Architecture and vision — draft 0.208 — 4 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -9,7 +9,7 @@
 
 > Intelligence is untrusted. Authority is explicit. Autonomy is bounded. State is reversible where possible. Execution is accountable.
 
-**Verified QEMU and Linux baseline, 3 December 2026.** Core `d89d3347` produced kernel 0.10.294 and `clv-abi` 0.0.228. Its signed RV64, AMD64 and Hosted archives share a source revision, an ABI source digest and a workspace lockfile. RV64 TCG, AMD64 TCG and AMD64 KVM each passed 153 policy cases and 222 network cases on Debian 13 and Ubuntu 26.04. The paired runs checked all four native upgrade directions from 0.10.269. [Release qualification](https://github.com/clavenar/core/blob/a1a0a08e/ROADMAP.md#core-010294-paired-qualification)
+**Cross-distribution baseline, 3 December 2026.** Core `d89d3347` produced kernel 0.10.294 and `clv-abi` 0.0.228. Its signed RV64, AMD64 and Hosted archives share a source revision, an ABI source digest and a workspace lockfile. RV64 TCG, AMD64 TCG and AMD64 KVM each passed 153 policy cases and 222 network cases on Debian 13 and Ubuntu 26.04. The paired runs checked all four native upgrade directions from 0.10.269. [Release qualification](https://github.com/clavenar/core/blob/a1a0a08e/ROADMAP.md#core-010294-paired-qualification)
 
 Offline verification matched the same 34 release and SDK archives, with 57 native job receipts and eight VM snapshots per environment. The Ubuntu lab used nested KVM. Every VM recovered the queued WASI reply and a read-only journal under delegated Linux resource limits. A later replay used the original native WASI workers from all 13 retained SDK pairs on each reference native profile. Nine pairs produced the expected result. The four workers with exact-version checks refused the newer ABI before reading input. Both signed host reports recorded ext4 for native journal measurements. [Paired deployment verifier](https://github.com/clavenar/core/blob/ff0259f2/README.md#verify-one-deployment-revision) · [Original SDK worker checks](https://github.com/clavenar/core/blob/67aab2a1/tests/verify_deployment_release.py)
 
@@ -1015,6 +1015,8 @@ Native and Hosted workers can require the SHA-256 of a command's sorted JSON imp
 The Core 0.10.371 Ubuntu qualification exercised runtime import approval for both scoring commands. Offline review checked eighteen ABI revisions through 0.0.233, the exact release and predecessor archives, eight VM snapshots and both journal timeout recoveries on ext4. [Ubuntu CI run](https://github.com/clavenar/core/actions/runs/47254674693)
 
 From Core 0.10.384, the Native Goal Machine can use a separate offline goal to inspect a pinned WASI module before execution. Hosted KVM verifies the inspection and execution audits. Core 0.10.391 checked the inspection audit before resuming execution or collecting a queued reply on all eight local Virtual profiles. Core 0.10.392 verified the same requirement across eight locally executed trials in two signed shards. [Paired WASI qualification](https://github.com/clavenar/core/blob/aa0002d0/README.md#verify-one-deployment-revision) · [Required inspection in signed trials](https://github.com/clavenar/core/blob/8455b5da/docs/qemu-walkthroughs.md#compare-a-packaged-wasi-command-in-signed-shards)
+
+The Core 0.10.394 Ubuntu qualification required separate import inspections for both scoring commands and confirmed the inspection audits on all eight Virtual restores. Offline review checked the exact 0.10.394 and 0.10.371 archives, nineteen requested ABI versions through 0.0.234, and both journal timeout recovery paths on ext4. [Ubuntu CI run](https://github.com/clavenar/core/actions/runs/47264366417)
 
 The packaged classifier demonstrates local inference in QEMU and Linux. QEMU block statistics capture device work for reviewed publications and protected checkpoints. The sample compact commit writes 2 KiB and the extended commit writes 4 KiB. Read-only replay preserves the journal bytes. The paired verifier can also hold a checkpoint flush past the guest deadline, check the last confirmed state while the guest remains live, then release the flush and match the attempted receipt on a read-only reboot. Physical device overhead remains unmeasured. [Virtual device measurements](https://github.com/clavenar/core/blob/2bac515f/README.md#verify-one-deployment-revision) · [Hosted Wasm verification](https://github.com/clavenar/core/blob/64a288d3/README.md#verify-the-hosted-wasm-worker)
 

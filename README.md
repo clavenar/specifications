@@ -5,24 +5,24 @@ This repository publishes the Clavenar architecture and engineering layout.
 ## Project documents
 
 - The architecture document defines the goals, security model and release criteria. [Architecture and vision](architecture/architecture-and-vision.md)
-- The repository layout locates the native and Hosted implementation and describes planned components. [Repository layout](engineering/repository-layout.md)
+- The repository layout locates the Native, Hosted and Virtual code and describes planned components. [Repository layout](engineering/repository-layout.md)
 - [Changelog](CHANGELOG.md) records document revisions.
 
 ## Verified prototype
 
-Core `9519e17` supplies kernel **0.9.399** and shared `clv-abi` **0.0.205**.
-The Linux Hosted package is version **0.1.1** and uses control protocol 1.
-[Exact Core source](https://github.com/clavenar/core/tree/9519e17f93de859bee728af6522d32b63cf17d76)
+The Ubuntu 26.04 paired qualification used Core **0.10.394**, shared
+`clv-abi` **0.0.234** and Linux Hosted **0.1.1**. It checked the signed
+packages and their upgrade from 0.10.371. [Qualification results](https://github.com/clavenar/core/blob/main/ROADMAP.md#core-010394-paired-qualification)
 
 | Deployment | Verified behavior |
 | --- | --- |
-| RV64 and AMD64 guests | RV64 TCG, AMD64 TCG and AMD64 KVM each passed 153 policy cases and 222 network cases. Paired upgrades preserve reviewed files and protected checkpoints. [Native qualification](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/ROADMAP.md#core-09399-qualification) |
-| AMD64 on the QEMU PC | Leased optical and USB UEFI boots use measured firmware. The resulting archive supplies six measured file trials across the three QEMU profiles. [Firmware and deployment verification](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/README.md#verify-one-deployment-revision) |
-| AMD64 Linux Hosted | Measured offline Wasm and KVM execution use sealed input from an approved native archive. The systemd service passes same-schema rollback and schema 14 to 15 migration with pinned restore. [Hosted installation](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/README.md#switch-or-roll-back-an-installed-hosted-release) |
+| Native | RV64 TCG, AMD64 TCG and AMD64 KVM each passed 154 policy and 222 network cases. The paired verifier checked four Native upgrade paths and the required ABI versions. |
+| Hosted | The paired check exercised the installed Linux service and its upgrade and rollback. Hosted Wasm and Hosted KVM ran the approved scoring workloads. |
+| Virtual | All eight profiles recovered audited WASI import inspections and queued replies. The profiles cover direct QEMU, U-Boot and AMD64 optical and USB UEFI. |
 
-The paired verifier binds all three packages to one source revision and
-ABI. It compares the sealed WASI stream, classifier and byte and word
-counts from the approved native file. [Deployment check](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/tests/verify_deployment_release.py)
+The verifier ties the three packages to one source revision and ABI.
+Offline review checks the signed reports against the exact release and
+predecessor archives. [Ubuntu CI evidence](https://github.com/clavenar/core/actions/runs/47264366417)
 
 ## Earlier RV64 evidence
 
