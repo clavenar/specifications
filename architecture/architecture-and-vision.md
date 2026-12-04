@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.213 — 4 December 2026**
+**Architecture and vision — draft 0.214 — 4 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1827,6 +1827,10 @@ QEMU TCG translates RV64 guest instructions on an AMD64 development host. It is 
 AMD64 means x86-64, including compatible Intel processors. KVM availability depends on the host kernel, processor, permissions and cloud/nested virtualization policy. An AMD64 port is necessary for efficient native guest execution on AMD64 but does not by itself make Clavenar compatible with every VMM or boot protocol.
 
 Core 0.11.84 can save and restore offline goals on QEMU's AMD64 `microvm` machine. The managed path boots a measured PVH ELF and initrd with a pinned qboot ROM and uses the serial console and RamFS. Local TCG and KVM checks recovered suspended execution and queued WASI replies. Core 0.11.85 compared PC and microVM leases in eight runs with two executor identities on one Linux host. The signed reports preserve the selected emulator, firmware and resource measurements for each boot. [microVM launch](https://github.com/clavenar/core/blob/9034b2f7/README.md#run-an-offline-amd64-microvm) · [Virtual recovery](https://github.com/clavenar/core/blob/e983ffb8/docs/qemu-walkthroughs.md#verify-an-offline-vm-snapshot) · [Signed measurements](https://github.com/clavenar/core/blob/06e1f272/docs/qemu-walkthroughs.md#compare-a-packaged-wasi-command-in-signed-shards)
+
+Core 0.11.98 ran packaged integer, floating-point, SIMD and preopened-file WASI workloads with a pinned Firecracker executable on AMD64/KVM. The same signed AMD64 release published an owner-approved RamFS journal through modern VirtIO MMIO. Fresh Firecracker and QEMU PC guests recovered the approved bytes through read-only disks. [Firecracker launch and publication](https://github.com/clavenar/core/blob/2aa935cc/README.md#run-an-offline-amd64-microvm)
+
+Core 0.11.104 retains Firecracker device state, guest memory, boot files and an optional approved read-only journal in a private snapshot package. Local verification of eleven QEMU and Firecracker profiles checked the restored preopened-file WASI reply and its import inspection against the signed release. Core 0.11.106 adds a fresh Firecracker restore to the Ubuntu release workflow and retains its typed reply. The Firecracker snapshot profile targets restoration on the same host. [Snapshot collection and replay](https://github.com/clavenar/core/blob/64ae5342/README.md#verify-one-deployment-revision)
 
 ### 32.3 Minimal virtual hardware and bridge
 

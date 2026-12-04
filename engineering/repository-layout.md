@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.189\
+**Document revision:** 0.190\
 **Date:** 4 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.85 and `clv-abi` 0.0.238. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.106 and `clv-abi` 0.0.238. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. Core 0.11.66 qualified eight Virtual restores, a HiFive Unleashed SD publication and recovery, and a native MCP call over GEM on Ubuntu. [Core 0.11.85 source](https://github.com/clavenar/core/tree/06e1f272) · [Deployment qualification](https://github.com/clavenar/core/actions/runs/47349922399)
+These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. Core 0.11.66 qualified eight Virtual restores, a HiFive Unleashed SD publication and recovery, and a native MCP call over GEM on Ubuntu. The current snapshot verifier also supports AMD64 QEMU microVM and Firecracker profiles. [Core 0.11.106 source](https://github.com/clavenar/core/tree/64ae5342) · [Deployment qualification](https://github.com/clavenar/core/actions/runs/47349922399)
 
 | Concern | Entry points |
 | --- | --- |
@@ -54,9 +54,9 @@ These entry points cover both native targets and the Linux, Wasm and KVM Hosted 
 | Devices and recovery | `native/kernel/src/drivers/virtio/` selects MMIO or PCI. `native/kernel/src/boot_storage.rs` restores journals and `native/kernel/src/network.rs` supervises `netd` recovery. |
 | HiFive Unleashed devices | `native/kernel/src/drivers/spi_sd.rs` reads and writes card sectors. The portable `gpt.rs` and `fat16.rs` validate boot partitions and input. `boot_storage.rs` restores SD trees. `drivers/virtio/block/sd_target.rs` adapts the SD partition to the shared journal writer. `drivers/gem.rs` and `drivers/gem/dma.rs` handle PHY discovery, diagnostics and Ethernet frames. `drivers/ethernet.rs` dispatches the trusted network service's requests to GEM or VirtIO. |
 | SD journal handoff | `platforms/qemu-riscv64-virt/unleashed_sd.py` builds and verifies the signed image, derives a private read-only layout and checks changes to a writable copy. `machine_lease.py` admits the seed and retains the verified journal for owner review. |
-| QEMU and Goal Machines | `platforms/qemu-riscv64-virt/host_bridge.py` launches either target. `qemu_native.py` selects the RV64 boards or AMD64 PC and microVM settings. `boot_bundle.py` verifies release metadata against the checksum manifest. `machine_lease.py`, `machine_resources.py` and `machine_record.py` handle leases, Linux cgroup limits and owner-side recovery. `uefi_media.py` verifies the kernel, archive and loaders inside the AMD64 ISO. |
+| Virtual Goal Machines | `platforms/qemu-riscv64-virt/host_bridge.py` launches either target. `qemu_native.py` selects the RV64 boards or AMD64 PC and microVM settings. `firecracker_native.py` starts offline AMD64/KVM guests with a pinned executable and VirtIO MMIO drives. `boot_bundle.py` verifies release metadata against the checksum manifest. `machine_lease.py`, `machine_resources.py` and `machine_record.py` handle leases, Linux cgroup limits and owner-side recovery. `uefi_media.py` verifies the kernel, archive and loaders inside the AMD64 ISO. |
 | Release archives and approvals | `xtask/release_archive.py` packs and stages releases. `platforms/qemu-riscv64-virt/bundle_archive.py` handles bounded extraction for the Native launcher and both packagers. `release_qualification.py` authenticates paired reports. `release_withdrawals.py` verifies signed exclusions by release manifest digest. |
-| Offline VM snapshots | `platforms/qemu-riscv64-virt/machine_snapshot.py` saves and restores suspended goals or queued WASI replies using QMP file migration. Its archive can retain the measured QEMU executable, boot and firmware inputs, including the qboot ROM for AMD64 microVMs, and the approved WASI input format and inspection evidence. `host_bridge.py snapshot` exposes the operator command. `tests/verify_deployment_release.py` retains and reviews the results. |
+| Offline VM snapshots | `platforms/qemu-riscv64-virt/machine_snapshot.py` saves and restores suspended goals or queued WASI replies. QEMU uses QMP file migration. Firecracker uses a private Unix socket for device state and memory snapshots. The archive binds approved boot files, a read-only journal when supplied, WASI inspection and the measured VMM. QEMU packages can also retain the executable and firmware, including the qboot ROM. `host_bridge.py snapshot` exposes the operator command. `tests/verify_deployment_release.py` retains and reviews the results. |
 | Native review and recovery | Under `platforms/qemu-riscv64-virt/`, `machine_goal.py` binds completion to the reviewed batch. `machine_artifact.py` handles file and tree approval, and `machine_checkpoint.py` handles claims. `machine_tree_backup.py` restores measured file trees for owner review. |
 | Native ABI | `crates/clv-abi/src/goal.rs` defines the goal wire layouts. `crates/clv-abi/src/lib.rs` defines the ABI compatibility and CPU feature queries. `crates/clv-abi/src/wasm.rs` defines the limits queries for modules, streams, fuel, decoded instructions and memory. `crates/clv-abi/compatible-versions.txt` supplies the earlier ABI versions to the kernel and release packagers. `native/kernel/portable/tests/abi_contract.rs` checks released call numbers and wire fields. `tests/fixtures/abi_probe.rs` builds the probe shipped with the native release. |
 | Native SDK | `xtask/native_sdk.py` packages `userspace/libclv`, the shared crates, examples and linker scripts. Both native bundles carry the same source archive. The native upgrade check runs the exact earlier SDK probe when the ABI is unchanged and exercises the earlier reader, stager and reviewer on compatible releases. |
