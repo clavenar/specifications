@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.206 — 4 December 2026**
+**Architecture and vision — draft 0.207 — 4 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1011,6 +1011,10 @@ Core 0.10.357 and ABI 0.0.231 allow 20 imports within 32 functions and 16 declar
 The Core 0.10.360 Ubuntu qualification checked the exact packaged Hosted worker and its import receipts for both shipped scoring commands. Each declared `fd_read`, `fd_write` and `proc_exit`. Offline review verified all six signed release archives, ABI versions 0.0.216 through 0.0.231, eight Virtual snapshot restores and both journal retirement checks on ext4. [Ubuntu CI run](https://github.com/clavenar/core/actions/runs/47247177823)
 
 Native and Hosted workers can require the SHA-256 of a command's sorted JSON import list before invoking its entry point. The list preserves repeated declarations. Core 0.10.366 retains the native comparison outcome in the goal audit after close. Core 0.10.367 confirmed the digest on direct QEMU, U-Boot and both AMD64 UEFI media paths. Core 0.10.368 checks that native audit in Hosted KVM before accepting the reply. A mismatched digest leaves the result unavailable for export. [Native import audit](https://github.com/clavenar/core/blob/1810fb74/docs/native-syscall-abi.md#webassembly-launch-audit) · [Hosted KVM profiles](https://github.com/clavenar/core/blob/22b87670/README.md#verify-the-hosted-kvm-goal-machine)
+
+The Core 0.10.371 Ubuntu qualification exercised runtime import approval for both scoring commands. Offline review checked eighteen ABI revisions through 0.0.233, the exact release and predecessor archives, eight VM snapshots and both journal timeout recoveries on ext4. [Ubuntu CI run](https://github.com/clavenar/core/actions/runs/47254674693)
+
+From Core 0.10.384, the Native Goal Machine can use a separate offline goal to inspect a pinned WASI module before execution. Hosted KVM verifies the inspection and execution audits. Core 0.10.391 checked the inspection audit before resuming execution or collecting a queued reply on all eight local Virtual profiles. Core 0.10.392 verified the same requirement across eight locally executed trials in two signed shards. [Paired WASI qualification](https://github.com/clavenar/core/blob/aa0002d0/README.md#verify-one-deployment-revision) · [Required inspection in signed trials](https://github.com/clavenar/core/blob/8455b5da/docs/qemu-walkthroughs.md#compare-a-packaged-wasi-command-in-signed-shards)
 
 The packaged classifier demonstrates local inference in QEMU and Linux. QEMU block statistics capture device work for reviewed publications and protected checkpoints. The sample compact commit writes 2 KiB and the extended commit writes 4 KiB. Read-only replay preserves the journal bytes. The paired verifier can also hold a checkpoint flush past the guest deadline, check the last confirmed state while the guest remains live, then release the flush and match the attempted receipt on a read-only reboot. Physical device overhead remains unmeasured. [Virtual device measurements](https://github.com/clavenar/core/blob/2bac515f/README.md#verify-one-deployment-revision) · [Hosted Wasm verification](https://github.com/clavenar/core/blob/64a288d3/README.md#verify-the-hosted-wasm-worker)
 
