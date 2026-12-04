@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.205 — 4 December 2026**
+**Architecture and vision — draft 0.206 — 4 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1007,6 +1007,10 @@ Phase 18 has a shared user-space Wasm interpreter with bounded integer, single-p
 Core 0.10.345 and ABI 0.0.230 let Native programs query the packaged worker's import inventory. The signed 0.10.346 packages measured all 46 recognized WASI Preview 1 import names on RV64 TCG, AMD64 TCG, AMD64 KVM and Hosted Linux. The inventory describes which imports the parser can bind. Explicit grants and the bounded WASI profile govern each call's effects. Paired qualification and offline review can require particular import names from the measured inventories. [Native import query](https://github.com/clavenar/core/blob/dad0c5c0/docs/native-syscall-abi.md#console-and-timer-calls) · [Deployment verifier](https://github.com/clavenar/core/blob/2cdd4a0d/README.md#verify-one-deployment-revision)
 
 Core 0.10.357 and ABI 0.0.231 allow 20 imports within 32 functions and 16 declared types per module. The same compiled 20-import command ran under RV64 U-Boot, AMD64 USB UEFI, Hosted Linux and Hosted KVM with the same typed result. Core 0.10.358 can validate a pinned command in the Hosted sandbox and report the import names it declares. [Measured module limits](https://github.com/clavenar/core/blob/08f06c64/docs/native-syscall-abi.md#console-and-timer-calls) · [Hosted command inspection](https://github.com/clavenar/core/blob/27e368d3/README.md#verify-the-hosted-wasm-worker)
+
+The Core 0.10.360 Ubuntu qualification checked the exact packaged Hosted worker and its import receipts for both shipped scoring commands. Each declared `fd_read`, `fd_write` and `proc_exit`. Offline review verified all six signed release archives, ABI versions 0.0.216 through 0.0.231, eight Virtual snapshot restores and both journal retirement checks on ext4. [Ubuntu CI run](https://github.com/clavenar/core/actions/runs/47247177823)
+
+Native and Hosted workers can require the SHA-256 of a command's sorted JSON import list before invoking its entry point. The list preserves repeated declarations. Core 0.10.366 retains the native comparison outcome in the goal audit after close. Core 0.10.367 confirmed the digest on direct QEMU, U-Boot and both AMD64 UEFI media paths. Core 0.10.368 checks that native audit in Hosted KVM before accepting the reply. A mismatched digest leaves the result unavailable for export. [Native import audit](https://github.com/clavenar/core/blob/1810fb74/docs/native-syscall-abi.md#webassembly-launch-audit) · [Hosted KVM profiles](https://github.com/clavenar/core/blob/22b87670/README.md#verify-the-hosted-kvm-goal-machine)
 
 The packaged classifier demonstrates local inference in QEMU and Linux. QEMU block statistics capture device work for reviewed publications and protected checkpoints. The sample compact commit writes 2 KiB and the extended commit writes 4 KiB. Read-only replay preserves the journal bytes. The paired verifier can also hold a checkpoint flush past the guest deadline, check the last confirmed state while the guest remains live, then release the flush and match the attempted receipt on a read-only reboot. Physical device overhead remains unmeasured. [Virtual device measurements](https://github.com/clavenar/core/blob/2bac515f/README.md#verify-one-deployment-revision) · [Hosted Wasm verification](https://github.com/clavenar/core/blob/64a288d3/README.md#verify-the-hosted-wasm-worker)
 
