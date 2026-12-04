@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.192\
+**Document revision:** 0.193\
 **Date:** 4 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.122 and `clv-abi` 0.0.238. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.129 and `clv-abi` 0.0.241. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. Core 0.11.112 qualified eleven Virtual restores, a HiFive Unleashed SD publication and recovery, and native MCP over GEM on Ubuntu. The Virtual profiles include AMD64 QEMU microVM and Firecracker. [Core 0.11.122 source](https://github.com/clavenar/core/tree/c2874936) · [Deployment qualification](https://github.com/clavenar/core/actions/runs/47391906262)
+These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. Core 0.11.123 qualified eleven Virtual restores of the packaged classifier, a HiFive Unleashed SD publication and recovery, and native MCP over GEM on Ubuntu. The Virtual profiles include AMD64 QEMU microVM and Firecracker. [Core 0.11.129 source](https://github.com/clavenar/core/tree/2f89072d) · [Deployment qualification](https://github.com/clavenar/core/actions/runs/47405194297)
 
 | Concern | Entry points |
 | --- | --- |
