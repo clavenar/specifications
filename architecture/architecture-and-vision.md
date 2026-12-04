@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.221 — 5 December 2026**
+**Architecture and vision — draft 0.222 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1002,6 +1002,8 @@ The 54 network receipts for Core 0.10.105 cover all 222 cases on RV64 TCG, AMD64
 
 Core 0.11.153 extends the paired network roster to 230 required cases. It includes the expanded peer scopes, exact tool selection on both MCP revisions, response limits and eighth-peer checkpoint recovery. Offline review selects the roster by the digest in the signed releases. [Expanded network qualification](https://github.com/clavenar/core/blob/f6b8b5249b0ce4f4c175e222e29f18b3733dd923/docs/qemu-walkthroughs.md#verify-native-network-fixture-receipts)
 
+Core 0.11.160 raises the required network roster to 234 cases. Each reference QEMU profile checks resource admission and decoded reply limits on both MCP revisions. Offline review still verifies the previous 222- and 230-case rosters using the archive measurements. [Resource qualification roster](https://github.com/clavenar/core/blob/ad0177ff34c51812d822de5073f1ae1e59b18d04/tests/native_network_cases.txt)
+
 Core 0.10.105 preserves RV64 single- and double-precision floating-point state through syscalls and preemption. QEMU verifies a switch between two tasks, clearing the registers on relaunch and boot with integer extensions. Core 0.10.106 and ABI 0.0.210 publish the enabled RV64 F and D and AMD64 SSE2 capabilities through the native probe. Core 0.10.107 also passes the full 153-case policy roster on RV64 TCG, AMD64 TCG and AMD64 KVM. [Native CPU feature query](https://github.com/clavenar/core/blob/f002d18045b99bca339becf1756f150618ebaf0e/docs/native-syscall-abi.md#rv64-floating-point-state) · [Native policy verifier](https://github.com/clavenar/core/blob/8a325212346bfceec70e7c2fc32b6646e226ec15/tests/verify_native_policy.py)
 
 An independently compiled native program can query call 0 for the running kernel's ABI version. The goal creation query on the same call reports accepted wire layouts, recognized egress policy selectors and the maximum request size. The native upgrade check verifies discovery on the candidate kernel and handles the legacy response on older packages. [Native ABI probes](https://github.com/clavenar/core/blob/9519e17f93de859bee728af6522d32b63cf17d76/docs/native-syscall-abi.md#console-and-timer-calls)
@@ -1657,6 +1659,8 @@ The 2025-11-25 MCP specification defines stdio and Streamable HTTP transports, n
 The 2026-07-28 revision provides per-request version and capability metadata, with HTTP headers that mirror the RPC method and tool name. Native HTTPS has an opt-in profile for the pinned search in this revision. [MCP 2026-07-28 transport](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) · [Mixed-version MCP fixture](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#exercise-mcp-2026-07-28)
 
 Core 0.11.138 uses the official Rust MCP SDK to serve one approved Hosted audit summary over stdio with the 2025-11-25 protocol. Every read uses the owner-authenticated control socket and rechecks the digest for the specified closed goal. An independent MCP client read the summary from the signed Linux package and confirmed that forgetting the goal withdraws access. [Hosted MCP resource](https://github.com/clavenar/core/blob/147e0901/README.md#read-an-approved-hosted-audit-through-mcp)
+
+Core 0.11.158 lets a Native goal read one resource pinned in its selected HTTPS peer profile. A separate grant authorizes the read. The guest checks the exact URI and text length before it delivers the reply and records its SHA-256. RV64 TCG, AMD64 TCG and AMD64 KVM verify both wire revisions and zero-frame local denials. [Native MCP resource](https://github.com/clavenar/core/blob/41f7a2878829a3ad6649a8e9142d8978205a5e09/docs/qemu-walkthroughs.md#read-an-approved-mcp-resource-over-native-https)
 
 ## 31. Clavenar Hosted: Linux implementation
 

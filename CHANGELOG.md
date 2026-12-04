@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Architecture draft 0.222 records the scoped Native MCP resource read and its required paired deployment checks through Core 0.11.160. [Native resource walkthrough](https://github.com/clavenar/core/blob/41f7a2878829a3ad6649a8e9142d8978205a5e09/docs/qemu-walkthroughs.md#read-an-approved-mcp-resource-over-native-https)
 - Architecture draft 0.221 and layout 0.197 record eight approved Native HTTPS peers, pinned MCP tools and arguments through Core 0.11.154, and the Core 0.11.148 Ubuntu recovery qualification. [Native networking](https://github.com/clavenar/core/blob/ea82d8a8232ea9d000f599b9ae48f32c2ddb53ee/docs/qemu-walkthroughs.md#select-an-https-peer-per-goal) · [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47436842451)
 - Architecture draft 0.220 and layout 0.196 record the Core 0.11.142 Ubuntu qualification and Hosted profile selection, archive review and staged worker recovery through Core 0.11.148. [Ubuntu evidence](https://github.com/clavenar/core/actions/runs/47428415014/attempts/2) · [Core source](https://github.com/clavenar/core/tree/2684096a)
 - Architecture draft 0.219 and layout 0.195 record the qualified classifier windows, the independent signed agreement run, the approved Hosted MCP resource and the pinned glibc runtime through Core 0.11.141. [Core source](https://github.com/clavenar/core/tree/18f5081b)
