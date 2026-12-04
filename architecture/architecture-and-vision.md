@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.218 — 4 December 2026**
+**Architecture and vision — draft 0.219 — 4 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -13,7 +13,7 @@
 
 Offline verification matched the same 34 release and SDK archives, with 57 native job receipts and eight VM snapshots per environment. The Ubuntu lab used nested KVM. Every VM recovered the queued WASI reply and a read-only journal under delegated Linux resource limits. A later replay used the original native WASI workers from all 13 retained SDK pairs on each reference native profile. Nine pairs produced the expected result. The four workers with exact-version checks refused the newer ABI before reading input. Both signed host reports recorded ext4 for native journal measurements. [Paired deployment verifier](https://github.com/clavenar/core/blob/ff0259f2/README.md#verify-one-deployment-revision) · [Original SDK worker checks](https://github.com/clavenar/core/blob/67aab2a1/tests/verify_deployment_release.py)
 
-The Core 0.11.123 paired Ubuntu run checked eleven Virtual recovery profiles, including QEMU microVM and Firecracker. Section 23 records the portable workloads and the scope of each run. [Verification by phase](#verification-by-phase)
+The Core 0.11.132 paired Ubuntu run checked eleven Virtual recovery profiles, including QEMU microVM and Firecracker, with a five-row classifier workload. Separate Ubuntu runners then reproduced the twelve-row result from signed replies. [Paired Ubuntu deployment](https://github.com/clavenar/core/actions/runs/47418318498) · [Distributed verification](https://github.com/clavenar/core/actions/runs/47424875992)
 
 Hosted retains approved input receipts through release switching and reissues the same approved bytes after rollback. The paired run checked same-schema switching and direct migrations from schemas 14 and 15 to schema 16. Each migration restored the approved pre-upgrade backup and reactivated the preserved upgraded ledger. The Hosted KVM profile retains the classifier result and measures guest CPU separately from Linux cgroup usage. The Core 0.10.202 GitHub runner independently checked systemd restart, backup recovery and guarded selection. [Hosted installation and recovery](https://github.com/clavenar/core/blob/bcc6a28c/README.md#switch-or-roll-back-an-installed-hosted-release) · [Hosted CI run](https://github.com/clavenar/core/actions/runs/47115470581)
 
@@ -1042,6 +1042,8 @@ The Core 0.11.123 Ubuntu qualification recovered the packaged compact classifier
 
 Core 0.11.129 and ABI 0.0.241 admit 16 KiB file-backed modules and 8 KiB of sealed input. The interpreter borrows passive data from the admitted module and charges fuel when the program copies bytes into live memory. Signed local runs read the same lookup entry beyond offset 16,000 across RV64, AMD64, Hosted Linux and Firecracker. [Portable module approval](https://github.com/clavenar/core/blob/2f89072d/README.md#build-a-distributable-rv64-elf) · [Native Wasm limits](https://github.com/clavenar/core/blob/2f89072d/docs/native-syscall-abi.md#console-and-timer-calls)
 
+The Core 0.11.132 Ubuntu qualification ran the compact classifier on five selected rows from a sealed feature file. Direct and firmware boots, Hosted Linux, Hosted Goal Machines and Firecracker produced the same 64-byte reply. Offline review checked that reply on eleven Virtual restores and confirmed 128 successive goals on each of RV64 TCG, AMD64 TCG and AMD64 KVM. The signed report includes emulated Unleashed SD publication, cold recovery and native MCP over GEM. [Paired Ubuntu deployment](https://github.com/clavenar/core/actions/runs/47418318498)
+
 The packaged classifier demonstrates local inference in QEMU and Linux. QEMU block statistics capture device work for reviewed publications and protected checkpoints. The sample compact commit writes 2 KiB and the extended commit writes 4 KiB. Read-only replay preserves the journal bytes. The paired verifier can also hold a checkpoint flush past the guest deadline, check the last confirmed state while the guest remains live, then release the flush and match the attempted receipt on a read-only reboot. Physical device overhead remains unmeasured. [Virtual device measurements](https://github.com/clavenar/core/blob/2bac515f/README.md#verify-one-deployment-revision) · [Hosted Wasm verification](https://github.com/clavenar/core/blob/64a288d3/README.md#verify-the-hosted-wasm-worker)
 
 Core 0.10.22 adds Wasm 64-bit integer intermediates and sealed stdin seeking, positioned reads and file status. The same fixtures pass on RV64, AMD64 and Hosted. File status reports the sealed type and byte count, with zero timestamps and filesystem identifiers. [WASI descriptor contract](https://github.com/clavenar/core/blob/bd0a8021f68c152111af961e445dffbc3adee140/docs/qemu-walkthroughs.md#evaluate-a-webassembly-function-in-an-external-elf)
@@ -1150,6 +1152,8 @@ Core 0.11.113 lets a signed plan pin the compressed native release and publisher
 Core 0.11.121 ran RV64 TCG and AMD64 KVM on separate GitHub-hosted Ubuntu runners using the original signed Core 0.11.112 archives. Each runner generated its own signing key. An offline review reconstructed the same merged report from both packages and matched the measured boots, releases, import inspections and exact typed reply. [Distributed native verification](https://github.com/clavenar/core/actions/runs/47402036369)
 
 Core 0.11.131 adds signed plans that assign consecutive classifier windows and pin each reply digest. Core 0.11.134 also accepts a plan that assigns each window to multiple distinct executors. The offline merge compares their verified reply bytes and reconstructs the scores in row order. [Distributed classifier windows](https://github.com/clavenar/core/blob/f14ec831/docs/qemu-walkthroughs.md#transfer-measured-shard-results)
+
+The distributed verification ran all three windows on separate RV64 TCG and AMD64 KVM runners using the original signed Core 0.11.132 archives. The reviewer verified six signed trials and matched their reconstructed 148-byte result against an independent calculation over twelve rows. [Distributed feature agreement](https://github.com/clavenar/core/actions/runs/47424875992)
 
 Core 0.10.7 supports version 5 plans that assign trials to named executors and require signed packages containing each report and its exact machine records. The coordinator verifies the plan's Ed25519 pins and reconstructs the results against its own approval of the input archive. Core 0.10.299 allows each executor to pin its QEMU executable. Core 0.10.300 also allows executor-specific firmware pins. Debian and an Ubuntu VM ran the same packaged WASI command using the same optical and USB release image under AMD64 KVM. Offline review reconstructed the eight trials from signed shards and matched the reply while retaining timing ranges by emulator and firmware. [Transfer and verify measured shards](https://github.com/clavenar/core/blob/a1a0a08e/docs/qemu-walkthroughs.md#transfer-measured-shard-results)
 
@@ -1650,6 +1654,8 @@ The 2025-11-25 MCP specification defines stdio and Streamable HTTP transports, n
 
 The 2026-07-28 revision provides per-request version and capability metadata, with HTTP headers that mirror the RPC method and tool name. Native HTTPS has an opt-in profile for the pinned search in this revision. [MCP 2026-07-28 transport](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) · [Mixed-version MCP fixture](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#exercise-mcp-2026-07-28)
 
+Core 0.11.138 uses the official Rust MCP SDK to serve one approved Hosted audit summary over stdio with the 2025-11-25 protocol. Every read uses the owner-authenticated control socket and rechecks the digest for the specified closed goal. An independent MCP client read the summary from the signed Linux package and confirmed that forgetting the goal withdraws access. [Hosted MCP resource](https://github.com/clavenar/core/blob/147e0901/README.md#read-an-approved-hosted-audit-through-mcp)
+
 ## 31. Clavenar Hosted: Linux implementation
 
 ### 31.1 Three deployment modes, one programming model
@@ -1725,7 +1731,7 @@ Use cgroups to enforce memory, process count and CPU bandwidth limits; a cumulat
 
 ### 31.4 Sandbox profiles and revocation
 
-The first Hosted backend starts with an operator-pinned static Linux ELF. The prototype uses Bubblewrap for isolated user, mount, PID and network namespaces and keeps the worker image read-only. General Linux programs need a defined runtime filesystem and the remaining controls below. WebAssembly and microVM backends have a separate delivery gate at H0.8. [Hosted delivery gates](#317-hosted-delivery-gates)
+The first Hosted backend starts with an operator-pinned static Linux ELF. It uses Bubblewrap for isolated user, mount, PID and network namespaces and keeps the worker image read-only. Core 0.11.141 also accepts an AMD64 glibc-linked program with its loader and named libraries pinned in the sandbox profile. The daemon mounts measured copies read-only and binds their digests to the execution policy. The signed Linux package ran GNU `wc` on a sealed input under a delegated cgroup. WebAssembly and microVM backends have a separate delivery gate at H0.8. [Hosted Linux runtime](https://github.com/clavenar/core/blob/18f5081b/README.md#run-a-glibc-linked-hosted-worker) · [Hosted delivery gates](#317-hosted-delivery-gates)
 
 - Construct a minimal read-only base filesystem and narrowly scoped writable workspace. Isolate mount, PID and network namespaces as appropriate. Drop unnecessary Linux capabilities, prevent privilege escalation, apply syscall filtering and supported mandatory filesystem restrictions, and close unnecessary inherited handles before executing untrusted code. Do not expose host container-engine sockets, raw devices, host credentials or arbitrary host paths.
 - Deny arbitrary network egress; allow only authenticated, authorized broker paths. A generic proxy or arbitrary URL fetch can bypass tool restrictions and must not be provided by default. Broker endpoints must be isolated from unrelated host services.
@@ -1794,6 +1800,8 @@ The H0.8 KVM profile starts a separately measured AMD64 native guest for the off
 The Hosted daemon can seal an approved publication as input to a second goal. Its input, checkpoint and downstream review preserve the original goal and approval digest. A later backup can carry the original publication manifest alongside an updated ledger. Offline verification checks both goal audits and the archived bytes. The installer records the current and previous release identities in one atomic selection. It can check the stopped ledger's supported schema before changing the service release. [Hosted publication handoff](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/README.md#feed-a-reviewed-publication-to-another-hosted-goal) · [Hosted release selection](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/README.md#switch-or-roll-back-an-installed-hosted-release)
 
 Hosted ledger schema 17 stores a measured model or MCP result before committing its charge and receipt. After a restart, the daemon can finish settling that saved result without reissuing the call. A dispatch with no durable result retains its reservation and remains unknown. [Hosted recovery](https://github.com/clavenar/core/blob/cb247ac1/ROADMAP.md#hosted)
+
+Local verification of the signed Core 0.11.139 package forced a restart while the final model and MCP receipt writes were blocked. Each provider received one call. The daemon recovered the result and charge from its ledger after the write resumed. The release verifier binds these observations to the manifest and the daemon, Wasm worker and broker digests. [Packaged recovery check](https://github.com/clavenar/core/blob/e62cd897/tests/verify_hosted_service.py)
 
 ## 32. Clavenar Virtual and Goal Machines
 

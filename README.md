@@ -10,15 +10,15 @@ This repository publishes the Clavenar architecture and engineering layout.
 
 ## Verified prototype
 
-The Core **0.11.123** paired qualification on Ubuntu 26.04 used
-`clv-abi` **0.0.238** and Linux Hosted **0.1.1**. It checked the signed
-packages and their upgrade from Core 0.11.112. [Ubuntu CI evidence](https://github.com/clavenar/core/actions/runs/47405194297)
+The Core **0.11.132** paired qualification on Ubuntu 26.04 used
+`clv-abi` **0.0.242** and Linux Hosted **0.1.1**. It checked the signed
+packages and their upgrade from Core 0.11.123. [Ubuntu CI evidence](https://github.com/clavenar/core/actions/runs/47418318498)
 
 | Deployment | Verified behavior |
 | --- | --- |
 | Native | The verifier checked the policy and network rosters on RV64 TCG, AMD64 TCG and AMD64 KVM, four Native upgrade paths, and an SD publication and recovery on the emulated HiFive Unleashed. |
 | Hosted | The installed Linux service passed its upgrade and rollback checks. The approved WASI file command ran through Hosted Wasm and the QEMU KVM and Firecracker Goal Machine profiles. |
-| Virtual | All eleven profiles recovered the packaged compact classifier's typed reply and import inspection. They include direct QEMU, U-Boot, AMD64 optical and USB UEFI, QEMU microVM and Firecracker. |
+| Virtual | All eleven profiles recovered the same five-row classifier reply and import inspection. They include direct QEMU, U-Boot, AMD64 optical and USB UEFI, QEMU microVM and Firecracker. |
 
 The verifier ties the three packages to one source revision and ABI.
 Offline review checks the signed report against the exact release and
