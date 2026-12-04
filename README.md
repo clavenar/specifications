@@ -10,19 +10,19 @@ This repository publishes the Clavenar architecture and engineering layout.
 
 ## Verified prototype
 
-The Ubuntu 26.04 paired qualification used Core **0.10.394**, shared
-`clv-abi` **0.0.234** and Linux Hosted **0.1.1**. It checked the signed
-packages and their upgrade from 0.10.371. [Qualification results](https://github.com/clavenar/core/blob/main/ROADMAP.md#core-010394-paired-qualification)
+The Core **0.11.123** paired qualification on Ubuntu 26.04 used
+`clv-abi` **0.0.238** and Linux Hosted **0.1.1**. It checked the signed
+packages and their upgrade from Core 0.11.112. [Ubuntu CI evidence](https://github.com/clavenar/core/actions/runs/47405194297)
 
 | Deployment | Verified behavior |
 | --- | --- |
-| Native | RV64 TCG, AMD64 TCG and AMD64 KVM each passed 154 policy and 222 network cases. The paired verifier checked four Native upgrade paths and the required ABI versions. |
-| Hosted | The paired check exercised the installed Linux service and its upgrade and rollback. Hosted Wasm and Hosted KVM ran the approved scoring workloads. |
-| Virtual | All eight profiles recovered audited WASI import inspections and queued replies. The profiles cover direct QEMU, U-Boot and AMD64 optical and USB UEFI. |
+| Native | The verifier checked the policy and network rosters on RV64 TCG, AMD64 TCG and AMD64 KVM, four Native upgrade paths, and an SD publication and recovery on the emulated HiFive Unleashed. |
+| Hosted | The installed Linux service passed its upgrade and rollback checks. The approved WASI file command ran through Hosted Wasm and the QEMU KVM and Firecracker Goal Machine profiles. |
+| Virtual | All eleven profiles recovered the packaged compact classifier's typed reply and import inspection. They include direct QEMU, U-Boot, AMD64 optical and USB UEFI, QEMU microVM and Firecracker. |
 
 The verifier ties the three packages to one source revision and ABI.
-Offline review checks the signed reports against the exact release and
-predecessor archives. [Ubuntu CI evidence](https://github.com/clavenar/core/actions/runs/47264366417)
+Offline review checks the signed report against the exact release and
+predecessor archives. [Deployment profiles and verification](https://github.com/clavenar/core/blob/main/ROADMAP.md#reference-deployment-profiles)
 
 ## Earlier RV64 evidence
 

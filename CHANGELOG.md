@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Architecture draft 0.218 and layout 0.194 align the deployment overview, document classifier window agreement and Hosted schema 17 recovery, and update the RV64 stack reference.
+- Architecture draft 0.217 and layout 0.193 record the Core 0.11.123 Ubuntu classifier recovery and the 16 KiB file-backed Wasm and 8 KiB sealed input limits through Core 0.11.129. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47405194297) · [Core source](https://github.com/clavenar/core/tree/2f89072d)
 - Architecture draft 0.216 and layout 0.192 record eleven Virtual restores, separate signed CI executors and compact inference over sealed WASI files through Core 0.11.122. [Core source](https://github.com/clavenar/core/tree/c2874936)
 - Architecture draft 0.211 and layout 0.187 record the qualified SD boot, writable journals and managed publication handoffs through Core 0.11.58. [Core source](https://github.com/clavenar/core/tree/5a5151bf)
 - Architecture draft 0.210 and layout 0.186 record standard SIMD scoring, the measured Unleashed SD and Ethernet paths, and recovery of a signed read-only journal through Core 0.11.46. [Core source](https://github.com/clavenar/core/tree/f161dcd7)
