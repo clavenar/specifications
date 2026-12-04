@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Architecture draft 0.220 and layout 0.196 record the Core 0.11.142 Ubuntu qualification and Hosted profile selection, archive review and staged worker recovery through Core 0.11.148. [Ubuntu evidence](https://github.com/clavenar/core/actions/runs/47428415014/attempts/2) · [Core source](https://github.com/clavenar/core/tree/2684096a)
 - Architecture draft 0.219 and layout 0.195 record the qualified classifier windows, the independent signed agreement run, the approved Hosted MCP resource and the pinned glibc runtime through Core 0.11.141. [Core source](https://github.com/clavenar/core/tree/18f5081b)
 - Architecture draft 0.218 and layout 0.194 align the deployment overview, document classifier window agreement and Hosted schema 17 recovery, and update the RV64 stack reference.
 - Architecture draft 0.217 and layout 0.193 record the Core 0.11.123 Ubuntu classifier recovery and the 16 KiB file-backed Wasm and 8 KiB sealed input limits through Core 0.11.129. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47405194297) · [Core source](https://github.com/clavenar/core/tree/2f89072d)

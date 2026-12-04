@@ -10,19 +10,25 @@ This repository publishes the Clavenar architecture and engineering layout.
 
 ## Verified prototype
 
-The Core **0.11.132** paired qualification on Ubuntu 26.04 used
+The Core **0.11.142** paired qualification on Ubuntu 26.04 used
 `clv-abi` **0.0.242** and Linux Hosted **0.1.1**. It checked the signed
-packages and their upgrade from Core 0.11.123. [Ubuntu CI evidence](https://github.com/clavenar/core/actions/runs/47418318498)
+packages and their upgrade from Core 0.11.132. [Ubuntu CI evidence](https://github.com/clavenar/core/actions/runs/47428415014/attempts/2)
 
 | Deployment | Verified behavior |
 | --- | --- |
 | Native | The verifier checked the policy and network rosters on RV64 TCG, AMD64 TCG and AMD64 KVM, four Native upgrade paths, and an SD publication and recovery on the emulated HiFive Unleashed. |
-| Hosted | The installed Linux service passed its upgrade and rollback checks. The approved WASI file command ran through Hosted Wasm and the QEMU KVM and Firecracker Goal Machine profiles. |
+| Hosted | The installed service passed the schema 16 to 17 upgrade and rollback. It recovered a settled model reply and an MCP reply after restart, with one call to each provider. The approved WASI file command ran through Hosted Wasm and both Goal Machine profiles. |
 | Virtual | All eleven profiles recovered the same five-row classifier reply and import inspection. They include direct QEMU, U-Boot, AMD64 optical and USB UEFI, QEMU microVM and Firecracker. |
 
 The verifier ties the three packages to one source revision and ABI.
 Offline review checks the signed report against the exact release and
 predecessor archives. [Deployment profiles and verification](https://github.com/clavenar/core/blob/main/ROADMAP.md#reference-deployment-profiles)
+
+Local verification of the signed Hosted package through Core **0.11.148**
+covered sandbox profile selection, archive review and handoff, and
+recovery of a finished worker from an approved backup. The installed
+service also passed the ledger schema 17 to 18 upgrade and rollback.
+[Hosted verification](https://github.com/clavenar/core/blob/2684096a/ROADMAP.md#hosted)
 
 ## Earlier RV64 evidence
 
