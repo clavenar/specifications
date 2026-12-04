@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.210 — 4 December 2026**
+**Architecture and vision — draft 0.211 — 4 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1022,7 +1022,9 @@ The Core 0.11.12 Ubuntu qualification ran the quantized SIMD classifier with 256
 
 Core 0.11.19 supports the 236 fixed-width WebAssembly SIMD instructions within the interpreter's existing memory and fuel limits. The quantized dot product and the floating-point model can use SSE2 on AMD64 and RVV at 128 or 256 bits on RV64. The standard floating-point SIMD command uses the same ordered reduction as the packaged model. Signed local runs matched the reference scores on Native and Hosted. [Portable scoring models](https://github.com/clavenar/core/blob/e6fca606/docs/qemu-walkthroughs.md#run-a-quantized-linear-model)
 
-The emulated HiFive Unleashed boots the signed RV64 image from SD through SPL, the OpenSBI and U-Boot FIT, and Extlinux. The kernel checks both GPTs, can expose a sealed card input to a portable command and can restore an approved, read-only RamFS tree. Core 0.11.46 confirms the signed journal digest, generation and revision before a managed goal. The `inspect-tree` goal also checks the restored journal through the shell's durable status command. Physical board validation remains open. [HiFive Unleashed SD launch](https://github.com/clavenar/core/blob/f161dcd7/README.md#assemble-a-hifive-unleashed-sd-image)
+The emulated HiFive Unleashed boots the signed RV64 image from SD through SPL, the OpenSBI and U-Boot FIT, and Extlinux. The kernel checks both GPTs and can expose a sealed card input to a portable command. The Core 0.11.47 Ubuntu qualification measured QEMU's single-threaded TCG setting for the five-hart guest. Offline verification checked all six signed release archives, eight Virtual restores and a fresh SD launch that returned the qualified classifier result. [HiFive Unleashed SD launch](https://github.com/clavenar/core/blob/5a5151bf/README.md#assemble-a-hifive-unleashed-sd-image) · [Ubuntu qualification](https://github.com/clavenar/core/actions/runs/47335119692)
+
+Core 0.11.58 supports reviewed RamFS publications on writable SD journals. Managed launches check the private image against the signed media, retain the committed tree for owner approval and can use it to seed a successor from the same bundle. A read-only handoff measures the private GPT layout and checks the recovered journal through the durable status command. Local QEMU checks recovered the last confirmed generation after an interrupted slot write and inspected an approved SD publication through AMD64 VirtIO under KVM. Physical board validation remains open. [SD persistence](https://github.com/clavenar/core/blob/5a5151bf/ROADMAP.md#persistence-release-qualification)
 
 The packaged classifier demonstrates local inference in QEMU and Linux. QEMU block statistics capture device work for reviewed publications and protected checkpoints. The sample compact commit writes 2 KiB and the extended commit writes 4 KiB. Read-only replay preserves the journal bytes. The paired verifier can also hold a checkpoint flush past the guest deadline, check the last confirmed state while the guest remains live, then release the flush and match the attempted receipt on a read-only reboot. Physical device overhead remains unmeasured. [Virtual device measurements](https://github.com/clavenar/core/blob/2bac515f/README.md#verify-one-deployment-revision) · [Hosted Wasm verification](https://github.com/clavenar/core/blob/64a288d3/README.md#verify-the-hosted-wasm-worker)
 

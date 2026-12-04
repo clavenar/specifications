@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.186\
+**Document revision:** 0.187\
 **Date:** 4 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.46 and `clv-abi` 0.0.237. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.58 and `clv-abi` 0.0.237. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,14 +45,15 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. The Ubuntu Core 0.11.12 qualification verified these deployment paths and eight Virtual restores, including RV64 vector state. [Core 0.11.46 source](https://github.com/clavenar/core/tree/f161dcd7) · [Deployment qualification](https://github.com/clavenar/core/actions/runs/47307087229)
+These entry points cover both native targets and the Linux, Wasm and KVM Hosted profiles. The Ubuntu Core 0.11.47 qualification included eight Virtual restores and a fresh HiFive Unleashed SD launch from the signed report. [Core 0.11.58 source](https://github.com/clavenar/core/tree/5a5151bf) · [Deployment qualification](https://github.com/clavenar/core/actions/runs/47335119692)
 
 | Concern | Entry points |
 | --- | --- |
 | Native CPU support | `native/kernel/src/arch/riscv64/` and `native/kernel/src/arch/amd64/` own boot and traps. `native/kernel/src/scheduler/deadline.rs` selects deadlines for both. |
 | RV64 firmware description | `native/kernel/portable/src/fdt.rs` validates RAM and device properties. `native/kernel/src/arch/riscv64/devicetree.rs` binds the boot hart’s console, PLIC, RTC and VirtIO transports to their firmware mappings. |
 | Devices and recovery | `native/kernel/src/drivers/virtio/` selects MMIO or PCI. `native/kernel/src/boot_storage.rs` restores journals and `native/kernel/src/network.rs` supervises `netd` recovery. |
-| HiFive Unleashed devices | `native/kernel/src/drivers/spi_sd.rs` reads card sectors. The portable `gpt.rs` and `fat16.rs` validate boot partitions and input. `boot_storage.rs` restores a read-only SD tree journal. `drivers/gem.rs` and `drivers/gem/dma.rs` probe the Ethernet PHY and measure local loopback. |
+| HiFive Unleashed devices | `native/kernel/src/drivers/spi_sd.rs` reads and writes card sectors. The portable `gpt.rs` and `fat16.rs` validate boot partitions and input. `boot_storage.rs` restores SD trees. `drivers/virtio/block/sd_target.rs` adapts the SD partition to the shared journal writer. `drivers/gem.rs` and `drivers/gem/dma.rs` probe the PHY and measure Ethernet loopback. |
+| SD journal handoff | `platforms/qemu-riscv64-virt/unleashed_sd.py` builds and verifies the signed image, derives a private read-only layout and checks changes to a writable copy. `machine_lease.py` admits the seed and retains the verified journal for owner review. |
 | QEMU and Goal Machines | `platforms/qemu-riscv64-virt/host_bridge.py` launches either target. `boot_bundle.py` resolves boot inputs and verifies release metadata against the checksum manifest. `machine_lease.py`, `machine_resources.py` and `machine_record.py` handle leases, Linux cgroup limits and owner-side recovery. `uefi_media.py` verifies the kernel, archive and loaders inside the AMD64 ISO. |
 | Release archives and approvals | `xtask/release_archive.py` packs and stages releases. `platforms/qemu-riscv64-virt/bundle_archive.py` handles bounded extraction for the Native launcher and both packagers. `release_qualification.py` authenticates paired reports. `release_withdrawals.py` verifies signed exclusions by release manifest digest. |
 | Offline VM snapshots | `platforms/qemu-riscv64-virt/machine_snapshot.py` saves and restores suspended goals or queued WASI replies using QMP file migration. Its archive can retain the measured QEMU executable, boot and firmware inputs, and WASI inspection evidence. `host_bridge.py snapshot` exposes the operator command. `tests/verify_deployment_release.py` retains and reviews the results. |
