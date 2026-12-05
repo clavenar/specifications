@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.239 — 5 December 2026**
+**Architecture and vision — draft 0.240 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -647,7 +647,11 @@ Core 0.11.231 admits Confidential WASI workloads in Hosted QEMU KVM and Firecrac
 
 Core 0.11.233 and ABI 0.0.259 add Secret Native goals and files. Secret goals keep local input and output in guest memory and deny all checkpoint launches before journal writes. Core 0.11.234 supports the Secret label in a volatile Hosted Linux Wasm sandbox. Core 0.11.235 adds managed Secret search and WASI execution, with classified boot input staged in a sealed Linux memory file. [Native Secret goals](https://github.com/clavenar/core/blob/c08e2a7e07899c5a293d7fb8038ac31ebdc948d0/docs/qemu-walkthroughs.md#keep-a-native-secret-goal-in-ram) · [Hosted Secret goals](https://github.com/clavenar/core/blob/b4a5b5aa8c150469f5a4f7ccee7978f508c2bc59/README.md#keep-a-hosted-secret-goal-in-memory)
 
-The Internal profile needs enforcement across children, IPC recipients, inference, tools, logs and artifact export. Decline a workload if a required channel cannot enforce its label. Finer tracking and explicit declassification need separate evidence under the threat model.
+Core 0.11.236 admits Internal goals in Hosted Linux with a pinned inference definition. Ledger schema 25 preserves the label and measured model receipts. The daemon denies MCP effects and publication, and requires explicit collection of protected results. [Hosted Internal goals](https://github.com/clavenar/core/blob/f652044b06939f434e40aa30cb2f1694ccfbe56a/README.md#restrict-a-hosted-goal-to-approved-inference)
+
+Core 0.11.238 and ABI 0.0.260 add Internal Native goals and RamFS files. The kernel admits the one-use model plan under an explicit grant and pinned HTTPS peer. Output protection applies to console, IPC replies and result audits. Core 0.11.239 preserves the label in local search and approved model checkpoints. RV64 TCG, AMD64 TCG and AMD64 KVM recovered saved model receipts through the protected collection path without another provider request. [Native Internal goals](https://github.com/clavenar/core/blob/6369959f3ba4c6c1685a8c14c06268fdb57e0635/docs/qemu-walkthroughs.md#restrict-a-native-goal-to-approved-inference)
+
+Decline a workload if a required channel cannot enforce its label. Finer tracking and explicit declassification need separate evidence under the threat model.
 
 ## 16. Human approval and prompt-injection containment
 
