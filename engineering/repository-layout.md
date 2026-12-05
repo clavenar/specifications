@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.219\
+**Document revision:** 0.220\
 **Date:** 5 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.268 and `clv-abi` 0.0.265. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.274 and `clv-abi` 0.0.267. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.258 Ubuntu qualification checked eleven Virtual restores, 161 Native policy cases, 256 Native network cases and the managed Secret lifecycle on four VM profiles. [Core 0.11.268 source](https://github.com/clavenar/core/tree/fa465f01cb3b7887e0fb45f88c57de248cce3b2f) · [Ubuntu qualification](https://github.com/clavenar/core/actions/runs/47516121219)
+These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.258 Ubuntu qualification checked eleven Virtual restores, 161 Native policy cases, 256 Native network cases and the managed Secret lifecycle on four VM profiles. [Core 0.11.274 source](https://github.com/clavenar/core/tree/ba523ff372c5bc34c20609c77a4d57ae5163e310) · [Ubuntu qualification](https://github.com/clavenar/core/actions/runs/47516121219)
 
 | Concern | Entry points |
 | --- | --- |
@@ -63,6 +63,7 @@ These entry points cover both native targets and the Linux, Wasm, QEMU KVM and F
 | Native SDK | `xtask/native_sdk.py` packages `userspace/libclv`, the shared crates, examples and linker scripts. Both native bundles carry the same source archive. The native upgrade check runs the exact earlier SDK probe when the ABI is unchanged and exercises the earlier reader, stager and reviewer on compatible releases. |
 | Native syscall boundary | `native/kernel/src/syscall/mod.rs` dispatches syscalls for both architectures. Under `syscall/`, `goal_query.rs` translates status, budget and audit views to result registers or user buffers. `network.rs` handles network syscalls. |
 | Native launch handles | `scheduler.rs` sets the child's startup arguments. `fs/ramfs/handles.rs` validates and maps the requested files and directories. `scheduler/pipe.rs` resolves the child and parent endpoints and wakes the waiting peer. |
+| Native writable-page limits | `native/kernel/src/scheduler/goal.rs` counts live pages and checks new admissions. `scheduler/goal/checkpoint.rs` retains the limit across local search recovery. `machine_checkpoint.py` checks the same limit on Virtual handoff. |
 | Goal egress | `native/kernel/src/scheduler/goal.rs` holds the native policy and handles broker requests. Its `goal/` modules check HTTPS and checkpoint admission. `platforms/qemu-riscv64-virt/machine_goal.py` records the policy confirmed by the guest. `hosted/clavenard/src/goals/effects.rs` checks Hosted provider admission. |
 | Native HTTPS over TAP | `native_tap.py` opens the owner-configured device. `machine_goal.py` checks the configured model token ceiling and the settled charge. `machine_checkpoint_backup.py` archives and restores terminal MCP and model receipts and retained pending journals for offline inspection under the measured peer policy. [Managed Native checkpoint walkthrough](https://github.com/clavenar/core/blob/149da77ad17581d551b0d32cbb0b8b570f9ec2fd/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call) |
 | Portable workloads | `crates/clv-wasm/` validates and runs Wasm. `wasi.rs` implements sealed streams and command imports. Its `wasi/preopen.rs` exposes scoped read-only directories and files. `native/kernel/portable/src/cpio.rs` decodes the archive for Native and Hosted. `float.rs` and `simd/` implement scalar and packed arithmetic. `math.rs` implements bounded dot-product imports. `userspace/portable/linear_score.rs` evaluates models from sealed stdin or named files, with the two-layer integer model in `quantized_network.rs`. |

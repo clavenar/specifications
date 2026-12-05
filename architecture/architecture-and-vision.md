@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.247 — 5 December 2026**
+**Architecture and vision — draft 0.248 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -834,6 +834,8 @@ QEMU checks supervisor memory isolation on a writable marker initialized after p
 For Phase 7, the owner can set a shared CPU allowance with `goal create --cpu-ms N`. The RV64 scheduler charges user-mode execution across ordinary children, the agent and helpers. It shortens a member's next timer slice based on the remaining allowance and gives a positive CPU slice at least 64 ticks of lead on QEMU virt to cover SBI timer setup and return to user mode. An earlier goal or service deadline can shorten the slice. At goal exhaustion the kernel cancels all live members before syscall dispatch. Cancellation releases grants and discards staged changes. The owner reads the used, maximum and remaining milliseconds in `goal budget` and the reason in `goal status`. QEMU verifies that blocked and suspended tasks spend no CPU time, and that a helper can exhaust the shared allowance without a syscall. [Limit goal CPU time](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#limit-goal-cpu-time)
 
 The optional `--helper-cpu-ms N` allowance accumulates across all delegated launches. Helper execution charges both counters. At helper exhaustion the kernel cancels live helpers, returns their unused reply reservations and audits later delegation refusals. The parent can collect `helper-cpu-budget` in the helper's typed wait result. QEMU verifies one collection by the shell after close and one by an agent that made its own delegation. The agent and ordinary children can continue using the goal balance. If both limits are exhausted together, the goal-wide cancellation takes precedence. QEMU verifies the 1 ms cutoff and whole-goal precedence at instruction clock shifts 0 and 3. It also checks an audited refusal with space for another launch and the resumed agent's successful file read. [Limit CPU time for delegated helpers](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#limit-cpu-time-for-delegated-helpers)
+
+Core 0.11.271 counts private writable stack and data pages for live Native goal members and reports the delegated helper subset. Core 0.11.272 lets the owner set a shared ceiling with `goal create --writable-pages N`. The kernel checks the requested pages before admitting a child or issuing startup grants. Finished members release their allowance for later work. Core 0.11.273 retains the ceiling across local search checkpoint recovery and checks the receiving task's footprint before advancing the journal. Both restore directions pass on RV64 and AMD64. [Native writable pages](https://github.com/clavenar/core/blob/e57211caad02f0bab61d270239ff45ad4768e9ea/docs/native-syscall-abi.md#live-writable-pages)
 
 The live and saved budget views show used, limit and remaining bytes for the whole goal and its helpers. A helper read charges both allowances. QEMU runs an 18-byte helper read, a denied helper read and an 18-byte agent read. The final balances show 36 of 54 bytes used for the goal and 18 of 18 used for helpers. [Inspect RamFS read balances](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#inspect-ramfs-read-balances)
 
@@ -1819,6 +1821,8 @@ The daemon owns the goal policy, lifecycle, provider budgets, event watches and 
 
 Core 0.11.267 lets a child select an exact sealed input grant from its supervisor. Revocation drains the children using that grant and preserves independent siblings. Ledger schema 33 records the source grant ID and input digest. Core 0.11.268 lets the owner supply the identical bytes after restart and restores the source grant and its queued child grants atomically with their original IDs. [Hosted delegation and recovery](https://github.com/clavenar/core/blob/fa465f01cb3b7887e0fb45f88c57de248cce3b2f/hosted/clavenard/src/goals/hierarchy.rs)
 
+Core 0.11.269 applies the same delegation to read-only workspace archives for approved Linux profiles. It validates the archive before child admission and restores the exact sealed bytes. Core 0.11.270 adds signed evidence for the original grant IDs, CPU settlement and archive recovery. [Hosted archive qualification](https://github.com/clavenar/core/blob/c10bb0f1fd6f82a7335d8bfa0d66c2f8ef459554/ROADMAP.md#hosted)
+
 | Abstraction | Hosted implementation | Native implementation |
 |---|---|---|
 | Goal identity | Trusted daemon record linked to isolated resources | Kernel-managed goal handle plus runtime metadata |
@@ -2054,6 +2058,8 @@ clv goal run --isolation vm review-project.yaml
 Commands are proposed CLI contracts. Distinguish logical agent checkpoints, filesystem snapshots and full VM checkpoints (RAM, vCPU and supported device state). Full VM restore requires compatible VMM/guest/platform state, quiescence of devices and defined behavior for outstanding host requests. Before resuming, re-establish authorization, reconcile in-flight effects, revoke obsolete session handles and restore only the remaining budget from a trusted host account. Never restore host spending limits from a guest snapshot. Migration and warm pools are later optimizations; wipe prior guest data, session identity and mutable resources before reusing a machine.
 
 Core 0.10.23 verifies a full-machine QEMU snapshot for a single-vCPU guest with offline egress, no NIC, no host service transport and no block device. The verifier terminates the source guest, restores the same suspended child and RamFS contents, then resumes the child under its original egress policy. RV64 TCG, AMD64 TCG and AMD64 KVM pass on one Linux host. Core 0.10.25 can retain the kernel, VM state and measured QEMU runtime in a private directory. Independent restore checks their hashes against an approved manifest digest and compares the new runtime before loading the snapshot. [Retained offline snapshot](https://github.com/clavenar/core/blob/b704928295f91549f2514afe7dd454680531e47a/docs/qemu-walkthroughs.md#verify-an-offline-vm-snapshot) [Offline snapshot experiment](https://github.com/clavenar/core/blob/a70d86fcdbf21c790e1a678110980489051b43f5/docs/qemu-walkthroughs.md#verify-an-offline-vm-snapshot)
+
+Core 0.11.274 carries the guest writable-page ceiling through the Virtual V0.6 logical checkpoint handoff. The launcher binds it to the retained pause and checks the resumed guest's budget before confirming completion. Read-only inspection leaves the claim available. The launcher refuses an older guest before it can claim a capped record. [Capped checkpoint handoff](https://github.com/clavenar/core/blob/ba523ff372c5bc34c20609c77a4d57ae5163e310/docs/qemu-walkthroughs.md#keep-the-original-writable-page-ceiling)
 
 ### 32.6 Virtual delivery gates
 
