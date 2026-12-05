@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.240 — 5 December 2026**
+**Architecture and vision — draft 0.241 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -645,11 +645,17 @@ Core 0.11.227 and ABI 0.0.258 add the Confidential label to volatile RamFS files
 
 Core 0.11.231 admits Confidential WASI workloads in Hosted QEMU KVM and Firecracker Goal Machines. The daemon verifies the protected result received on a private anonymous pipe. The closed audit preserves the input, boot, import and result digests. Ledger schema 24 preserves the machine receipt. Core 0.11.232 compares these two profiles with Hosted Linux and the three Native profiles in paired qualification. [Hosted Goal Machine profile](https://github.com/clavenar/core/blob/cc3adc0dd48a7a93ec0606f5b695c42725bbd3ec/README.md#classify-a-hosted-wasm-goal-as-confidential) · [Paired qualification](https://github.com/clavenar/core/blob/237783d73b88659bc525a5b25aabf33f1d471e04/ROADMAP.md#v08-hardening)
 
+The Core 0.11.237 Ubuntu qualification and offline review matched the Confidential classifier result across all six profiles and confirmed protected completion. The same run verified eleven Virtual restores and the Hosted schema 22-to-25 migration and rollback. [Ubuntu paired qualification](https://github.com/clavenar/core/actions/runs/47503166785)
+
 Core 0.11.233 and ABI 0.0.259 add Secret Native goals and files. Secret goals keep local input and output in guest memory and deny all checkpoint launches before journal writes. Core 0.11.234 supports the Secret label in a volatile Hosted Linux Wasm sandbox. Core 0.11.235 adds managed Secret search and WASI execution, with classified boot input staged in a sealed Linux memory file. [Native Secret goals](https://github.com/clavenar/core/blob/c08e2a7e07899c5a293d7fb8038ac31ebdc948d0/docs/qemu-walkthroughs.md#keep-a-native-secret-goal-in-ram) · [Hosted Secret goals](https://github.com/clavenar/core/blob/b4a5b5aa8c150469f5a4f7ccee7978f508c2bc59/README.md#keep-a-hosted-secret-goal-in-memory)
 
 Core 0.11.236 admits Internal goals in Hosted Linux with a pinned inference definition. Ledger schema 25 preserves the label and measured model receipts. The daemon denies MCP effects and publication, and requires explicit collection of protected results. [Hosted Internal goals](https://github.com/clavenar/core/blob/f652044b06939f434e40aa30cb2f1694ccfbe56a/README.md#restrict-a-hosted-goal-to-approved-inference)
 
 Core 0.11.238 and ABI 0.0.260 add Internal Native goals and RamFS files. The kernel admits the one-use model plan under an explicit grant and pinned HTTPS peer. Output protection applies to console, IPC replies and result audits. Core 0.11.239 preserves the label in local search and approved model checkpoints. RV64 TCG, AMD64 TCG and AMD64 KVM recovered saved model receipts through the protected collection path without another provider request. [Native Internal goals](https://github.com/clavenar/core/blob/6369959f3ba4c6c1685a8c14c06268fdb57e0635/docs/qemu-walkthroughs.md#restrict-a-native-goal-to-approved-inference)
+
+Core 0.11.241 carries Internal classification through managed Native checkpoint inspection, resume, cancellation and reconciliation. Core 0.11.242 seals approved WASI stdin and file archive entries with the Internal RamFS label before execution. The measured result remains protected in the machine receipt. [Managed Native Internal goals](https://github.com/clavenar/core/blob/5169fc68a7a18920cdd4bf841e5d5c728116b114/docs/qemu-walkthroughs.md#restrict-a-native-goal-to-approved-inference)
+
+Core 0.11.243 protects Hosted Internal model decisions in standard receipts and closed audits. Ledger schema 26 adds a salted commitment to the exact model operations in new Internal checkpoints. The private ledger holds the salt through backup and restore, and the owner can explicitly inspect earlier protected manifests. Core 0.11.246 checks that policy through signed Hosted recovery qualification. [Hosted Internal recovery](https://github.com/clavenar/core/blob/1d98cde04dc94aff7ca548b654dfa9413955f376/README.md#restrict-a-hosted-goal-to-approved-inference)
 
 Decline a workload if a required channel cannot enforce its label. Finer tracking and explicit declassification need separate evidence under the threat model.
 

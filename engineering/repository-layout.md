@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.212\
+**Document revision:** 0.213\
 **Date:** 5 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.239 and `clv-abi` 0.0.260. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.246 and `clv-abi` 0.0.260. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.221 Ubuntu qualification recovered the same approved classifier window on eleven Virtual profiles, including AMD64 QEMU microVM and Firecracker. [Core 0.11.239 source](https://github.com/clavenar/core/tree/6369959f3ba4c6c1685a8c14c06268fdb57e0635) · [Deployment qualification](https://github.com/clavenar/core/actions/runs/47493029142/attempts/1)
+These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.237 Ubuntu qualification checked eleven Virtual restores, including AMD64 QEMU microVM and Firecracker. It matched the Confidential classifier result across Native and Hosted profiles. [Core 0.11.246 source](https://github.com/clavenar/core/tree/1d98cde04dc94aff7ca548b654dfa9413955f376) · [Deployment qualification](https://github.com/clavenar/core/actions/runs/47503166785)
 
 | Concern | Entry points |
 | --- | --- |
