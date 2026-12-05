@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.226 — 5 December 2026**
+**Architecture and vision — draft 0.227 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -404,6 +404,8 @@ Potential optimization targets are deadline attainment, goal completion rate, co
 Model inference does not belong in privileged kernel code. Define a provider-independent inference service with bounded requests, asynchronous responses, model capabilities and trusted usage reporting.
 
 Core 0.11.171 adds one approved model plan over Native HTTPS. The goal grants one exchange to a configured peer and model. The user-space service checks that Ollama reports local-only mode and submits a fixed planning prompt. The reply contains the search or skip decision and the reported token usage. Signed RV64 and AMD64 builds reached a local Ollama instance through an approved TLS endpoint. Both returned search with 55 prompt tokens and 10 generated tokens. [Native model plan walkthrough](https://github.com/clavenar/core/blob/622689e23e4302f619bbae84b635861e00dc11f6/docs/qemu-walkthroughs.md#ask-for-a-native-model-plan)
+
+Core 0.11.172 saves the Native model decision and reported usage in a Phase 14 checkpoint. The record pins the peer, model and fixed inference request. Signed RV64 and AMD64 builds each sent one decision request to local Ollama and recovered the other architecture's decision on a read-only cold boot. The QEMU cases verify that an interrupted request stays pending and that a replacement requires the current terminal generation. [Native checkpoint ABI](https://github.com/clavenar/core/blob/cc5a9878e03cf71b21df2f3592663a5361b7a539/docs/native-syscall-abi.md#native-mcp-checkpoint) · [Native network cases](https://github.com/clavenar/core/blob/cc5a9878e03cf71b21df2f3592663a5361b7a539/tests/native_network_cases.txt)
 
 | Deployment | Role |
 |---|---|
@@ -1012,7 +1014,7 @@ The Core 0.11.162 Ubuntu qualification passed the Native matrix and both directi
 
 The Core 0.11.164 Ubuntu qualification extends the matrix to 235 network cases. It includes a controlled initial checkpoint flush timeout, zero network dispatch and an unknown outcome on cold recovery. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47453686420)
 
-Core 0.11.167 requires 240 network cases. The new cases cover resource checkpoint recovery on both MCP revisions, generation-checked replacement and a pinned external worker's RPC error. The paired verifier can retain the two resource journals and verify their offline backups against the approved reply and measured peer policy. [Resource recovery roster](https://github.com/clavenar/core/blob/427890520edb7acb2b086a6b1613092d03b18b0d/tests/native_network_cases.txt)
+Core 0.11.167 qualifies 240 network cases on Ubuntu. They include resource checkpoint recovery on both MCP revisions, generation-checked replacement and a pinned external worker's RPC error. Offline paired verification checked both resource journal backups against the approved reply and measured peer policy. [Resource recovery roster](https://github.com/clavenar/core/blob/427890520edb7acb2b086a6b1613092d03b18b0d/tests/native_network_cases.txt) · [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47457308191)
 
 Core 0.10.105 preserves RV64 single- and double-precision floating-point state through syscalls and preemption. QEMU verifies a switch between two tasks, clearing the registers on relaunch and boot with integer extensions. Core 0.10.106 and ABI 0.0.210 publish the enabled RV64 F and D and AMD64 SSE2 capabilities through the native probe. Core 0.10.107 also passes the full 153-case policy roster on RV64 TCG, AMD64 TCG and AMD64 KVM. [Native CPU feature query](https://github.com/clavenar/core/blob/f002d18045b99bca339becf1756f150618ebaf0e/docs/native-syscall-abi.md#rv64-floating-point-state) · [Native policy verifier](https://github.com/clavenar/core/blob/8a325212346bfceec70e7c2fc32b6646e226ec15/tests/verify_native_policy.py)
 
