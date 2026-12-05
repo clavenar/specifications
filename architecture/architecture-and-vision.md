@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.249 — 5 December 2026**
+**Architecture and vision — draft 0.250 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1826,6 +1826,10 @@ The daemon owns the goal policy, lifecycle, provider budgets, event watches and 
 Core 0.11.267 lets a child select an exact sealed input grant from its supervisor. Revocation drains the children using that grant and preserves independent siblings. Ledger schema 33 records the source grant ID and input digest. Core 0.11.268 lets the owner supply the identical bytes after restart and restores the source grant and its queued child grants atomically with their original IDs. [Hosted delegation and recovery](https://github.com/clavenar/core/blob/fa465f01cb3b7887e0fb45f88c57de248cce3b2f/hosted/clavenard/src/goals/hierarchy.rs)
 
 Core 0.11.269 applies the same delegation to read-only workspace archives for approved Linux profiles. It validates the archive before child admission and restores the exact sealed bytes. Core 0.11.270 adds signed evidence for the original grant IDs, CPU settlement and archive recovery. [Hosted archive qualification](https://github.com/clavenar/core/blob/c10bb0f1fd6f82a7335d8bfa0d66c2f8ef459554/ROADMAP.md#hosted)
+
+Core 0.11.281 lets an offline supervisor set a combined memory ceiling. An admitted child reserves its pinned Linux cgroup memory limit through queueing and execution. Schema 34 releases the reservation in the transaction that settles the child outcome. Core 0.11.282 adds signed recovery evidence for the held reservation, the refusal of an excess child and release after archive reissue and completion. [Hosted child budgets](https://github.com/clavenar/core/blob/304c533b72be728e7925898ba6471cfa3544c793/README.md#reserve-cpu-for-hosted-child-goals)
+
+Core 0.11.283 lets the supervisor set one shared wall deadline from goal creation. A Linux boot-clock timer wakes the idle daemon when it expires. The daemon drains running children, settles queued children as timed out and refuses new admission or input reissue while terminal writes are pending. Schema 35 retains the deadline across restart and treats a deadline from another boot as elapsed. [Hosted supervisor deadline](https://github.com/clavenar/core/blob/0d1dc00c47c09d961625d192f724fec34cef331c/README.md#reserve-cpu-for-hosted-child-goals)
 
 | Abstraction | Hosted implementation | Native implementation |
 |---|---|---|
