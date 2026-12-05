@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.231 — 5 December 2026**
+**Architecture and vision — draft 0.232 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -435,6 +435,10 @@ The RV64 guest can request a deterministic plan or a decision from local Ollama 
 A response is untrusted data, never executable authority. Parse a strict structured schema, validate all arguments and sizes, bind the request to the authenticated agent/goal, then resolve handles and enforce rights before invoking an operation. Reject arbitrary host commands and unrestricted tool proxies. Keep provider credentials outside agent address spaces.
 
 Core 0.11.183 applies a verified Native model decision in the pinned `find-greeting@9` plan. A search decision uses the goal’s file and tool grants to run the local `text.search@1` operation. Skip and invalid replies leave the file unread. The provider receives only the fixed prompt. The signed RV64 and AMD64 builds verified the search path against local Ollama. [Native model-guided search](https://github.com/clavenar/core/blob/4b936121dfa57a659d22901bb894986a6a2b3edb/docs/qemu-walkthroughs.md#search-a-granted-file-with-a-native-model-decision)
+
+Core 0.11.184 runs the pinned plan in the existing managed `native-search` goal. The receipt binds the approved decision and settled token counts to the Native result audit and the scoped local search. Signed releases verified search with local Ollama and skip with a controlled response. [Managed Native model search](https://github.com/clavenar/core/blob/b099ca27a16715f9286bdc39737ad0c41b087740/docs/qemu-walkthroughs.md#search-a-granted-file-with-a-native-model-decision)
+
+Core 0.11.185 lets the owner apply a recovered search decision in a fresh offline goal. Core 0.11.186 verifies the selected file against an approved snapshot and includes the file and local result digests in the receipt. Signed RV64 and AMD64 builds verified matching and empty results in both directions. [Apply a recovered model decision](https://github.com/clavenar/core/blob/2bb320e81ab6555d2c9ec9f09ee586c492b0b10c/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
 
 ## 12. Transactional autonomy and versioned filesystem
 
@@ -1031,6 +1035,8 @@ The Core 0.11.164 Ubuntu qualification extends the matrix to 235 network cases. 
 Core 0.11.167 qualifies 240 network cases on Ubuntu. They include resource checkpoint recovery on both MCP revisions, generation-checked replacement and a pinned external worker's RPC error. Offline paired verification checked both resource journal backups against the approved reply and measured peer policy. [Resource recovery roster](https://github.com/clavenar/core/blob/427890520edb7acb2b086a6b1613092d03b18b0d/tests/native_network_cases.txt) · [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47457308191)
 
 Core 0.11.170 qualifies 244 network cases on Ubuntu. The paired Native tool check verifies the configured string and boolean arguments against an MCP SDK endpoint. Offline verification checks six signed archives, eleven Virtual recovery profiles and the Hosted ledger upgrade and rollback. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47459954776)
+
+Core 0.11.179 passes the Ubuntu paired qualification against the approved 0.11.170 release. Independent verification checks 252 required network cases, all twelve goal creation layouts, six signed archives and eleven Virtual recovery profiles. The same report covers approved Native MCP tool and resource backup recovery, Hosted ledger recovery and the emulated Unleashed SD and GEM paths. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47469358860)
 
 Core 0.10.105 preserves RV64 single- and double-precision floating-point state through syscalls and preemption. QEMU verifies a switch between two tasks, clearing the registers on relaunch and boot with integer extensions. Core 0.10.106 and ABI 0.0.210 publish the enabled RV64 F and D and AMD64 SSE2 capabilities through the native probe. Core 0.10.107 also passes the full 153-case policy roster on RV64 TCG, AMD64 TCG and AMD64 KVM. [Native CPU feature query](https://github.com/clavenar/core/blob/f002d18045b99bca339becf1756f150618ebaf0e/docs/native-syscall-abi.md#rv64-floating-point-state) · [Native policy verifier](https://github.com/clavenar/core/blob/8a325212346bfceec70e7c2fc32b6646e226ec15/tests/verify_native_policy.py)
 
