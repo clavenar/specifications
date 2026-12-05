@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.233 — 5 December 2026**
+**Architecture and vision — draft 0.234 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -353,6 +353,8 @@ The Native HTTPS service charges request-tagged transmit and receive frames to t
 
 Core 0.11.179 checks the owner's model token ceiling before sending frames or writing a pending checkpoint. Core 0.11.180 applies the ceiling to managed Native goals and records the settled charge. The Core 0.11.181 paired check verifies settlement with a ceiling of 2,080 tokens and refusal with a ceiling of 2,079 tokens on RV64 and AMD64. [Managed Native model budget](https://github.com/clavenar/core/blob/149da77ad17581d551b0d32cbb0b8b570f9ec2fd/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
 
+Core 0.11.194–0.11.196 add owner ceilings for Hosted model tokens, MCP calls and inference requests. Token and MCP reservations use the lower of the owner ceiling and pinned definition allowance. The request allowance counts one model dispatch regardless of its token use. A pending or unknown outcome holds the request and a cancellation before dispatch releases it. Hosted ledger schema 21 records the three ceilings in goal status, checkpoints and audits. Signed builds verified migrations from schema 18 through 21 and rollback from pinned backups. [Hosted goal limits](https://github.com/clavenar/core/blob/9411ba551a667c16b5c67b4c04dc2ed604421357/README.md#run-a-supervised-hosted-goal)
+
 All monetary examples use integer millionths of a US dollar. Before dispatch, the trusted inference broker reserves a bound covering billable input, maximum output and applicable fees. A goal requiring a hard cost ceiling can use only providers and request types with an enforceable upper bound. The broker reconciles confirmed usage once and keeps the reservation for an unknown outcome. It holds provider credentials and controls access to the endpoint.
 
 On exhaustion, stop issuing new work, suspend or cancel the agent according to policy, notify its supervisor, preserve its checkpoint if authorized and release unused reservations. Cancellation may not eliminate the cost of an already submitted request.
@@ -514,6 +516,8 @@ Audit logs should be append-only to ordinary agents, access-controlled, bounded,
 Replay can substitute recorded model responses and external inputs for live requests. Accurate deterministic replay requires recording or controlling all relevant sources of nondeterminism, including timing, random numbers, interrupts and concurrency. Replaying a run must not resend real external actions by default. Logical agent checkpoints are easier to implement than complete process or system snapshots.
 
 Core 0.11.192 replays the saved search against the exact published file in an approved tree. The Native guest checks the recorded decision and tree on read-only disks under the offline egress policy. The operator pins the file and tree digests, and the launcher checks the bundle's peer trust anchor before boot. [Replay a reviewed model decision](https://github.com/clavenar/core/blob/eba02c9a4f297aa6140037439271cf11f549b19b/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
+
+Core 0.11.193 adds the reviewed rename, offline replay and Hosted measurement to paired qualification. The signed local builds exercised both Native directions. Each Native producer made one decision request to local Ollama. The verifier checked the reviewed backup and Hosted input against the same approved file. [Paired publication verification](https://github.com/clavenar/core/blob/c32451ef517733617e7f15abfda51adbb9743a0a/tests/verify_native_tap.py)
 
 ### 13.2 Agent-native virtual filesystem
 
