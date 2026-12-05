@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.235 — 5 December 2026**
+**Architecture and vision — draft 0.236 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -477,6 +477,10 @@ flowchart LR
 
 **Figure 12.1.** Successive contents of `notes.txt`.
 
+The Native journal retains up to two committed generations. Core 0.11.202 can recover the earlier generation from a digest-pinned backup into a new owner review. Core 0.11.203 derives the file and directory diff from the two verified journal slots, with byte counts and digests for files that changed. The paired recovery check verifies the diff and reads the approved earlier copy on the other Native architecture. [Recover an earlier committed tree](https://github.com/clavenar/core/blob/2e97e84625a9ad42a025ccc6a5dd7d034b6034f3/docs/qemu-walkthroughs.md#recover-an-earlier-committed-tree)
+
+A managed goal can also recover one historical file as a new reviewed commit against the current tree. The owner pins the approved base and selects the earlier generation. The guest stages the retained bytes, and a separate reviewer approves the exact batch. Core 0.11.206 supports binary files up to 256 bytes, including empty files. Core 0.11.207 can recreate a deleted file in a retained directory. The receipt binds the path, file digest and earlier slot to the approved base. Signed RV64 and AMD64 builds exercised both Native directions. [Restore one reviewed file](https://github.com/clavenar/core/blob/18ced5bad61ecd548796d34d966c218f18a43beb/docs/qemu-walkthroughs.md#restore-one-file-as-a-reviewed-update)
+
 Proposed operations: `history`, `snapshot`, `restore`, `diff`, `commit` and `rollback`. Use bounded version retention and charge snapshot storage to goals. A simple RamFS prototype can copy the full filesystem for a small number of transactions; page/block-level copy-on-write is a later optimization. A persistent implementation needs journaling or equivalent crash-consistent commit semantics, reference counts, garbage collection and recovery tests.
 
 ### 12.2 Irreversible actions
@@ -522,6 +526,8 @@ Core 0.11.192 replays the saved search against the exact published file in an ap
 Core 0.11.193 adds the reviewed rename, offline replay and Hosted measurement to paired qualification. The signed local builds exercised both Native directions. Each Native producer made one decision request to local Ollama. The verifier checked the reviewed backup and Hosted input against the same approved file. [Paired publication verification](https://github.com/clavenar/core/blob/c32451ef517733617e7f15abfda51adbb9743a0a/tests/verify_native_tap.py)
 
 Core 0.11.198 binds the reviewed rename to the measured Native architecture, release manifest and search worker. The backup, restored tree and Hosted file export carry that publication record. The paired verifier checks the release and worker digests against the observed run. [Reviewed publication recovery](https://github.com/clavenar/core/blob/5a7dfe96a4e51aed1311b7309d83d6e3f7033648/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
+
+Ubuntu qualification verified the published file and its Hosted measurement in both directions. The controlled model fixture received one status check and one decision request per Native producer. Each consumer recovered the approved file and replayed the search offline. The signed deployment also verified the three Hosted owner ceilings, migration from ledger schema 18 to 21 and rollback from the approved pre-upgrade backup. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47481368970)
 
 ### 13.2 Agent-native virtual filesystem
 
