@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.217\
+**Document revision:** 0.218\
 **Date:** 5 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.258 and `clv-abi` 0.0.263. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.265 and `clv-abi` 0.0.265. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.253 Ubuntu qualification checked eleven Virtual restores, 158 Native policy cases, 256 Native network cases and the managed Secret lifecycle on four VM profiles. [Core 0.11.258 source](https://github.com/clavenar/core/tree/f6f6916dbd90580833dafd87ce1e52298f22d708) · [Ubuntu qualification](https://github.com/clavenar/core/actions/runs/47512023326)
+These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.258 Ubuntu qualification checked eleven Virtual restores, 161 Native policy cases, 256 Native network cases and the managed Secret lifecycle on four VM profiles. [Core 0.11.265 source](https://github.com/clavenar/core/tree/af1b31baa34f0b6457019f4c100a9034970d2b38) · [Ubuntu qualification](https://github.com/clavenar/core/actions/runs/47516121219)
 
 | Concern | Entry points |
 | --- | --- |
@@ -73,7 +73,7 @@ These entry points cover both native targets and the Linux, Wasm, QEMU KVM and F
 | RV64 firmware boot | `xtask/rv64_image.py` builds the flat boot image and FAT volume. `platforms/qemu-riscv64-virt/uboot_media.py` checks the Extlinux entry and payloads. `unleashed_sd.py` assembles and verifies the full SD image, including an optional approved tree journal. The Goal Machine records the firmware digests and verifies the guest's boot measurements. |
 | Distributed trials | `xtask/rank_experiment.py` checks coordinator approval, assigns workers and verifies signed shards before merging their replies. Plans can pin each executor's Linux boot, signed native archive, VMM and firmware. Classifier plans assign feature windows and can require agreement between replicas. `.github/workflows/rank-deployment.yml` exercises two independently provisioned runners with `tests/verify_rank_deployment.py`. |
 | AMD64 firmware boot | `xtask/amd64_media.py` builds the UEFI image, `native/kernel/portable/src/multiboot2.rs` validates the handoff, and `tests/verify_amd64_media.py` measures embedded boot files and exercises optical and USB recovery. |
-| Hosted control plane | `hosted/clavenard/src/local.rs` owns the Unix socket. `goals.rs` owns goal records and routes operations to the checkpoint, provider, publication, reflex and worker handlers under `goals/`. `goals/worker.rs` admits workers and records their results and resource usage. `mcp.rs` serves a digest-approved audit summary for one closed goal over stdio. |
+| Hosted control plane | `hosted/clavenard/src/local.rs` owns the Unix socket. `goals.rs` owns goal records and routes operations to handlers under `goals/`. `goals/hierarchy.rs` admits CPU reservations for offline children. `goals/worker.rs` supervises workers and settles their outcomes, usage and limit events with `store.rs`. `mcp.rs` serves a digest-approved audit summary for one closed goal over stdio. |
 | Hosted denial watches | `hosted/clavenard/src/reflex.rs` records each watch and its expiry in the event transaction. `boot_deadline.rs` supplies the clock for watches and publication approvals. `goals/reflex_api.rs` checks the deadline before revoking the bound input grant. |
 | Hosted execution and recovery | Under `hosted/clavenard/src/`, `backend.rs` resolves approved policy digests and `linux_elf.rs` checks the worker and its interpreter. `sandbox.rs` configures Bubblewrap and mounts approved runtime and input files. `process.rs` supervises Linux, KVM launcher and provider child processes. `bin/clavenar-wasm-worker.rs` embeds the shared interpreter. `cgroup.rs`, `checkpoint.rs` and `audit.rs` measure worker resources, track logical checkpoints and verify exported audits. [Hosted profile selection](https://github.com/clavenar/core/blob/f68b69bd/README.md#select-an-approved-hosted-sandbox-profile) |
 | Hosted packaging and recovery | `xtask/hosted_release.py` builds, verifies and selects the Linux release. `hosted/systemd/` holds the user service. Under `hosted/clavenard/src/`, `machine.rs` validates KVM worker receipts, `machine/launcher.rs` snapshots measured launcher modules and `backup.rs` verifies offline ledger and publication snapshots. |

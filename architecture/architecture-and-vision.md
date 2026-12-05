@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.245 — 5 December 2026**
+**Architecture and vision — draft 0.246 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1815,7 +1815,7 @@ A local Unix socket is sufficient for the initial SDK and CLI. Remote APIs requi
 
 ### 31.3 Mapping goal objects to Linux resources
 
-The daemon owns the goal policy, lifecycle, provider budgets, event watches and audit records. A Linux worker has a private workspace. A delegated profile gives each active goal its own cgroup. The planned child-goal interface would reserve resources atomically and grant children a subset of their parent's authority.
+The daemon owns the goal policy, lifecycle, provider budgets, event watches and audit records. A Linux worker has a private workspace. A delegated profile gives each active goal its own cgroup. Core 0.11.265 implements the first level of Hosted child goals. An offline supervisor atomically reserves CPU allowances for children under a single ceiling. Each child inherits the pinned Linux sandbox and a wall-time limit at or below its supervisor's. The initial authority covers pinned worker execution, private result collection and status. The supervisor can cancel its active children, and schema 31 preserves lineage and reservations in backups. [Hosted child goals](https://github.com/clavenar/core/blob/af1b31baa34f0b6457019f4c100a9034970d2b38/README.md#reserve-cpu-for-hosted-child-goals)
 
 | Abstraction | Hosted implementation | Native implementation |
 |---|---|---|
@@ -1855,7 +1855,9 @@ The single-file prototype gives the worker a bounded private tmpfs workspace and
 
 Core 0.11.143 mounts up to four regular files from an approved `newc` archive under `/input`. The H0.5 review path compares a staged output archive with the exact sealed input and lists the created, replaced and deleted files. The reviewed archive can then become sealed input for a goal under a second approved profile. Local verification of the signed package recovered the same review after restart and checked the source approval in the consumer's audit. [Hosted input and review](https://github.com/clavenar/core/blob/084ea71e/README.md#review-the-changes-in-a-hosted-file-archive) · [Paired handoff check](https://github.com/clavenar/core/blob/282d8325/tests/verify_hosted_service.py)
 
-The Hosted daemon evaluates one bounded denial watch per goal in its event transaction. Core 0.11.257 adds optional expiry on the current Linux boot. Ledger schema 29 saves the deadline through daemon restart and preserves any alert captured before expiry. The Core 0.11.258 signed installation checks observed timely revocation, preservation of the input grant after a late denial and recovery of the original watch after rollback. [Hosted denial watch](https://github.com/clavenar/core/blob/682b067d2e1759538cba8161a72970c1f3dbe156/README.md#verify-a-hosted-denial-reflex) · [Installed service qualification](https://github.com/clavenar/core/blob/f6f6916dbd90580833dafd87ce1e52298f22d708/tests/verify_hosted_service.py)
+The Hosted daemon evaluates one bounded denial watch per goal in its event transaction. Core 0.11.257 adds optional expiry on the current Linux boot. Ledger schema 29 saves the deadline through daemon restart and preserves any alert captured before expiry. The Core 0.11.258 Ubuntu qualification checked timely revocation, preservation of the input grant after a late denial and rollback to the original watch in schema 28. Offline verification confirmed these results alongside all eleven Virtual restores. [Hosted denial watch](https://github.com/clavenar/core/blob/682b067d2e1759538cba8161a72970c1f3dbe156/README.md#verify-a-hosted-denial-reflex) · [Ubuntu qualification](https://github.com/clavenar/core/actions/runs/47516121219)
+
+Core 0.11.263 includes deadline, CPU, memory and output limit events in the worker's terminal transaction. The Core 0.11.264 signed package check recovered a pending worker deadline from backup. The goal stayed running and its watch stayed armed until the terminal transaction succeeded. One matching event and its alert survived the next daemon restart. [Hosted outcome recovery](https://github.com/clavenar/core/blob/efb0d8ec135b7e235baa3c2a0d8e4f399777e0cb/tests/verify_hosted_service.py)
 
 The planned `reflexd` user-space service would extend those rules to selected Linux event sources and Clavenar broker notifications. Shared test vectors can compare the operations supported by both backends. Selected eBPF hooks can be investigated where existing program types and helpers support the required behavior.
 
