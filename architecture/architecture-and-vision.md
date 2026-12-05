@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.243 — 5 December 2026**
+**Architecture and vision — draft 0.244 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1627,7 +1627,9 @@ The native prototype runs ordinary programs. The architecture also calls for ser
 | Reactive | On storage pressure, emit alert | Verified rule/bytecode |
 | Long-lived service | `mcpd`, `netd`, `modeld` | Supervised user process |
 
-The native shell implements `ls` and `cat` as built-ins. Its `grep -F` command launches a separate ELF with a read-only file grant. Bounded stdin and stdout also connect the `hello` MCP client to the `grep` server. General handle mapping at spawn and utilities such as `cp`, `mv`, `find`, `sort`, `uniq`, `wc`, `ps` and `kill` remain planned. Native ELFs must match the target architecture and Clavenar ABI. The portable RV64 runtime accepts the bounded Wasm profile described in Section 23.1. Full POSIX certification, Linux binary compatibility and a desktop remain outside the initial scope. [Pipes and streams](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#send-data-through-stdin-and-stdout) · [Local MCP tool](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#invoke-a-registered-file-tool-over-mcp)
+The native shell implements `ls` and `cat` as built-ins. Its `grep -F` command launches a separate ELF with a read-only file grant. Bounded stdin and stdout also connect the `hello` MCP client to the `grep` server. Utilities such as `cp`, `mv`, `find`, `sort`, `uniq`, `wc`, `ps` and `kill` remain planned. Native ELFs must match the target architecture and Clavenar ABI. The portable RV64 runtime accepts the bounded Wasm profile described in Section 23.1. Full POSIX certification, Linux binary compatibility and a desktop remain outside the initial scope. [Pipes and streams](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#send-data-through-stdin-and-stdout) · [Local MCP tool](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#invoke-a-registered-file-tool-over-mcp)
+
+Core 0.11.255 lets the boot shell pass up to four explicit read-only RamFS handles to an external ELF. Files and confined directories can appear in the same list. Each child handle has a fresh cursor. Core 0.11.256 combines this mapping with bounded stdin and stdout pipes. QEMU checks handle order, directory confinement, protected source refusal and output larger than the pipe buffer on RV64 TCG, AMD64 TCG and AMD64 KVM. [Native launch ABI](https://github.com/clavenar/core/blob/6e5b29029b75f8c0b50407fbd135776f21fce43c/docs/native-syscall-abi.md#process-lifecycle-and-launch-messages)
 
 ### 29.1 Tool manifests
 

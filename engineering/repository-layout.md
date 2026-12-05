@@ -1,6 +1,6 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.215\
+**Document revision:** 0.216\
 **Date:** 5 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
@@ -62,6 +62,7 @@ These entry points cover both native targets and the Linux, Wasm, QEMU KVM and F
 | Native ABI | `crates/clv-abi/src/goal.rs` defines the goal wire layouts. `crates/clv-abi/src/lib.rs` defines the ABI compatibility and CPU feature queries. `crates/clv-abi/src/wasm.rs` defines the limits queries for modules, streams, fuel, decoded instructions and memory. `crates/clv-abi/compatible-versions.txt` supplies the earlier ABI versions to the kernel and release packagers. `native/kernel/portable/tests/abi_contract.rs` checks released call numbers and wire fields. `tests/fixtures/abi_probe.rs` builds the probe shipped with the native release. |
 | Native SDK | `xtask/native_sdk.py` packages `userspace/libclv`, the shared crates, examples and linker scripts. Both native bundles carry the same source archive. The native upgrade check runs the exact earlier SDK probe when the ABI is unchanged and exercises the earlier reader, stager and reviewer on compatible releases. |
 | Native syscall boundary | `native/kernel/src/syscall/mod.rs` dispatches syscalls for both architectures. Under `syscall/`, `goal_query.rs` translates status, budget and audit views to result registers or user buffers. `network.rs` handles network syscalls. |
+| Native launch handles | `scheduler.rs` sets the child's startup arguments. `fs/ramfs/handles.rs` validates and maps the requested files and directories. `scheduler/pipe.rs` resolves the child and parent endpoints and wakes the waiting peer. |
 | Goal egress | `native/kernel/src/scheduler/goal.rs` holds the native policy and handles broker requests. Its `goal/` modules check HTTPS and checkpoint admission. `platforms/qemu-riscv64-virt/machine_goal.py` records the policy confirmed by the guest. `hosted/clavenard/src/goals/effects.rs` checks Hosted provider admission. |
 | Native HTTPS over TAP | `native_tap.py` opens the owner-configured device. `machine_goal.py` checks the configured model token ceiling and the settled charge. `machine_checkpoint_backup.py` archives and restores terminal MCP and model receipts and retained pending journals for offline inspection under the measured peer policy. [Managed Native checkpoint walkthrough](https://github.com/clavenar/core/blob/149da77ad17581d551b0d32cbb0b8b570f9ec2fd/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call) |
 | Portable workloads | `crates/clv-wasm/` validates and runs Wasm. `wasi.rs` implements sealed streams and command imports. Its `wasi/preopen.rs` exposes scoped read-only directories and files. `native/kernel/portable/src/cpio.rs` decodes the archive for Native and Hosted. `float.rs` and `simd/` implement scalar and packed arithmetic. `math.rs` implements bounded dot-product imports. `userspace/portable/linear_score.rs` evaluates models from sealed stdin or named files, with the two-layer integer model in `quantized_network.rs`. |
