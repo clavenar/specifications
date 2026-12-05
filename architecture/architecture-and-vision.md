@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.224 — 5 December 2026**
+**Architecture and vision — draft 0.225 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1008,6 +1008,8 @@ Core 0.11.160 raises the required network roster to 234 cases. Each reference QE
 
 The Core 0.11.162 Ubuntu qualification passed the Native matrix and both directions of named tool backup recovery. The signed report also confirms the exact 18-byte resource on all three network profiles, eleven Virtual restores and a Hosted schema 18 upgrade and rollback. Offline verification checked the original six signed archives, including the predecessor releases. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47452239611)
 
+The Core 0.11.164 Ubuntu qualification extends the matrix to 235 network cases. It includes a controlled initial checkpoint flush timeout, zero network dispatch and an unknown outcome on cold recovery. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47453686420)
+
 Core 0.11.167 requires 240 network cases. The new cases cover resource checkpoint recovery on both MCP revisions, generation-checked replacement and a pinned external worker's RPC error. The paired verifier can retain the two resource journals and verify their offline backups against the approved reply and measured peer policy. [Resource recovery roster](https://github.com/clavenar/core/blob/427890520edb7acb2b086a6b1613092d03b18b0d/tests/native_network_cases.txt)
 
 Core 0.10.105 preserves RV64 single- and double-precision floating-point state through syscalls and preemption. QEMU verifies a switch between two tasks, clearing the registers on relaunch and boot with integer extensions. Core 0.10.106 and ABI 0.0.210 publish the enabled RV64 F and D and AMD64 SSE2 capabilities through the native probe. Core 0.10.107 also passes the full 153-case policy roster on RV64 TCG, AMD64 TCG and AMD64 KVM. [Native CPU feature query](https://github.com/clavenar/core/blob/f002d18045b99bca339becf1756f150618ebaf0e/docs/native-syscall-abi.md#rv64-floating-point-state) · [Native policy verifier](https://github.com/clavenar/core/blob/8a325212346bfceec70e7c2fc32b6646e226ec15/tests/verify_native_policy.py)
@@ -1670,6 +1672,8 @@ Core 0.11.158 lets a Native goal read one resource pinned in its selected HTTPS 
 
 Core 0.11.168 permits a build-approved required argument to be a string, a signed 32-bit integer or a boolean. The guest checks the declared type before invocation and sends the pinned value in its JSON type. The per-request transport mirrors an annotated argument in its HTTP header. The Native roster requires the positive typed calls and schema refusals. The signed RV64 and AMD64 builds each made one integer and one boolean call to the MCP SDK fixture and recovered the replies offline on the other architecture. [Native network profile](https://github.com/clavenar/core/blob/6e06aaeddc3f3d1ab6fadef99a0fd0772f0a501c/README.md#configure-a-native-network-profile)
 
+Core 0.11.169 also accepts two pinned scalar arguments. Both must appear in the required schema with the approved types. The per-request client rejects duplicate annotated header names without regard to case. Both wire revisions verify the exact two values and stop before the tool call if the schema adds a property or makes an approved argument optional. The signed Native builds recovered both SDK fixture replies offline across architectures. [Native peer checks](https://github.com/clavenar/core/blob/9751b13553c38a2b24345df3a873439f9630430c/docs/qemu-walkthroughs.md#select-an-https-peer-per-goal)
+
 ## 31. Clavenar Hosted: Linux implementation
 
 ### 31.1 Three deployment modes, one programming model
@@ -2161,7 +2165,7 @@ The QEMU fixture compares these charges with frames on the link, verifies that a
 
 The `tls` fixture launches HTTPS GET, MCP initialization, tool discovery and tool invocation under separate guest-only goals with valid grants and a finite transmit allowance. For each denial the fixture matches the child in the audit and checks that the reply requires explicit display. The link carries zero frames and the full 32,768-byte allowance remains available. An ordinary GET completes on the same link. [TLS fixture](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#fetch-an-https-response-over-native-tcp)
 
-For a peer using MCP 2025-11-25, the initialization grant covers the initialize request and its notification. Discovery adds `tools/list` and validates one descriptor with one required scalar argument. The profile pins the tool name, argument name, type and value. Defaults are `text.search`, `pattern` and the string `Hello`. An invocation grant covers those steps and one `tools/call`. The decoded result must fit the peer's configured ceiling of 1–64 bytes, and queuing it spends its length from the goal reply allowance. A GET can use an exact expected body or a bounded plain-text reply. [Network profile](https://github.com/clavenar/core/blob/6e06aaeddc3f3d1ab6fadef99a0fd0772f0a501c/README.md#configure-a-native-network-profile)
+For a peer using MCP 2025-11-25, the initialization grant covers the initialize request and its notification. Discovery adds `tools/list` and validates one descriptor with one or two required scalar arguments. The profile pins the tool name and each argument's name, type and value. Defaults are `text.search`, `pattern` and the string `Hello`. An invocation grant covers those steps and one `tools/call`. The decoded result must fit the peer's configured ceiling of 1–64 bytes, and queuing it spends its length from the goal reply allowance. A GET can use an exact expected body or a bounded plain-text reply. [Network profile](https://github.com/clavenar/core/blob/9751b13553c38a2b24345df3a873439f9630430c/README.md#configure-a-native-network-profile)
 
 For a peer using MCP 2026-07-28, the initialization grant checks `server/discover`. Discovery and invocation use per-request metadata and the same pinned search schema. A required bearer token is bound to the selected peer, goal and one authorized exchange. [Mixed-version MCP fixture](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#exercise-mcp-2026-07-28) · [Authenticated native MCP](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#authorize-one-native-mcp-exchange)
 
@@ -2171,7 +2175,7 @@ The Linux route walkthrough attaches QEMU's VirtIO NIC to TAP and uses Linux for
 |---|---|
 | Device and IP configuration | Validate static address, resolver and route configuration on additional deployed networks. Physical NIC drivers require board-specific support and DMA isolation. |
 | HTTPS | Extend the approved request shapes and define response limits for each new operation. |
-| Services | Support approved tool schemas with multiple required arguments and carry provider requests where required. Keep credentials in trusted user-space services. |
+| Services | Extend the supported subset of approved tool schemas as needed and carry provider requests where required. Keep credentials in trusted user-space services. |
 | Policy and accounting | Admit additional operations through scoped grants. Check each new connection and redirect against destination policy. Extend traffic accounting to additional approved services. |
 
 In the standalone design, agents request network operations through `modeld` and `mcpd`. Conventional applications can request scoped network authority. Confidentiality policies also require trusted data provenance and explicit declassification at egress. [smoltcp project](https://github.com/smoltcp-rs/smoltcp)

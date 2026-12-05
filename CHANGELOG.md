@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Architecture draft 0.225 records the Core 0.11.164 first-flush recovery qualification and two pinned Native MCP arguments through Core 0.11.169. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47453686420) · [Native peer checks](https://github.com/clavenar/core/blob/9751b13553c38a2b24345df3a873439f9630430c/docs/qemu-walkthroughs.md#select-an-https-peer-per-goal)
 - Architecture draft 0.224 records the Core 0.11.162 Ubuntu qualification and pinned Native MCP scalar arguments through Core 0.11.168. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47452239611) · [Native network profile](https://github.com/clavenar/core/blob/6e06aaeddc3f3d1ab6fadef99a0fd0772f0a501c/README.md#configure-a-native-network-profile)
 - Architecture draft 0.223 records typed Native MCP outcomes, read-only resource checkpoint recovery and the required network roster through Core 0.11.167. [Resource recovery walkthrough](https://github.com/clavenar/core/blob/427890520edb7acb2b086a6b1613092d03b18b0d/docs/qemu-walkthroughs.md#read-an-approved-mcp-resource-over-native-https)
 - Architecture draft 0.222 records the scoped Native MCP resource read and its required paired deployment checks through Core 0.11.160. [Native resource walkthrough](https://github.com/clavenar/core/blob/41f7a2878829a3ad6649a8e9142d8978205a5e09/docs/qemu-walkthroughs.md#read-an-approved-mcp-resource-over-native-https)
