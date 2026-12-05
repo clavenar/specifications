@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.230 — 5 December 2026**
+**Architecture and vision — draft 0.231 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -417,6 +417,8 @@ Core 0.11.175 adds model checkpoint recovery to paired release qualification. Th
 
 Core 0.11.178 omits the verified body's length and digest from the model audit when the reply allowance cannot carry the decision. Status, frame charges and measured token usage remain available to the owner. [Model token accounting and audit](https://github.com/clavenar/core/blob/116ff038c7bc8cb4b99b06733bd1ee27f045d388/docs/native-syscall-abi.md#native-model-token-balance)
 
+Core 0.11.182 stores the owner’s token ceiling in the pending and terminal model records. Signed builds recover it from read-only backups in both Native directions. Each expired producer sends one decision request. Cold inspection preserves the unknown outcome and sends zero requests. [Native model checkpoint encoding](https://github.com/clavenar/core/blob/86f3e8597f5ef3b36b1144c9e5d648ddbd4edfd5/docs/native-syscall-abi.md#native-mcp-checkpoint)
+
 | Deployment | Role |
 |---|---|
 | Deterministic mock | First provider for scripted goals and repeatable policy checks at v0.3 |
@@ -431,6 +433,8 @@ The RV64 guest can request a deterministic plan or a decision from local Ollama 
 ### 11.2 Safe execution of model outputs
 
 A response is untrusted data, never executable authority. Parse a strict structured schema, validate all arguments and sizes, bind the request to the authenticated agent/goal, then resolve handles and enforce rights before invoking an operation. Reject arbitrary host commands and unrestricted tool proxies. Keep provider credentials outside agent address spaces.
+
+Core 0.11.183 applies a verified Native model decision in the pinned `find-greeting@9` plan. A search decision uses the goal’s file and tool grants to run the local `text.search@1` operation. Skip and invalid replies leave the file unread. The provider receives only the fixed prompt. The signed RV64 and AMD64 builds verified the search path against local Ollama. [Native model-guided search](https://github.com/clavenar/core/blob/4b936121dfa57a659d22901bb894986a6a2b3edb/docs/qemu-walkthroughs.md#search-a-granted-file-with-a-native-model-decision)
 
 ## 12. Transactional autonomy and versioned filesystem
 
