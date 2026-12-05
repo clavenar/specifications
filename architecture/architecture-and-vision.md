@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.236 — 5 December 2026**
+**Architecture and vision — draft 0.237 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -481,6 +481,8 @@ The Native journal retains up to two committed generations. Core 0.11.202 can re
 
 A managed goal can also recover one historical file as a new reviewed commit against the current tree. The owner pins the approved base and selects the earlier generation. The guest stages the retained bytes, and a separate reviewer approves the exact batch. Core 0.11.206 supports binary files up to 256 bytes, including empty files. Core 0.11.207 can recreate a deleted file in a retained directory. The receipt binds the path, file digest and earlier slot to the approved base. Signed RV64 and AMD64 builds exercised both Native directions. [Restore one reviewed file](https://github.com/clavenar/core/blob/18ced5bad61ecd548796d34d966c218f18a43beb/docs/qemu-walkthroughs.md#restore-one-file-as-a-reviewed-update)
 
+Core 0.11.215 can stage a two-file rollback from the earlier retained generation. The guest binds both changes to one review, then commits them together against the current tree. The paired checks verify both directions between RV64 and AMD64. When the last sector write is interrupted, the other architecture recovers the deletion generation with both files still absent. A full successor observed after a failed flush can enter a fresh owner review through the existing backup restore path. The paired verifier binds that archive to the failed lease, the exact reviewed bytes and cold recovery under the other architecture. [Reviewed rollback and recovery](https://github.com/clavenar/core/blob/bb5abc41a12101963839cda004d9d74a048d0b6e/ROADMAP.md#native-and-virtual)
+
 Proposed operations: `history`, `snapshot`, `restore`, `diff`, `commit` and `rollback`. Use bounded version retention and charge snapshot storage to goals. A simple RamFS prototype can copy the full filesystem for a small number of transactions; page/block-level copy-on-write is a later optimization. A persistent implementation needs journaling or equivalent crash-consistent commit semantics, reference counts, garbage collection and recovery tests.
 
 ### 12.2 Irreversible actions
@@ -528,6 +530,8 @@ Core 0.11.193 adds the reviewed rename, offline replay and Hosted measurement to
 Core 0.11.198 binds the reviewed rename to the measured Native architecture, release manifest and search worker. The backup, restored tree and Hosted file export carry that publication record. The paired verifier checks the release and worker digests against the observed run. [Reviewed publication recovery](https://github.com/clavenar/core/blob/5a7dfe96a4e51aed1311b7309d83d6e3f7033648/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
 
 Ubuntu qualification verified the published file and its Hosted measurement in both directions. The controlled model fixture received one status check and one decision request per Native producer. Each consumer recovered the approved file and replayed the search offline. The signed deployment also verified the three Hosted owner ceilings, migration from ledger schema 18 to 21 and rollback from the approved pre-upgrade backup. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47481368970)
+
+The Core 0.11.215 Ubuntu run verified restoration of the exact 256-byte nested file and undo of a creation in both Native directions. The signed Hosted package ran a KVM WASI workload with the measured launcher. The same qualification verified eleven Virtual restores, 254 Native network cases and migration from Hosted ledger schema 21 to 22 with backup-based rollback. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47489036706)
 
 ### 13.2 Agent-native virtual filesystem
 
@@ -631,7 +635,9 @@ RamFS grants protected writable files and the read-only boot fixture `/guest-onl
 
 The kernel denies rename grants, staging and commit for guest-only goals. It also rejects creation requests that combine guest-only with durable renames. For denied staging attempts, the audit identifies the shell or agent and omits the requested basename. A denied commit leaves the shared RamFS tree and journal intact. [Guest-only rename walkthrough](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#block-guest-only-rename-publication)
 
-The planned label-based profile classifies the whole goal before admitting sensitive inputs. Apply that classification to children, IPC recipients, inference, tools, logs and artifact export. Decline a workload if a required channel cannot enforce the label. Finer tracking and explicit declassification need separate evidence under the threat model.
+Core 0.11.221 and ABI 0.0.257 implement the first label, Confidential. The owner chooses it at goal creation, before admitting sensitive input. The guest applies its protected file, reply and completion rules to the goal and its children. The local checkpoint stores the classification and recovery verifies it before restoring the goal. The Native roster checks a changed terminal classification and verifies broker denial before dispatch. [Confidential goal walkthrough](https://github.com/clavenar/core/blob/259e64bb78f866368a813d5a793487fe688648f4/docs/qemu-walkthroughs.md#classify-a-native-goal-as-confidential)
+
+The remaining label profiles need enforcement across children, IPC recipients, inference, tools, logs and artifact export. Decline a workload if a required channel cannot enforce its label. Finer tracking and explicit declassification need separate evidence under the threat model.
 
 ## 16. Human approval and prompt-injection containment
 
