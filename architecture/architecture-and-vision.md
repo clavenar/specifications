@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.225 — 5 December 2026**
+**Architecture and vision — draft 0.226 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -402,6 +402,8 @@ Potential optimization targets are deadline attainment, goal completion rate, co
 ## 11. Inference architecture
 
 Model inference does not belong in privileged kernel code. Define a provider-independent inference service with bounded requests, asynchronous responses, model capabilities and trusted usage reporting.
+
+Core 0.11.171 adds one approved model plan over Native HTTPS. The goal grants one exchange to a configured peer and model. The user-space service checks that Ollama reports local-only mode and submits a fixed planning prompt. The reply contains the search or skip decision and the reported token usage. Signed RV64 and AMD64 builds reached a local Ollama instance through an approved TLS endpoint. Both returned search with 55 prompt tokens and 10 generated tokens. [Native model plan walkthrough](https://github.com/clavenar/core/blob/622689e23e4302f619bbae84b635861e00dc11f6/docs/qemu-walkthroughs.md#ask-for-a-native-model-plan)
 
 | Deployment | Role |
 |---|---|
@@ -2175,7 +2177,7 @@ The Linux route walkthrough attaches QEMU's VirtIO NIC to TAP and uses Linux for
 |---|---|
 | Device and IP configuration | Validate static address, resolver and route configuration on additional deployed networks. Physical NIC drivers require board-specific support and DMA isolation. |
 | HTTPS | Extend the approved request shapes and define response limits for each new operation. |
-| Services | Extend the supported subset of approved tool schemas as needed and carry provider requests where required. Keep credentials in trusted user-space services. |
+| Services | Extend the supported subset of approved tool schemas and the bounded inference contracts as needed. Keep credentials in trusted user-space services. |
 | Policy and accounting | Admit additional operations through scoped grants. Check each new connection and redirect against destination policy. Extend traffic accounting to additional approved services. |
 
 In the standalone design, agents request network operations through `modeld` and `mcpd`. Conventional applications can request scoped network authority. Confidentiality policies also require trusted data provenance and explicit declassification at egress. [smoltcp project](https://github.com/smoltcp-rs/smoltcp)

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Architecture draft 0.226 and layout 0.198 record the approved Native HTTPS model plan and its measured Ollama exchange at Core 0.11.171. [Native model plan](https://github.com/clavenar/core/blob/622689e23e4302f619bbae84b635861e00dc11f6/docs/qemu-walkthroughs.md#ask-for-a-native-model-plan)
 - Architecture draft 0.225 records the Core 0.11.164 first-flush recovery qualification and two pinned Native MCP arguments through Core 0.11.169. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47453686420) · [Native peer checks](https://github.com/clavenar/core/blob/9751b13553c38a2b24345df3a873439f9630430c/docs/qemu-walkthroughs.md#select-an-https-peer-per-goal)
 - Architecture draft 0.224 records the Core 0.11.162 Ubuntu qualification and pinned Native MCP scalar arguments through Core 0.11.168. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47452239611) · [Native network profile](https://github.com/clavenar/core/blob/6e06aaeddc3f3d1ab6fadef99a0fd0772f0a501c/README.md#configure-a-native-network-profile)
 - Architecture draft 0.223 records typed Native MCP outcomes, read-only resource checkpoint recovery and the required network roster through Core 0.11.167. [Resource recovery walkthrough](https://github.com/clavenar/core/blob/427890520edb7acb2b086a6b1613092d03b18b0d/docs/qemu-walkthroughs.md#read-an-approved-mcp-resource-over-native-https)
