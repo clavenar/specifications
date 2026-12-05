@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.246 — 5 December 2026**
+**Architecture and vision — draft 0.247 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -1815,7 +1815,9 @@ A local Unix socket is sufficient for the initial SDK and CLI. Remote APIs requi
 
 ### 31.3 Mapping goal objects to Linux resources
 
-The daemon owns the goal policy, lifecycle, provider budgets, event watches and audit records. A Linux worker has a private workspace. A delegated profile gives each active goal its own cgroup. Core 0.11.265 implements the first level of Hosted child goals. An offline supervisor atomically reserves CPU allowances for children under a single ceiling. Each child inherits the pinned Linux sandbox and a wall-time limit at or below its supervisor's. The initial authority covers pinned worker execution, private result collection and status. The supervisor can cancel its active children, and schema 31 preserves lineage and reservations in backups. [Hosted child goals](https://github.com/clavenar/core/blob/af1b31baa34f0b6457019f4c100a9034970d2b38/README.md#reserve-cpu-for-hosted-child-goals)
+The daemon owns the goal policy, lifecycle, provider budgets, event watches and audit records. A Linux worker has a private workspace. A delegated profile gives each active goal its own cgroup. Core 0.11.265 implements one level of Hosted child goals. An offline supervisor atomically reserves CPU allowances for children under a single ceiling. Each child inherits the pinned Linux sandbox and a wall-time limit at or below its supervisor's. Core 0.11.266 records the measured CPU charge with the child outcome and returns unused allowance in the same commit. [Hosted child goals](https://github.com/clavenar/core/blob/fa465f01cb3b7887e0fb45f88c57de248cce3b2f/README.md#reserve-cpu-for-hosted-child-goals)
+
+Core 0.11.267 lets a child select an exact sealed input grant from its supervisor. Revocation drains the children using that grant and preserves independent siblings. Ledger schema 33 records the source grant ID and input digest. Core 0.11.268 lets the owner supply the identical bytes after restart and restores the source grant and its queued child grants atomically with their original IDs. [Hosted delegation and recovery](https://github.com/clavenar/core/blob/fa465f01cb3b7887e0fb45f88c57de248cce3b2f/hosted/clavenard/src/goals/hierarchy.rs)
 
 | Abstraction | Hosted implementation | Native implementation |
 |---|---|---|
