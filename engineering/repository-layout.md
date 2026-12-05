@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.222\
+**Document revision:** 0.223\
 **Date:** 5 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.283 and `clv-abi` 0.0.268. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.288 and `clv-abi` 0.0.268. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -15,7 +15,7 @@ Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.283 and `clv-a
 
 Clavenar has three deployment modes. Native is the Rust kernel and userland shared by Bare Metal and Virtual.
 
-- **Bare Metal** runs the native kernel directly on supported physical hardware, a later platform target.
+- **Bare Metal** runs the native kernel directly on a physical board. Current HiFive Unleashed boot and storage qualification uses the emulated board in QEMU. [Reference deployment profiles](https://github.com/clavenar/core/blob/main/ROADMAP.md#reference-deployment-profiles)
 - **Hosted** runs a Linux daemon that owns goal records and supervises approved Linux or Wasm workers and the optional measured AMD64/KVM Goal Machine.
 - **Virtual** runs the native kernel as a VM guest. RV64 boots on QEMU `virt` and AMD64 boots on the QEMU PC with TCG or KVM. The launcher can lease a disposable guest on either target and retain an artifact for the owner's review before export. [Managed goal lifecycle](https://github.com/clavenar/core/blob/20cbf3b9a4f61876fca369916a7eb20e0cbb1aa6/platforms/qemu-riscv64-virt/machine_lease.py)
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.275 Ubuntu qualification checked eleven Virtual restores, 167 Native policy cases, 256 Native network cases and the managed Secret lifecycle on four VM profiles. Offline verification checked all thirteen goal creation layouts and the Hosted schema 33 switch and rollback. [Core 0.11.283 source](https://github.com/clavenar/core/tree/0d1dc00c47c09d961625d192f724fec34cef331c) · [Ubuntu qualification](https://github.com/clavenar/core/actions/runs/47528264799)
+These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.280 Ubuntu qualification checked eleven Virtual restores, 169 Native policy cases and 256 Native network cases. Offline verification checked fourteen goal creation layouts, the Hosted schema 33 switch and rollback, and both writable-page ceilings in the Virtual handoff. [Core 0.11.288 source](https://github.com/clavenar/core/tree/7eb3680cc236df8965bcd3fa93efcc5f9fdaebcb) · [Ubuntu qualification](https://github.com/clavenar/core/actions/runs/47533328821)
 
 | Concern | Entry points |
 | --- | --- |
@@ -74,12 +74,12 @@ These entry points cover both native targets and the Linux, Wasm, QEMU KVM and F
 | RV64 firmware boot | `xtask/rv64_image.py` builds the flat boot image and FAT volume. `platforms/qemu-riscv64-virt/uboot_media.py` checks the Extlinux entry and payloads. `unleashed_sd.py` assembles and verifies the full SD image, including an optional approved tree journal. The Goal Machine records the firmware digests and verifies the guest's boot measurements. |
 | Distributed trials | `xtask/rank_experiment.py` checks coordinator approval, assigns workers and verifies signed shards before merging their replies. Plans can pin each executor's Linux boot, signed native archive, VMM and firmware. Classifier plans assign feature windows and can require agreement between replicas. `.github/workflows/rank-deployment.yml` exercises two independently provisioned runners with `tests/verify_rank_deployment.py`. |
 | AMD64 firmware boot | `xtask/amd64_media.py` builds the UEFI image, `native/kernel/portable/src/multiboot2.rs` validates the handoff, and `tests/verify_amd64_media.py` measures embedded boot files and exercises optical and USB recovery. |
-| Hosted control plane | `hosted/clavenard/src/local.rs` owns the Unix socket. `goals.rs` owns goal records and routes operations under `goals/`. `goals/hierarchy.rs` admits CPU and memory reservations, checks shared deadlines and delegates sealed input for offline children. `signals.rs` waits for the boot-clock deadline. `goals/worker.rs` drains workers and settles their outcomes, usage and limit events with `store.rs`. `mcp.rs` serves a digest-approved audit summary for one closed goal over stdio. |
+| Hosted control plane | `hosted/clavenard/src/local.rs` owns the Unix socket. `goals.rs` owns goal records and routes operations under `goals/`. `goals/hierarchy.rs` checks CPU and memory reservations, child slots and shared deadlines, and delegates sealed input to offline children. `signals.rs` waits for the boot-clock deadline. `goals/worker.rs` drains workers and settles their outcomes, usage and limit events with `store.rs`. `mcp.rs` serves a digest-approved audit summary for one closed goal over stdio. |
 | Hosted denial watches | `hosted/clavenard/src/reflex.rs` records each watch and its expiry in the event transaction. `boot_deadline.rs` supplies the clock for watches and publication approvals. `goals/reflex_api.rs` checks the deadline before revoking the bound input grant. |
-| Hosted execution and recovery | Under `hosted/clavenard/src/`, `backend.rs` resolves approved policy digests and `linux_elf.rs` checks the worker and its interpreter. `sandbox.rs` configures Bubblewrap and mounts approved runtime and input files. `process.rs` supervises Linux, KVM launcher and provider child processes. `bin/clavenar-wasm-worker.rs` embeds the shared interpreter. `cgroup.rs`, `checkpoint.rs` and `audit.rs` measure worker resources, track logical checkpoints and verify exported audits. [Hosted profile selection](https://github.com/clavenar/core/blob/f68b69bd/README.md#select-an-approved-hosted-sandbox-profile) |
+| Hosted execution and recovery | Under `hosted/clavenard/src/`, `backend.rs` resolves approved policy digests and `linux_elf.rs` checks the worker and its interpreter. `sandbox.rs` configures Bubblewrap, the private `/work` quota and read-only mounts for approved runtime and input files. `process.rs` supervises Linux, KVM launcher and provider child processes. `bin/clavenar-wasm-worker.rs` embeds the shared interpreter. `cgroup.rs`, `checkpoint.rs` and `audit.rs` measure worker resources, track logical checkpoints and verify exported audits. [Hosted profile selection](https://github.com/clavenar/core/blob/f68b69bd/README.md#select-an-approved-hosted-sandbox-profile) |
 | Hosted packaging and recovery | `xtask/hosted_release.py` builds, verifies and selects the Linux release. `hosted/systemd/` holds the user service. Under `hosted/clavenard/src/`, `machine.rs` validates KVM worker receipts, `machine/launcher.rs` snapshots measured launcher modules and `backup.rs` verifies offline ledger and publication snapshots. |
 | Deployment acceptance and experiments | `tests/verify_deployment_release.py` compares pinned packages, portable output and archive recovery. `tests/verify_native_pair.py` qualifies journal handoff across architectures and releases. `tests/verify_native_network.py` binds host observations to the case roster digest and measured kernel images. `tests/verify_native_device_io.py` measures QEMU block activity during the shared publication and checkpoint scenarios. `xtask/rank_experiment.py` runs board-specific and named executor trials, verifies signed shard packages and retains the evidence for offline review. |
-| Hosted effects and review | `hosted/clavenard/src/goals.rs` records the owner ceilings for tokens, inference requests and MCP calls. `goals/effects.rs` applies them during provider admission. `ledger.rs` and `tool_ledger.rs` track held and charged amounts, and `store.rs` preserves measured outcomes for recovery. `hosted/broker_effect.py` calls the loopback adapters. `publication.rs` compares approved archives, records the approval deadline and reconciles the reviewed file. `tests/verify_hosted_service.py` checks packaged recovery and archive handoff. |
+| Hosted effects and review | `hosted/clavenard/src/goals.rs` records the owner ceilings for tokens, inference requests, fixed mock request cost and MCP calls. `goals/effects.rs` checks the pinned provider. `ledger.rs` and `tool_ledger.rs` enforce reservations and compute held and charged amounts. `store.rs` validates the retained budgets and preserves measured outcomes for recovery. `hosted/broker_effect.py` calls the loopback adapters. `publication.rs` compares approved archives, records the approval deadline and reconciles the reviewed file. `tests/verify_hosted_service.py` checks packaged recovery and archive handoff. |
 
 #### RV64 baseline tree at 0.4.0
 

@@ -10,25 +10,25 @@ This repository publishes the Clavenar architecture and engineering layout.
 
 ## Verified prototype
 
-The Core **0.11.142** paired qualification on Ubuntu 26.04 used
-`clv-abi` **0.0.242** and Linux Hosted **0.1.1**. It checked the signed
-packages and their upgrade from Core 0.11.132. [Ubuntu CI evidence](https://github.com/clavenar/core/actions/runs/47428415014/attempts/2)
+The Core **0.11.280** paired qualification on Ubuntu 26.04 used
+`clv-abi` **0.0.268** and Linux Hosted **0.1.1**. It checked the signed
+packages and their upgrade from Core 0.11.275. [Ubuntu CI evidence](https://github.com/clavenar/core/actions/runs/47533328821)
 
 | Deployment | Verified behavior |
 | --- | --- |
-| Native | The verifier checked the policy and network rosters on RV64 TCG, AMD64 TCG and AMD64 KVM, four Native upgrade paths, and an SD publication and recovery on the emulated HiFive Unleashed. |
-| Hosted | The installed service passed the schema 16 to 17 upgrade and rollback. It recovered a settled model reply and an MCP reply after restart, with one call to each provider. The approved WASI file command ran through Hosted Wasm and both Goal Machine profiles. |
-| Virtual | All eleven profiles recovered the same five-row classifier reply and import inspection. They include direct QEMU, U-Boot, AMD64 optical and USB UEFI, QEMU microVM and Firecracker. |
+| Native | All three QEMU profiles passed 169 policy cases and 256 network cases. The run covered four Native upgrade paths and SD publication and recovery on the emulated HiFive Unleashed. |
+| Hosted | The installed service switched releases and rolled back in place at ledger schema 33. Recovery preserved the original sealed archive grants and settled the child worker's measured CPU usage. |
+| Virtual | All eleven profiles recovered the same classifier reply and WASI import inspection. Confidential checkpoint handoff preserved both writable-page ceilings through resume and cancellation in both architecture directions. |
 
 The verifier ties the three packages to one source revision and ABI.
 Offline review checks the signed report against the exact release and
 predecessor archives. [Deployment profiles and verification](https://github.com/clavenar/core/blob/main/ROADMAP.md#reference-deployment-profiles)
 
-Local verification of the signed Hosted package through Core **0.11.148**
-covered sandbox profile selection, archive review and handoff, and
-recovery of a finished worker from an approved backup. The installed
-service also passed the ledger schema 17 to 18 upgrade and rollback.
-[Hosted verification](https://github.com/clavenar/core/blob/2684096a/ROADMAP.md#hosted)
+Local verification of the signed Core **0.11.287** Hosted package checked
+private workspace quotas after backup and restore, and the ledger
+schema 37 to 38 upgrade and rollback. The previous release verified the
+owner's simulated model spending ceiling and its reservation lifecycle.
+[Hosted verification](https://github.com/clavenar/core/blob/93ae9f3c5b27902f5cc6a87687000364a6886568/ROADMAP.md#hosted)
 
 ## Earlier RV64 evidence
 

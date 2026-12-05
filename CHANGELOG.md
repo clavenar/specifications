@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Architecture draft 0.251 and layout 0.223 refresh the paired Ubuntu baseline and document Hosted child slots, simulated model cost and workspace quotas through Core 0.11.288. [Architecture and vision](architecture/architecture-and-vision.md#9-resource-accounting-and-economic-budgets) · [Repository layout](engineering/repository-layout.md#21-current-core-tree)
+- Architecture drafts 0.246–0.250 and layouts 0.218–0.222 cover Hosted child CPU and memory reservations, sealed input recovery and supervisor deadlines, along with Native writable-page ceilings and Virtual checkpoint handoff.
+- Architecture drafts 0.237–0.245 and layouts 0.209–0.217 document Confidential, Internal and Secret execution, measured recovery, Native launch handle mapping and timed Hosted denial watches.
+- Architecture drafts 0.234–0.236 and layouts 0.206–0.208 document Hosted provider ceilings and reviewed Native file replacement, deletion and tree recovery.
+- Architecture drafts 0.227–0.233 and layouts 0.199–0.205 record Native model checkpoints, budget enforcement, managed recovery, reviewed publication and offline replay.
 - Architecture draft 0.226 and layout 0.198 record the approved Native HTTPS model plan and its measured Ollama exchange at Core 0.11.171. [Native model plan](https://github.com/clavenar/core/blob/622689e23e4302f619bbae84b635861e00dc11f6/docs/qemu-walkthroughs.md#ask-for-a-native-model-plan)
 - Architecture draft 0.225 records the Core 0.11.164 first-flush recovery qualification and two pinned Native MCP arguments through Core 0.11.169. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47453686420) · [Native peer checks](https://github.com/clavenar/core/blob/9751b13553c38a2b24345df3a873439f9630430c/docs/qemu-walkthroughs.md#select-an-https-peer-per-goal)
 - Architecture draft 0.224 records the Core 0.11.162 Ubuntu qualification and pinned Native MCP scalar arguments through Core 0.11.168. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47452239611) · [Native network profile](https://github.com/clavenar/core/blob/6e06aaeddc3f3d1ab6fadef99a0fd0772f0a501c/README.md#configure-a-native-network-profile)

@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.250 — 5 December 2026**
+**Architecture and vision — draft 0.251 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -13,7 +13,7 @@
 
 Offline verification matched the same 34 release and SDK archives, with 57 native job receipts and eight VM snapshots per environment. The Ubuntu lab used nested KVM. Every VM recovered the queued WASI reply and a read-only journal under delegated Linux resource limits. A later replay used the original native WASI workers from all 13 retained SDK pairs on each reference native profile. Nine pairs produced the expected result. The four workers with exact-version checks refused the newer ABI before reading input. Both signed host reports recorded ext4 for native journal measurements. [Paired deployment verifier](https://github.com/clavenar/core/blob/ff0259f2/README.md#verify-one-deployment-revision) · [Original SDK worker checks](https://github.com/clavenar/core/blob/67aab2a1/tests/verify_deployment_release.py)
 
-The Core 0.11.142 paired Ubuntu run checked eleven Virtual recovery profiles, including QEMU microVM and Firecracker, with a five-row classifier workload. Separate Ubuntu runners reproduced the twelve-row result from the signed Core 0.11.132 packages. [Paired Ubuntu deployment](https://github.com/clavenar/core/actions/runs/47428415014/attempts/2) · [Distributed verification](https://github.com/clavenar/core/actions/runs/47424875992)
+The Core 0.11.280 paired Ubuntu run checked 169 Native policy cases, 256 network cases and eleven Virtual recovery profiles, including QEMU microVM and Firecracker. Offline verification checked all fourteen goal creation layouts and both writable-page ceilings in the Confidential checkpoint handoff. Separate Ubuntu runners reproduced a twelve-row classifier result from the signed Core 0.11.132 packages. [Paired Ubuntu deployment](https://github.com/clavenar/core/actions/runs/47533328821) · [Distributed verification](https://github.com/clavenar/core/actions/runs/47424875992)
 
 Hosted retains approved input receipts through release switching and reissues the same approved bytes after rollback. The paired run checked same-schema switching and direct migrations from schemas 14 and 15 to schema 16. Each migration restored the approved pre-upgrade backup and reactivated the preserved upgraded ledger. The Hosted KVM profile retains the classifier result and measures guest CPU separately from Linux cgroup usage. The Core 0.10.202 GitHub runner independently checked systemd restart, backup recovery and guarded selection. [Hosted installation and recovery](https://github.com/clavenar/core/blob/bcc6a28c/README.md#switch-or-roll-back-an-installed-hosted-release) · [Hosted CI run](https://github.com/clavenar/core/actions/runs/47115470581)
 
@@ -356,6 +356,8 @@ Core 0.11.179 checks the owner's model token ceiling before sending frames or wr
 Core 0.11.194–0.11.196 add owner ceilings for Hosted model tokens, MCP calls and inference requests. Token and MCP reservations use the lower of the owner ceiling and pinned definition allowance. The request allowance counts one model dispatch regardless of its token use. A pending or unknown outcome holds the request and a cancellation before dispatch releases it. Hosted ledger schema 21 records the three ceilings in goal status, checkpoints and audits. Signed builds verified migrations from schema 18 through 21 and rollback from pinned backups. [Hosted goal limits](https://github.com/clavenar/core/blob/9411ba551a667c16b5c67b4c04dc2ed604421357/README.md#run-a-supervised-hosted-goal)
 
 All monetary examples use integer millionths of a US dollar. Before dispatch, the trusted inference broker reserves a bound covering billable input, maximum output and applicable fees. A goal requiring a hard cost ceiling can use only providers and request types with an enforceable upper bound. The broker reconciles confirmed usage once and keeps the reservation for an unknown outcome. It holds provider credentials and controls access to the endpoint.
+
+Core 0.11.286 implements a fixed simulated charge for a pinned Hosted mock provider. The owner sets the ceiling in millionths of a US dollar. Each request holds the fixed charge before dispatch. A confirmed completion or failure settles it once, an unknown result keeps it held, and cancellation before dispatch releases it. Schema 37 retains the approved price and the ceiling in the goal record and checkpoint. [Hosted provider budgets](https://github.com/clavenar/core/blob/7eb3680cc236df8965bcd3fa93efcc5f9fdaebcb/README.md#set-hosted-provider-budgets)
 
 On exhaustion, stop issuing new work, suspend or cancel the agent according to policy, notify its supervisor, preserve its checkpoint if authorized and release unused reservations. Cancellation may not eliminate the cost of an already submitted request.
 
@@ -1830,6 +1832,10 @@ Core 0.11.269 applies the same delegation to read-only workspace archives for ap
 Core 0.11.281 lets an offline supervisor set a combined memory ceiling. An admitted child reserves its pinned Linux cgroup memory limit through queueing and execution. Schema 34 releases the reservation in the transaction that settles the child outcome. Core 0.11.282 adds signed recovery evidence for the held reservation, the refusal of an excess child and release after archive reissue and completion. [Hosted child budgets](https://github.com/clavenar/core/blob/304c533b72be728e7925898ba6471cfa3544c793/README.md#reserve-cpu-for-hosted-child-goals)
 
 Core 0.11.283 lets the supervisor set one shared wall deadline from goal creation. A Linux boot-clock timer wakes the idle daemon when it expires. The daemon drains running children, settles queued children as timed out and refuses new admission or input reissue while terminal writes are pending. Schema 35 retains the deadline across restart and treats a deadline from another boot as elapsed. [Hosted supervisor deadline](https://github.com/clavenar/core/blob/0d1dc00c47c09d961625d192f724fec34cef331c/README.md#reserve-cpu-for-hosted-child-goals)
+
+Core 0.11.284 qualifies restoration of the same archive backup before and after the shared deadline. Core 0.11.285 adds the supervisor's child-count ceiling in schema 36. A queued or running child takes one slot until its terminal outcome commits, including when the child spends its full CPU reservation. [Hosted child count and deadline recovery](https://github.com/clavenar/core/blob/e7d9bd3aa30a6da2f7144a080d428a0ccd6dadf7/README.md#reserve-cpu-for-hosted-child-goals)
+
+Core 0.11.287 lets a Hosted Linux goal narrow its private `/work` filesystem quota in 4 KiB increments up to 64 KiB. Schema 38 preserves the quota and the sandbox pin. The restored goal starts with a fresh workspace and the same quota. [Hosted workspace quota](https://github.com/clavenar/core/blob/7eb3680cc236df8965bcd3fa93efcc5f9fdaebcb/README.md#limit-the-hosted-workspace)
 
 | Abstraction | Hosted implementation | Native implementation |
 |---|---|---|
