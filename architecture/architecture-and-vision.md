@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.229 — 5 December 2026**
+**Architecture and vision — draft 0.230 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -351,6 +351,8 @@ budget:
 
 The Native HTTPS service charges request-tagged transmit and receive frames to the goal. Core 0.11.176 reserves 2,080 tokens before admitting the fixed model exchange and settles with the counts in a verified reply. An exchange that sent frames and ended without a verified reply retains its reservation. The shell reports the live and most recently closed balances. [Native model token balance](https://github.com/clavenar/core/blob/991f524dbb7db4a5b181a9571ec9fbcf62992365/docs/native-syscall-abi.md#native-model-token-balance)
 
+Core 0.11.179 checks the owner's model token ceiling before sending frames or writing a pending checkpoint. Core 0.11.180 applies the ceiling to managed Native goals and records the settled charge. The Core 0.11.181 paired check verifies settlement with a ceiling of 2,080 tokens and refusal with a ceiling of 2,079 tokens on RV64 and AMD64. [Managed Native model budget](https://github.com/clavenar/core/blob/149da77ad17581d551b0d32cbb0b8b570f9ec2fd/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
+
 All monetary examples use integer millionths of a US dollar. Before dispatch, the trusted inference broker reserves a bound covering billable input, maximum output and applicable fees. A goal requiring a hard cost ceiling can use only providers and request types with an enforceable upper bound. The broker reconciles confirmed usage once and keeps the reservation for an unknown outcome. It holds provider credentials and controls access to the endpoint.
 
 On exhaustion, stop issuing new work, suspend or cancel the agent according to policy, notify its supervisor, preserve its checkpoint if authorized and release unused reservations. Cancellation may not eliminate the cost of an already submitted request.
@@ -412,6 +414,8 @@ Core 0.11.173 carries a model checkpoint through the managed backup and restore 
 Core 0.11.174 retains the initial Native checkpoint when a producer lease expires after durable launch and the operator requested retention. In each signed cross-architecture check, Ollama received one decision request and its response was held past the lease. The read-only restore reported an unknown outcome and issued zero requests. [Inspect an expired producer's checkpoint](https://github.com/clavenar/core/blob/33883980569cb07e1540c61720657573daf30255/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
 
 Core 0.11.175 adds model checkpoint recovery to paired release qualification. The verifier binds the approved action, measured counts, retained journal and read-only recovery to the signed Native builds. Core 0.11.177 retains the measured counts when the reply allowance withholds the decision. Signed RV64 and AMD64 builds recovered the limited receipt in both directions. [Paired model checkpoint qualification](https://github.com/clavenar/core/blob/4353d7cbc3a7cf5b4a0ac798871e231f95bc1feb/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call) · [Native checkpoint ABI](https://github.com/clavenar/core/blob/76ada1b5709046eed95292a45411b3aae96fb20b/docs/native-syscall-abi.md#native-mcp-checkpoint)
+
+Core 0.11.178 omits the verified body's length and digest from the model audit when the reply allowance cannot carry the decision. Status, frame charges and measured token usage remain available to the owner. [Model token accounting and audit](https://github.com/clavenar/core/blob/116ff038c7bc8cb4b99b06733bd1ee27f045d388/docs/native-syscall-abi.md#native-model-token-balance)
 
 | Deployment | Role |
 |---|---|
