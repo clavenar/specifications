@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.232 — 5 December 2026**
+**Architecture and vision — draft 0.233 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -440,6 +440,10 @@ Core 0.11.184 runs the pinned plan in the existing managed `native-search` goal.
 
 Core 0.11.185 lets the owner apply a recovered search decision in a fresh offline goal. Core 0.11.186 verifies the selected file against an approved snapshot and includes the file and local result digests in the receipt. Signed RV64 and AMD64 builds verified matching and empty results in both directions. [Apply a recovered model decision](https://github.com/clavenar/core/blob/2bb320e81ab6555d2c9ec9f09ee586c492b0b10c/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
 
+Core 0.11.187 adds that offline search to signed paired qualification. Core 0.11.188 adds it to the Ubuntu deployment workflow with a controlled local model fixture. The verifier checks the approved tree, selected file, saved decision and settled usage in both Native directions. [Paired model verification](https://github.com/clavenar/core/blob/e31c4e59ce6bcc4972c3b4e3c5c7e6e742d240ab/tests/verify_native_tap.py)
+
+Core 0.11.189 lets a matching search stage a rename in the private tree for independent review. Core 0.11.190 verifies the saved decision, committed file and reviewed batch when backing up and restoring the publication. Core 0.11.191 exports the reviewed bytes with the original publisher, backup and approval identities in the Native receipt. A signed Hosted worker sealed those bytes and retained their provenance through backup and restart in both Native directions. [Review and hand off a model publication](https://github.com/clavenar/core/blob/6c74e53dc194c6d0cbc21c04bc136f51d6c0c5ef/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
+
 ## 12. Transactional autonomy and versioned filesystem
 
 A distinguishing user-facing feature is the ability to inspect and undo an agent's changes. Build on the hierarchical RamFS and eventually a persistent copy-on-write filesystem.
@@ -508,6 +512,8 @@ Audit logs should be append-only to ordinary agents, access-controlled, bounded,
 ### 13.1 Replay and inspection
 
 Replay can substitute recorded model responses and external inputs for live requests. Accurate deterministic replay requires recording or controlling all relevant sources of nondeterminism, including timing, random numbers, interrupts and concurrency. Replaying a run must not resend real external actions by default. Logical agent checkpoints are easier to implement than complete process or system snapshots.
+
+Core 0.11.192 replays the saved search against the exact published file in an approved tree. The Native guest checks the recorded decision and tree on read-only disks under the offline egress policy. The operator pins the file and tree digests, and the launcher checks the bundle's peer trust anchor before boot. [Replay a reviewed model decision](https://github.com/clavenar/core/blob/eba02c9a4f297aa6140037439271cf11f549b19b/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
 
 ### 13.2 Agent-native virtual filesystem
 
