@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.213\
+**Document revision:** 0.214\
 **Date:** 5 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.246 and `clv-abi` 0.0.260. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.249 and `clv-abi` 0.0.260. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.237 Ubuntu qualification checked eleven Virtual restores, including AMD64 QEMU microVM and Firecracker. It matched the Confidential classifier result across Native and Hosted profiles. [Core 0.11.246 source](https://github.com/clavenar/core/tree/1d98cde04dc94aff7ca548b654dfa9413955f376) · [Deployment qualification](https://github.com/clavenar/core/actions/runs/47503166785)
+These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.237 Ubuntu qualification checked eleven Virtual restores, including AMD64 QEMU microVM and Firecracker. The local Core 0.11.248 check matched both Confidential and Internal classifier results across six Native and Hosted profiles. [Core 0.11.249 source](https://github.com/clavenar/core/tree/fc71cad4401343130ddeb149f8737a0e59f741d6) · [Ubuntu qualification](https://github.com/clavenar/core/actions/runs/47503166785)
 
 | Concern | Entry points |
 | --- | --- |
@@ -76,7 +76,7 @@ These entry points cover both native targets and the Linux, Wasm, QEMU KVM and F
 | Hosted execution and recovery | Under `hosted/clavenard/src/`, `backend.rs` resolves approved policy digests and `linux_elf.rs` checks the worker and its interpreter. `sandbox.rs` configures Bubblewrap and mounts approved runtime and input files. `process.rs` supervises Linux, KVM launcher and provider child processes. `bin/clavenar-wasm-worker.rs` embeds the shared interpreter. `cgroup.rs`, `checkpoint.rs` and `audit.rs` measure worker resources, track logical checkpoints and verify exported audits. [Hosted profile selection](https://github.com/clavenar/core/blob/f68b69bd/README.md#select-an-approved-hosted-sandbox-profile) |
 | Hosted packaging and recovery | `xtask/hosted_release.py` builds, verifies and selects the Linux release. `hosted/systemd/` holds the user service. Under `hosted/clavenard/src/`, `machine.rs` validates KVM worker receipts, `machine/launcher.rs` snapshots measured launcher modules and `backup.rs` verifies offline ledger and publication snapshots. |
 | Deployment acceptance and experiments | `tests/verify_deployment_release.py` compares pinned packages, portable output and archive recovery. `tests/verify_native_pair.py` qualifies journal handoff across architectures and releases. `tests/verify_native_network.py` binds host observations to the case roster digest and measured kernel images. `tests/verify_native_device_io.py` measures QEMU block activity during the shared publication and checkpoint scenarios. `xtask/rank_experiment.py` runs board-specific and named executor trials, verifies signed shard packages and retains the evidence for offline review. |
-| Hosted effects and review | `hosted/clavenard/src/goals.rs` records the owner ceilings for tokens, inference requests and MCP calls. `goals/effects.rs` applies them during provider admission. `ledger.rs` and `tool_ledger.rs` track held and charged amounts, and `store.rs` preserves measured outcomes for recovery. `hosted/broker_effect.py` calls the loopback adapters. `publication.rs` compares approved archives and reconciles the reviewed file. `tests/verify_hosted_service.py` checks packaged recovery and archive handoff. |
+| Hosted effects and review | `hosted/clavenard/src/goals.rs` records the owner ceilings for tokens, inference requests and MCP calls. `goals/effects.rs` applies them during provider admission. `ledger.rs` and `tool_ledger.rs` track held and charged amounts, and `store.rs` preserves measured outcomes for recovery. `hosted/broker_effect.py` calls the loopback adapters. `publication.rs` compares approved archives, records the approval deadline and reconciles the reviewed file. `tests/verify_hosted_service.py` checks packaged recovery and archive handoff. |
 
 #### RV64 baseline tree at 0.4.0
 

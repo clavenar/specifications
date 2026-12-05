@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.241 — 5 December 2026**
+**Architecture and vision — draft 0.242 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -657,6 +657,8 @@ Core 0.11.241 carries Internal classification through managed Native checkpoint 
 
 Core 0.11.243 protects Hosted Internal model decisions in standard receipts and closed audits. Ledger schema 26 adds a salted commitment to the exact model operations in new Internal checkpoints. The private ledger holds the salt through backup and restore, and the owner can explicitly inspect earlier protected manifests. Core 0.11.246 checks that policy through signed Hosted recovery qualification. [Hosted Internal recovery](https://github.com/clavenar/core/blob/1d98cde04dc94aff7ca548b654dfa9413955f376/README.md#restrict-a-hosted-goal-to-approved-inference)
 
+Core 0.11.247 carries Internal WASI input and protected results through Hosted QEMU KVM and Firecracker Goal Machines. The local Core 0.11.248 check matched the same result and import digests on those machines, Hosted Linux, RV64 TCG, AMD64 TCG and AMD64 KVM. The verifier reconstructs each classified boot archive and checks Hosted inference accounting against a pinned fixture. [Paired classification checks](https://github.com/clavenar/core/blob/c864ad8606bfbb861bc5e6596081ab6bbc3d3bbd/ROADMAP.md#v08-hardening)
+
 Decline a workload if a required channel cannot enforce its label. Finer tracking and explicit declassification need separate evidence under the threat model.
 
 ## 16. Human approval and prompt-injection containment
@@ -680,6 +682,8 @@ flowchart TD
 **Figure 16.** Validation and authorization flow for untrusted model-proposed operations.
 
 Approval satisfies an additional condition on an already authorized operation. Bind it to the caller and goal, the canonical operation and arguments, target and relevant versions, and an expiry. The trusted dispatcher checks current rights and consumes the approval once for that operation. A changed target, diff or base requires fresh review. An authorized operator can grant additional rights through a separate, audited delegation. Protect the trusted approval UI from agent spoofing.
+
+Core 0.11.249 records a five-minute deadline when the Hosted owner approves an exact publication review. The deadline survives a daemon restart within the same Linux boot. After expiry or a host reboot, a new commit requires approval again. Recovery can still reconcile a recorded intent against the already installed file. A signed schema 27 backup migrated to schema 28 with its published file and audit intact. [Hosted archive approval](https://github.com/clavenar/core/blob/fc71cad4401343130ddeb149f8737a0e59f741d6/README.md#review-the-changes-in-a-hosted-file-archive)
 
 ### 16.1 Example policy for a file organizer
 
