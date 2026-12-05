@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.214\
+**Document revision:** 0.215\
 **Date:** 5 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.249 and `clv-abi` 0.0.260. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.253 and `clv-abi` 0.0.260. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,7 +45,7 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.237 Ubuntu qualification checked eleven Virtual restores, including AMD64 QEMU microVM and Firecracker. The local Core 0.11.248 check matched both Confidential and Internal classifier results across six Native and Hosted profiles. [Core 0.11.249 source](https://github.com/clavenar/core/tree/fc71cad4401343130ddeb149f8737a0e59f741d6) · [Ubuntu qualification](https://github.com/clavenar/core/actions/runs/47503166785)
+These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.246 Ubuntu qualification checked eleven Virtual restores, 256 Native network cases and sealed Internal checkpoint recovery. The local Core 0.11.253 check verified the managed Secret lifecycle on four VM profiles. [Core 0.11.253 source](https://github.com/clavenar/core/tree/c03fc30700718b5ac1f0da3100c2b72fe7d44083) · [Ubuntu qualification](https://github.com/clavenar/core/actions/runs/47507342498)
 
 | Concern | Entry points |
 | --- | --- |

@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.242 — 5 December 2026**
+**Architecture and vision — draft 0.243 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -649,6 +649,8 @@ The Core 0.11.237 Ubuntu qualification and offline review matched the Confidenti
 
 Core 0.11.233 and ABI 0.0.259 add Secret Native goals and files. Secret goals keep local input and output in guest memory and deny all checkpoint launches before journal writes. Core 0.11.234 supports the Secret label in a volatile Hosted Linux Wasm sandbox. Core 0.11.235 adds managed Secret search and WASI execution, with classified boot input staged in a sealed Linux memory file. [Native Secret goals](https://github.com/clavenar/core/blob/c08e2a7e07899c5a293d7fb8038ac31ebdc948d0/docs/qemu-walkthroughs.md#keep-a-native-secret-goal-in-ram) · [Hosted Secret goals](https://github.com/clavenar/core/blob/b4a5b5aa8c150469f5a4f7ccee7978f508c2bc59/README.md#keep-a-hosted-secret-goal-in-memory)
 
+Core 0.11.250 gives the owner a volatile log of the last 32 monitored denials and cumulative totals for a Hosted Secret goal. The daemon keeps the log through goal close and clears it on restart. Core 0.11.251 records Native Secret lifecycle and resource details while the supervisor checks protected digests in memory. Core 0.11.252 sends the derived archive digest over the private supervisor socket. The local Core 0.11.253 qualification checked matching and mismatched result approvals on RV64 TCG, AMD64 TCG, AMD64 KVM and Firecracker, then verified the saved records. [Hosted Secret events](https://github.com/clavenar/core/blob/ed886c65669a57e3f3ba68820330227ca339909a/README.md#keep-a-hosted-secret-goal-in-memory) · [Managed Native Secret qualification](https://github.com/clavenar/core/blob/c03fc30700718b5ac1f0da3100c2b72fe7d44083/ROADMAP.md#v08-hardening)
+
 Core 0.11.236 admits Internal goals in Hosted Linux with a pinned inference definition. Ledger schema 25 preserves the label and measured model receipts. The daemon denies MCP effects and publication, and requires explicit collection of protected results. [Hosted Internal goals](https://github.com/clavenar/core/blob/f652044b06939f434e40aa30cb2f1694ccfbe56a/README.md#restrict-a-hosted-goal-to-approved-inference)
 
 Core 0.11.238 and ABI 0.0.260 add Internal Native goals and RamFS files. The kernel admits the one-use model plan under an explicit grant and pinned HTTPS peer. Output protection applies to console, IPC replies and result audits. Core 0.11.239 preserves the label in local search and approved model checkpoints. RV64 TCG, AMD64 TCG and AMD64 KVM recovered saved model receipts through the protected collection path without another provider request. [Native Internal goals](https://github.com/clavenar/core/blob/6369959f3ba4c6c1685a8c14c06268fdb57e0635/docs/qemu-walkthroughs.md#restrict-a-native-goal-to-approved-inference)
@@ -657,7 +659,9 @@ Core 0.11.241 carries Internal classification through managed Native checkpoint 
 
 Core 0.11.243 protects Hosted Internal model decisions in standard receipts and closed audits. Ledger schema 26 adds a salted commitment to the exact model operations in new Internal checkpoints. The private ledger holds the salt through backup and restore, and the owner can explicitly inspect earlier protected manifests. Core 0.11.246 checks that policy through signed Hosted recovery qualification. [Hosted Internal recovery](https://github.com/clavenar/core/blob/1d98cde04dc94aff7ca548b654dfa9413955f376/README.md#restrict-a-hosted-goal-to-approved-inference)
 
-Core 0.11.247 carries Internal WASI input and protected results through Hosted QEMU KVM and Firecracker Goal Machines. The local Core 0.11.248 check matched the same result and import digests on those machines, Hosted Linux, RV64 TCG, AMD64 TCG and AMD64 KVM. The verifier reconstructs each classified boot archive and checks Hosted inference accounting against a pinned fixture. [Paired classification checks](https://github.com/clavenar/core/blob/c864ad8606bfbb861bc5e6596081ab6bbc3d3bbd/ROADMAP.md#v08-hardening)
+The Core 0.11.246 Ubuntu run verified restoration of the same Internal checkpoint commitment after one approved inference call. Offline review checked six signed archives, 256 Native network cases, eleven Virtual restores and the Hosted schema 25-to-26 migration and rollback. [Ubuntu paired qualification](https://github.com/clavenar/core/actions/runs/47507342498)
+
+Core 0.11.247 carries Internal WASI input and protected results through Hosted QEMU KVM and Firecracker Goal Machines. The local Core 0.11.248 check matched the same result and import digests on those machines, Hosted Linux, RV64 TCG, AMD64 TCG and AMD64 KVM. The verifier reconstructs each classified boot archive and checks Hosted inference accounting against a pinned fixture. Core 0.11.253 checks the shared AMD64 QEMU executable measurement for both accelerators. [Paired classification checks](https://github.com/clavenar/core/blob/c03fc30700718b5ac1f0da3100c2b72fe7d44083/ROADMAP.md#v08-hardening)
 
 Decline a workload if a required channel cannot enforce its label. Finer tracking and explicit declassification need separate evidence under the threat model.
 
