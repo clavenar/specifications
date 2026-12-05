@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.237 — 5 December 2026**
+**Architecture and vision — draft 0.238 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -533,6 +533,8 @@ Ubuntu qualification verified the published file and its Hosted measurement in b
 
 The Core 0.11.215 Ubuntu run verified restoration of the exact 256-byte nested file and undo of a creation in both Native directions. The signed Hosted package ran a KVM WASI workload with the measured launcher. The same qualification verified eleven Virtual restores, 254 Native network cases and migration from Hosted ledger schema 21 to 22 with backup-based rollback. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47489036706)
 
+The Core 0.11.221 Ubuntu run verified both directions of interrupted two-file rollback and recovery of a complete unconfirmed generation through a fresh approval. The same signed run checked the Native Confidential goal policy on RV64 TCG, AMD64 TCG and AMD64 KVM. Its Hosted packages retained ledger schema 22 and rolled back in place. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47493029142/attempts/1)
+
 ### 13.2 Agent-native virtual filesystem
 
 ```text
@@ -631,11 +633,15 @@ An agent can use raw or MCP stdio with its helper inside a guest-only goal. The 
 
 The boot shell creates a volatile protected file with `write --guest-only`. It echoes the command and path and accepts the file text and backspace edits silently. RamFS sets the policy on the file at creation. A write with a mismatched policy fails before truncation, and a retained handle keeps its file's policy after unlink. Rename grants, preservation descriptors and publication require ordinary writable sources. [Create a guest-only file](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#create-a-guest-only-ramfs-file)
 
-RamFS grants protected writable files and the read-only boot fixture `/guest-only.txt` only to guest-only goals. The kernel verifies live guest-only goal membership before copying bytes to a workload, including reads from files opened through directory handles. The boot shell uses `cat --show-protected` to inspect these files. The default shell read reports a protected file before copying data or advancing the cursor. The check uses the file bound to the handle, including after unlink and pathname reuse. A local MCP search uses its file and tool grants and read budget. A recovered writable file already named `/guest-only.txt` retains its ordinary access policy while it occupies that path. [Protected RamFS walkthrough](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#read-a-protected-ramfs-input)
+RamFS grants guest-only files and the read-only boot fixture `/guest-only.txt` to guest-only and Confidential goals. The kernel checks live goal membership and the file's label before copying bytes to a workload, including reads from files opened through directory handles. The default shell read reports a protected file before copying data or advancing the cursor. The boot shell uses `cat --show-protected` to inspect the file. The check uses the file bound to the handle, including after unlink and pathname reuse. A local MCP search uses its file and tool grants and read budget. A recovered writable file already named `/guest-only.txt` retains its ordinary access policy while it occupies that path. [Protected RamFS walkthrough](https://github.com/clavenar/core/blob/4ae8605020fcded2814f1196e14bc5af0b34494a/docs/qemu-walkthroughs.md#read-a-protected-ramfs-input)
 
 The kernel denies rename grants, staging and commit for guest-only goals. It also rejects creation requests that combine guest-only with durable renames. For denied staging attempts, the audit identifies the shell or agent and omits the requested basename. A denied commit leaves the shared RamFS tree and journal intact. [Guest-only rename walkthrough](https://github.com/clavenar/core/blob/13db70786135d99bcbeb4fdf75f25555115189dd/docs/qemu-walkthroughs.md#block-guest-only-rename-publication)
 
 Core 0.11.221 and ABI 0.0.257 implement the first label, Confidential. The owner chooses it at goal creation, before admitting sensitive input. The guest applies its protected file, reply and completion rules to the goal and its children. The local checkpoint stores the classification and recovery verifies it before restoring the goal. The Native roster checks a changed terminal classification and verifies broker denial before dispatch. [Confidential goal walkthrough](https://github.com/clavenar/core/blob/259e64bb78f866368a813d5a793487fe688648f4/docs/qemu-walkthroughs.md#classify-a-native-goal-as-confidential)
+
+Managed Native local searches and WASI commands confirm the Confidential label before granting input. Local checkpoint inspection, resume and cancellation require a pinned destination that supports the saved policy. Hosted Linux requires a pinned Wasm sandbox, denies provider operations and publication, and preserves the classification with ledger schema 23. Both systems require explicit collection of protected results by the owner or supervisor. [Native managed goals](https://github.com/clavenar/core/blob/4ae8605020fcded2814f1196e14bc5af0b34494a/docs/qemu-walkthroughs.md#classify-a-native-goal-as-confidential) · [Hosted Confidential goals](https://github.com/clavenar/core/blob/817cea847621d87e758c9aa2e42d8256338f9224/README.md#classify-a-hosted-wasm-goal-as-confidential)
+
+Core 0.11.227 and ABI 0.0.258 add the Confidential label to volatile RamFS files. On Core 0.11.228, the managed launcher can label per-run WASI stdin and preopened files in an approved boot archive. Confidential files require a Confidential goal for grants, directory lookup and reads. The boot shell retains explicit display authority. The paired verifier reconstructs each labeled classifier archive from the signed bundle's worker, module and input and checks its measured boot digest. [Native file ABI](https://github.com/clavenar/core/blob/4ae8605020fcded2814f1196e14bc5af0b34494a/docs/native-syscall-abi.md#ramfs) · [Paired qualification](https://github.com/clavenar/core/blob/e6bcd4a409cf0d657eed1517803f085e9d0fbdcf/ROADMAP.md#v08-hardening)
 
 The remaining label profiles need enforcement across children, IPC recipients, inference, tools, logs and artifact export. Decline a workload if a required channel cannot enforce its label. Finer tracking and explicit declassification need separate evidence under the threat model.
 

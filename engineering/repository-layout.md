@@ -1,13 +1,13 @@
 # Clavenar — Repository Layout
 
-**Document revision:** 0.209\
+**Document revision:** 0.210\
 **Date:** 5 December 2026\
 **Organization:** `clavenar`  
 **Primary repository:** `clavenar/core`  
 **Website:** `clavenar.io`  
 **Related document:** [Clavenar — Architecture and Vision](../architecture/architecture-and-vision.md)
 
-Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.221 and `clv-abi` 0.0.257. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
+Section 2.1 maps the Native, Hosted and Virtual code at Core 0.11.229 and `clv-abi` 0.0.258. The detailed RV64 tree records kernel 0.4.0, and the build walkthrough preserves the 0.3.46 commands at Core revision `13db707`. The target trees describe planned components. [Current Core tree](#21-current-core-tree) · [Historical build and boot](#131-build-and-boot-the-rv64-prototype)
 
 > One execution model, multiple deployment environments, a shared security contract.
 
@@ -45,13 +45,14 @@ The first three repositories form the bootstrap. The remaining names are proposa
 
 ### 2.1 Current Core tree
 
-These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.142 Ubuntu qualification recovered the same approved classifier window on eleven Virtual profiles, including AMD64 QEMU microVM and Firecracker. [Core 0.11.148 source](https://github.com/clavenar/core/tree/2684096a) · [Deployment qualification](https://github.com/clavenar/core/actions/runs/47428415014/attempts/2)
+These entry points cover both native targets and the Linux, Wasm, QEMU KVM and Firecracker Hosted profiles. The Core 0.11.142 Ubuntu qualification recovered the same approved classifier window on eleven Virtual profiles, including AMD64 QEMU microVM and Firecracker. [Core 0.11.229 source](https://github.com/clavenar/core/tree/e6bcd4a409cf0d657eed1517803f085e9d0fbdcf) · [Deployment qualification](https://github.com/clavenar/core/actions/runs/47428415014/attempts/2)
 
 | Concern | Entry points |
 | --- | --- |
 | Native CPU support | `native/kernel/src/arch/riscv64/` and `native/kernel/src/arch/amd64/` own boot and traps. `native/kernel/src/scheduler/deadline.rs` selects deadlines for both. |
 | RV64 firmware description | `native/kernel/portable/src/fdt.rs` validates RAM and device properties. `native/kernel/src/arch/riscv64/devicetree.rs` binds the boot hart’s console, PLIC, RTC and VirtIO transports to their firmware mappings. |
 | Devices and recovery | `native/kernel/src/drivers/virtio/` selects MMIO or PCI. `native/kernel/src/boot_storage.rs` restores journals and `native/kernel/src/network.rs` supervises `netd` recovery. |
+| Native file classification | `native/kernel/src/boot_files.rs` parses labeled boot files. `fs/ramfs.rs` stores the label on each file and filters directory names. `fs/ramfs/handles.rs` checks grants and `scheduler/goal/reads.rs` checks the live goal policy before copying data. The managed launcher pins the input in `boot_bundle.py` and verifies the workload receipt in `machine_goal.py`. |
 | HiFive Unleashed devices | `native/kernel/src/drivers/spi_sd.rs` reads and writes card sectors. The portable `gpt.rs` and `fat16.rs` validate boot partitions and input. `boot_storage.rs` restores SD trees. `drivers/virtio/block/sd_target.rs` adapts the SD partition to the shared journal writer. `drivers/gem.rs` and `drivers/gem/dma.rs` handle PHY discovery, diagnostics and Ethernet frames. `drivers/ethernet.rs` dispatches the trusted network service's requests to GEM or VirtIO. |
 | SD journal handoff | `platforms/qemu-riscv64-virt/unleashed_sd.py` builds and verifies the signed image, derives a private read-only layout and checks changes to a writable copy. `machine_lease.py` admits the seed and retains the verified journal for owner review. |
 | Virtual Goal Machines | `platforms/qemu-riscv64-virt/host_bridge.py` launches either target. `qemu_native.py` selects the RV64 boards or AMD64 PC and microVM settings. `firecracker_native.py` starts offline AMD64/KVM guests with a pinned executable and VirtIO MMIO drives. `boot_bundle.py` verifies release metadata against the checksum manifest. `machine_lease.py`, `machine_resources.py` and `machine_record.py` handle leases, Linux cgroup limits and owner-side recovery. `uefi_media.py` verifies the kernel, archive and loaders inside the AMD64 ISO. |
