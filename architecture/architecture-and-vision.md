@@ -1,7 +1,7 @@
 # Clavenar OS — Architecture and Vision
 ## Infrastructure for autonomous intelligence
 
-**Architecture and vision — draft 0.234 — 5 December 2026**
+**Architecture and vision — draft 0.235 — 5 December 2026**
 
 **Project name:** Clavenar OS  
 **Umbrella brand:** Clavenar — clavenar.io  
@@ -446,6 +446,8 @@ Core 0.11.187 adds that offline search to signed paired qualification. Core 0.11
 
 Core 0.11.189 lets a matching search stage a rename in the private tree for independent review. Core 0.11.190 verifies the saved decision, committed file and reviewed batch when backing up and restoring the publication. Core 0.11.191 exports the reviewed bytes with the original publisher, backup and approval identities in the Native receipt. A signed Hosted worker sealed those bytes and retained their provenance through backup and restart in both Native directions. [Review and hand off a model publication](https://github.com/clavenar/core/blob/6c74e53dc194c6d0cbc21c04bc136f51d6c0c5ef/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
 
+Core 0.11.199 uses the saved search as a precondition for one reviewed replacement of an approved file. The scoped search closes before the replacement goal starts. The owner specifies the replacement text and a separate reviewer checks the exact batch. Signed RV64 and AMD64 builds verified that a match advances to review and that an empty result ends the lease before staging. [Reviewed replacement](https://github.com/clavenar/core/blob/edc1651a87746b4d2758d23556eb0a9ff0c22ebd/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
+
 ## 12. Transactional autonomy and versioned filesystem
 
 A distinguishing user-facing feature is the ability to inspect and undo an agent's changes. Build on the hierarchical RamFS and eventually a persistent copy-on-write filesystem.
@@ -518,6 +520,8 @@ Replay can substitute recorded model responses and external inputs for live requ
 Core 0.11.192 replays the saved search against the exact published file in an approved tree. The Native guest checks the recorded decision and tree on read-only disks under the offline egress policy. The operator pins the file and tree digests, and the launcher checks the bundle's peer trust anchor before boot. [Replay a reviewed model decision](https://github.com/clavenar/core/blob/eba02c9a4f297aa6140037439271cf11f549b19b/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
 
 Core 0.11.193 adds the reviewed rename, offline replay and Hosted measurement to paired qualification. The signed local builds exercised both Native directions. Each Native producer made one decision request to local Ollama. The verifier checked the reviewed backup and Hosted input against the same approved file. [Paired publication verification](https://github.com/clavenar/core/blob/c32451ef517733617e7f15abfda51adbb9743a0a/tests/verify_native_tap.py)
+
+Core 0.11.198 binds the reviewed rename to the measured Native architecture, release manifest and search worker. The backup, restored tree and Hosted file export carry that publication record. The paired verifier checks the release and worker digests against the observed run. [Reviewed publication recovery](https://github.com/clavenar/core/blob/5a7dfe96a4e51aed1311b7309d83d6e3f7033648/docs/qemu-walkthroughs.md#run-and-recover-a-managed-native-mcp-call)
 
 ### 13.2 Agent-native virtual filesystem
 
@@ -1047,6 +1051,8 @@ Core 0.11.167 qualifies 240 network cases on Ubuntu. They include resource check
 Core 0.11.170 qualifies 244 network cases on Ubuntu. The paired Native tool check verifies the configured string and boolean arguments against an MCP SDK endpoint. Offline verification checks six signed archives, eleven Virtual recovery profiles and the Hosted ledger upgrade and rollback. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47459954776)
 
 Core 0.11.179 passes the Ubuntu paired qualification against the approved 0.11.170 release. Independent verification checks 252 required network cases, all twelve goal creation layouts, six signed archives and eleven Virtual recovery profiles. The same report covers approved Native MCP tool and resource backup recovery, Hosted ledger recovery and the emulated Unleashed SD and GEM paths. [Ubuntu paired deployment](https://github.com/clavenar/core/actions/runs/47469358860)
+
+Core 0.11.188 passes the Ubuntu paired qualification against 0.11.179 with 254 required network cases and all ABI versions from 0.0.238 through 0.0.255. Independent verification checks both Native model checkpoint recoveries and the read-only searches of separately approved snapshots. The local fixture received one decision request from each Native architecture. [Ubuntu paired model recovery](https://github.com/clavenar/core/actions/runs/47475422147/attempts/2)
 
 Core 0.10.105 preserves RV64 single- and double-precision floating-point state through syscalls and preemption. QEMU verifies a switch between two tasks, clearing the registers on relaunch and boot with integer extensions. Core 0.10.106 and ABI 0.0.210 publish the enabled RV64 F and D and AMD64 SSE2 capabilities through the native probe. Core 0.10.107 also passes the full 153-case policy roster on RV64 TCG, AMD64 TCG and AMD64 KVM. [Native CPU feature query](https://github.com/clavenar/core/blob/f002d18045b99bca339becf1756f150618ebaf0e/docs/native-syscall-abi.md#rv64-floating-point-state) · [Native policy verifier](https://github.com/clavenar/core/blob/8a325212346bfceec70e7c2fc32b6646e226ec15/tests/verify_native_policy.py)
 
